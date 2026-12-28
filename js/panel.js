@@ -74,6 +74,15 @@
   document.getElementById("add-tab").addEventListener("click", addTab);
   document.getElementById("rename-tab").addEventListener("click", renameTab);
   document.getElementById("delete-tab").addEventListener("click", deleteTab);
+  ["filter-role", "filter-person", "filter-keyword"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", renderProjects);
+  });
+  document.getElementById("filter-clear").addEventListener("click", () => {
+    document.getElementById("filter-role").value = "";
+    document.getElementById("filter-person").value = "";
+    document.getElementById("filter-keyword").value = "";
+    renderProjects();
+  });
   document.getElementById("project-form").addEventListener("submit", (event) => {
     event.preventDefault();
     saveProject();
@@ -251,6 +260,7 @@
     renderContact();
     renderGear();
     renderTabs();
+    renderProjectSearchOptions();
     renderProjects();
   }
 
@@ -533,17 +543,135 @@
 
   function renderProjects() {
     const root = document.getElementById("project-list");
+    const statusLine = document.getElementById("filter-status");
     root.replaceChildren();
-    data.projekty
-      .filter((project) => !currentTab || project.zakladka === currentTab)
-      .forEach((project) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = project.tytul || "Bez tytułu";
-        button.classList.toggle("is-on", project.id === currentId);
-        button.addEventListener("click", () => openProject(project.id));
-        root.append(button);
-      });
+    if (!data) return;
+    const filters = projectFilters();
+    const searching = Boolean(filters.role || filters.person || filters.keyword);
+    const visible = data.projekty.filter((project) => {
+      if (!searching && currentTab && project.zakladka !== currentTab) return false;
+      return projectMatchesFilters(project, filters);
+    });
+    if (statusLine) {
+      statusLine.hidden = !searching;
+      statusLine.textContent = searching ? projectCountLabel(visible.length) : "";
+    }
+    if (!visible.length) {
+      const empty = document.createElement("p");
+      empty.className = "project-search-empty";
+      empty.textContent = searching ? "Brak projektów dla wybranych filtrów." : "Brak projektów w tej zakładce.";
+      root.append(empty);
+      return;
+    }
+    visible.forEach((project) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = project.tytul || "Bez tytułu";
+      button.classList.toggle("is-on", project.id === currentId);
+      button.addEventListener("click", () => openProject(project.id));
+      root.append(button);
+    });
+  }
+
+  function renderProjectSearchOptions() {
+    if (!data) return;
+    fillDatalist("filter-role-options", uniqueProjectRoles());
+    fillDatalist("filter-person-options", uniqueProjectPeople());
+  }
+
+  function fillDatalist(id, values) {
+    const list = document.getElementById(id);
+    if (!list) return;
+    list.replaceChildren();
+    values.forEach((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      list.append(option);
+    });
+  }
+
+  function projectFilters() {
+    return {
+      role: foldSearch(document.getElementById("filter-role").value),
+      person: foldSearch(document.getElementById("filter-person").value),
+      keyword: foldSearch(document.getElementById("filter-keyword").value),
+    };
+  }
+
+  function projectMatchesFilters(project, filters) {
+    if (filters.role && !projectRoles(project).some((role) => foldSearch(role).includes(filters.role))) {
+      return false;
+    }
+    if (filters.person && !projectPeople(project).some((person) => foldSearch(person).includes(filters.person))) {
+      return false;
+    }
+    if (filters.keyword) {
+      const haystack = foldSearch((project.tytul || "") + " " + plainText(project.opis));
+      if (!haystack.includes(filters.keyword)) return false;
+    }
+    return true;
+  }
+
+  function projectRoles(project) {
+    return (project.role || []).map((item) => String((item && item.rola) || "").trim()).filter(Boolean);
+  }
+
+  function projectPeople(project) {
+    const names = [];
+    (project.role || []).forEach((item) => names.push(...splitPeople(item && item.inni)));
+    (project.tworcy || []).forEach((item) => names.push(...splitPeople(item && item.osoba)));
+    return names;
+  }
+
+  function uniqueProjectRoles() {
+    const seen = new Map();
+    data.projekty.forEach((project) => {
+      projectRoles(project).forEach((role) => rememberFolded(seen, role));
+    });
+    return [...seen.values()].sort((a, b) => a.localeCompare(b, "pl"));
+  }
+
+  function uniqueProjectPeople() {
+    const seen = new Map();
+    data.projekty.forEach((project) => {
+      projectPeople(project).forEach((person) => rememberFolded(seen, person));
+    });
+    return [...seen.values()].sort((a, b) => a.localeCompare(b, "pl"));
+  }
+
+  function rememberFolded(map, value) {
+    const key = foldSearch(value);
+    if (key && !map.has(key)) map.set(key, value);
+  }
+
+  function splitPeople(value) {
+    return String(value || "")
+      .split(/[,;/]|\s+oraz\s+|\s+and\s+/i)
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  function foldSearch(value) {
+    return String(value || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ł/g, "l");
+  }
+
+  function plainText(value) {
+    const box = document.createElement("div");
+    box.innerHTML = String(value || "");
+    return box.textContent || "";
+  }
+
+  function projectCountLabel(count) {
+    if (count === 1) return "1 projekt";
+    if (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14)) {
+      return count + " projekty";
+    }
+    return count + " projektów";
   }
 
   function addProject() {
@@ -620,6 +748,7 @@
       }
     }
     renderPhotos(copy);
+    renderProjectSearchOptions();
     const saved = await saveAll();
     if (!saved) return;
     setStatus(
@@ -635,6 +764,10 @@
     const form = document.getElementById("project-form");
     form.hidden = !project;
     if (!project) return;
+    if (project.zakladka && project.zakladka !== currentTab) {
+      currentTab = project.zakladka;
+      renderTabs();
+    }
     document.getElementById("tytul").value = project.tytul || "";
     document.getElementById("opis").innerHTML = Format.toEditorHtml(project.opis || "");
     document.getElementById("data").value = project.data || "";
@@ -728,6 +861,7 @@
     hidePinSwap();
     currentTab = project.zakladka;
     renderTabs();
+    renderProjectSearchOptions();
     renderProjects();
   }
 
@@ -791,6 +925,7 @@
     data.projekty = data.projekty.filter((item) => item.id !== project.id);
     currentId = null;
     document.getElementById("project-form").hidden = true;
+    renderProjectSearchOptions();
     renderProjects();
     await saveAll();
   }

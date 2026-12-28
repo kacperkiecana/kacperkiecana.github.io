@@ -128,6 +128,27 @@
             <button type="button" class="danger" id="delete-tab">Usuń zakładkę</button>
           </div>
         </div>
+        <div class="project-search">
+          <p class="field-label">Szukaj projektu</p>
+          <p class="hint">Filtry można łączyć. Puste pola pokazują projekty z wybranej zakładki. Przy wyszukiwaniu widać pasujące projekty ze wszystkich zakładek.</p>
+          <div class="project-search-fields">
+            <label>Moja rola
+              <input id="filter-role" type="search" placeholder="np. Mix" autocomplete="off" list="filter-role-options" />
+            </label>
+            <label>Osoba w projekcie
+              <input id="filter-person" type="search" placeholder="np. Olga Król" autocomplete="off" list="filter-person-options" />
+            </label>
+            <label>Słowo w tytule lub opisie
+              <input id="filter-keyword" type="search" placeholder="np. recital" autocomplete="off" />
+            </label>
+          </div>
+          <datalist id="filter-role-options"></datalist>
+          <datalist id="filter-person-options"></datalist>
+          <div class="project-search-actions">
+            <button type="button" class="ghost" id="filter-clear">Wyczyść filtry</button>
+            <p class="hint" id="filter-status" hidden></p>
+          </div>
+        </div>
         <div class="portfolio-layout">
           <div>
             <button type="button" class="save" id="add-project">Dodaj projekt</button>

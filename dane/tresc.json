@@ -120,6 +120,47 @@
   ],
   "projekty": [
     {
+      "id": "projekt-1798153793204",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Muzyka do filmu",
+      "opis": "",
+      "udzial": "Reżyseria dźwięku, Realizacja nagrania",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": ""
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Kompozytor",
+          "osoba": "Maciej Komosa, Karolina Kaczówka"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Karolina Kaczówka"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Maciej Komosa"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Maciej Komosa"
+        }
+      ],
+      "data": "grudzień 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [],
+      "przypiety": false
+    },
+    {
       "id": "projekt-1798131219067",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Sesja nagraniowa zespołu jazzowego",
@@ -340,7 +381,7 @@
     {
       "id": "projekt-1798130615068",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Recital dyplomowy Maciej Bernasia i Joanny Kosiby",
+      "tytul": "Recital dyplomowy Macieja Bernasia i Joanny Kosiby",
       "opis": "",
       "udzial": "Reżyseria dźwięku (Józeg Bobula, Olga Król), Realizacja nagrania (Józef Bobula), Mix (Olga Król), Mastering (Olga Król)",
       "role": [
@@ -952,7 +993,7 @@
     {
       "id": "projekt-1798078289892",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Film krótkometrażowy \"Romeo Cracks\"",
+      "tytul": "Muzyka do filmu krótkometrażowego \"Romeo Cracks\"",
       "opis": "<p>Muzyka do filmu krótkometrażowego \"Romeo Cracks\" kompozycji Jeremiego Goraja.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix (Miron Gomułka), Mastering (Miron Gomułka)",
       "role": [
@@ -1061,7 +1102,7 @@
     {
       "id": "projekt-1798071486082",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Film krótkometrażowy \"Stupor\"",
+      "tytul": "Muzyka do filmu krótkometrażowego \"Stupor\"",
       "opis": "<p>Muzyka do filmu krótkometrażowego \"Stupor\" kompozycji Wojciecha Szarego oraz Bartosza Sowy.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix, Mastering",
       "data": "marzec/kwiecień 2026",
