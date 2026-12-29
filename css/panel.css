@@ -451,12 +451,24 @@ select {
   font-size: 0.9rem;
 }
 
-.project-done {
+.project-sort {
+  gap: 6px;
+  max-width: 280px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.project-sort select { padding: 7px 10px; }
+
+.project-meta {
   display: block;
   margin-top: 4px;
   color: var(--muted);
   font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
+
+.project-done { white-space: nowrap; }
 
 .photo-list {
   display: grid;
@@ -554,7 +566,8 @@ select {
 }
 
 .photo-order .photo-drag,
-.photo-move {
+.photo-move,
+.row-move {
   display: inline-grid;
   place-items: center;
   align-self: center;
@@ -578,14 +591,17 @@ select {
 }
 
 .photo-order .photo-drag:hover,
-.photo-move:not(:disabled):hover {
+.photo-move:not(:disabled):hover,
+.row-move:not(:disabled):hover {
   border-color: var(--ink);
   color: var(--ink);
 }
 
-.photo-move { cursor: pointer; }
+.photo-move,
+.row-move { cursor: pointer; }
 
-.photo-move:disabled {
+.photo-move:disabled,
+.row-move:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -663,20 +679,40 @@ select {
 
 .role-item,
 .creator-item {
-  grid-template-columns: auto 1fr 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
   padding: 8px;
   border: 1px solid transparent;
 }
 
-.role-item.is-dragging,
-.creator-item.is-dragging {
-  opacity: 0.55;
-  pointer-events: none;
+.row-order {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.role-item.is-over,
-.creator-item.is-over {
+.stack-list.is-sorting {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-anchor: none;
+}
+
+.stack-list.is-sorting > * {
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.stack-list.is-sorting > .is-dragging {
+  position: relative;
+  z-index: 2;
   border-color: var(--accent);
+  background: var(--bg);
+  transition: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-list.is-sorting > * { transition: none; }
 }
 
 .row-drag {
@@ -689,6 +725,9 @@ select {
   cursor: grab;
   touch-action: none;
   letter-spacing: -0.2em;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .row-drag:active {
@@ -720,6 +759,49 @@ select {
   .creator-item .danger {
     grid-column: 2;
   }
+
+}
+
+/* Gdy w formularzu jest za mało miejsca, pola stoją jedno pod drugim, a strzałki pod uchwytem. */
+#role-list,
+#creator-list { container-type: inline-size; }
+
+@container (max-width: 640px) {
+  .role-item,
+  .creator-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .role-item label,
+  .role-item .danger,
+  .creator-item label,
+  .creator-item .danger {
+    grid-column: 2;
+  }
+
+  .row-order {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: start;
+    margin-top: 30px;
+  }
+
+  .row-order + label { grid-row: 1; }
+}
+
+@media (max-width: 860px) {
+  .row-order {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: start;
+    margin-top: 30px;
+  }
+
+  .row-order + label { grid-row: 1; }
 }
 
 .pin-swap {

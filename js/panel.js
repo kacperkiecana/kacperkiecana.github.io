@@ -14,11 +14,13 @@
   let data = null;
   let currentId = null;
   let currentTab = null;
+  let currentView = "start";
   let replacePinnedId = null;
   let csrf = "";
   let loginMode = "login";
   let panelReady = false;
   let stopPhotoDrag = null;
+  let stopListDrag = null;
   // Do pierwszego użycia „Wyjustuj” w „O mnie” strona justuje ten tekst po staremu.
   let aboutOwnAlign = false;
   const JUSTIFIED = 'style="text-align: justify;"';
@@ -97,6 +99,11 @@
   document.querySelectorAll("#project-state [data-state]").forEach((button) => {
     button.addEventListener("click", () => setProjectState(button.dataset.state));
   });
+  const SORT_KEY = "panel-sortowanie-projektow";
+  const sortSelect = document.getElementById("project-sort");
+  let projectSort = readProjectSort();
+  sortSelect.value = projectSort;
+  sortSelect.addEventListener("change", () => setProjectSort(sortSelect.value));
   document.getElementById("project-form").addEventListener("submit", (event) => {
     event.preventDefault();
     saveProject();
@@ -269,7 +276,10 @@
     data.kontakt = normalizeKontakt(data.kontakt);
     if (!Array.isArray(data.profil.zdjecia)) data.profil.zdjecia = [];
     if (!data.podpisy || typeof data.podpisy !== "object") data.podpisy = {};
+    const saved = readLocation();
     currentTab = data.zakladki[0] ? data.zakladki[0].id : null;
+    currentId = null;
+    document.getElementById("project-form").hidden = true;
     fillStart();
     fillLeads();
     renderContact();
@@ -277,9 +287,34 @@
     renderTabs();
     renderProjectSearchOptions();
     renderProjects();
+    currentView = saved.view;
+    if (saved.view === "portfolio" && data.projekty.some((project) => project.id === saved.id)) {
+      openProject(saved.id);
+    }
+    show(saved.view);
+  }
+
+  /* Adres #widok albo #portfolio/id-projektu pamięta miejsce w panelu po odświeżeniu i ponownym logowaniu. */
+  function readLocation() {
+    const [view, id = ""] = window.location.hash.slice(1).split("/");
+    if (!Object.prototype.hasOwnProperty.call(titles, view)) return { view: "start", id: "" };
+    try {
+      return { view, id: decodeURIComponent(id) };
+    } catch (error) {
+      return { view, id: "" };
+    }
+  }
+
+  function rememberLocation() {
+    let hash = "#" + currentView;
+    if (currentView === "portfolio" && currentId) hash += "/" + encodeURIComponent(currentId);
+    if (currentView === "start" && !window.location.hash) return;
+    if (window.location.hash !== hash) history.replaceState(history.state, "", hash);
   }
 
   function show(view) {
+    currentView = view;
+    rememberLocation();
     document.querySelectorAll("[data-view]").forEach((button) => {
       button.classList.toggle("is-on", button.dataset.view === view);
     });
@@ -508,6 +543,7 @@
     currentTab = id;
     currentId = null;
     document.getElementById("project-form").hidden = true;
+    rememberLocation();
     renderTabs();
     renderProjects();
   }
@@ -524,6 +560,7 @@
     currentTab = tab.id;
     currentId = null;
     document.getElementById("project-form").hidden = true;
+    rememberLocation();
     renderTabs();
     renderProjects();
     await saveAll();
@@ -599,20 +636,100 @@
       root.append(empty);
       return;
     }
-    visible.forEach((project) => {
+    sortProjects(visible).forEach(({ project, value }) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = project.tytul || "Bez tytułu";
+      const meta = document.createElement("span");
+      meta.className = "project-meta";
+      const date = document.createElement("span");
+      date.className = "project-date";
+      const raw = String(project.data || "").trim();
+      date.textContent = !raw ? "bez daty" : value == null ? raw + " (nierozpoznana data)" : raw;
+      meta.append(date);
       if (isFinished(project)) {
         const mark = document.createElement("span");
         mark.className = "project-done";
         mark.textContent = "ukończony";
-        button.append(" ", mark);
+        meta.append(" · ", mark);
       }
+      button.append(" ", meta);
       button.classList.toggle("is-on", project.id === currentId);
       button.addEventListener("click", () => openProject(project.id));
       root.append(button);
     });
+  }
+
+  /* Sortujemy tylko widok. Przy tej samej dacie zostaje kolejność z danych, a projekty bez daty są na końcu. */
+  function sortProjects(projects) {
+    const now = Date.now();
+    return projects
+      .map((project, index) => ({ project, index, value: projectDateValue(project, now) }))
+      .sort((a, b) => {
+        if (a.value == null && b.value == null) return a.index - b.index;
+        if (a.value == null) return 1;
+        if (b.value == null) return -1;
+        const diff = projectSort === "najstarsze" ? a.value - b.value : b.value - a.value;
+        return diff || a.index - b.index;
+      });
+  }
+
+  /* Te same zasady co projectDateValue w js/site.js, żeby panel i strona miały tę samą kolejność. */
+  function projectDateValue(project, now = Date.now()) {
+    const raw = String(project.data || "").trim();
+    if (!raw) return null;
+    const text = raw
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    if (/(w trakcie|in progress|obecnie|current)/.test(text)) return now;
+    const iso = text.match(/\b((?:19|20)\d{2})-(\d{1,2})(?:-(\d{1,2}))?\b/);
+    if (iso) return Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3] || 1));
+    const dmy = text.match(/\b(\d{1,2})[./-](\d{1,2})[./-]((?:19|20)\d{2})\b/);
+    if (dmy) return Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+    const yearMatch = text.match(/\b((?:19|20)\d{2})\b/);
+    const year = yearMatch ? Number(yearMatch[1]) : null;
+    const months = [];
+    const names = {
+      styczen: 1, stycznia: 1, january: 1,
+      luty: 2, lutego: 2, february: 2,
+      marzec: 3, marca: 3, march: 3,
+      kwiecien: 4, kwietnia: 4, april: 4,
+      maj: 5, maja: 5, may: 5,
+      czerwiec: 6, czerwca: 6, june: 6,
+      lipiec: 7, lipca: 7, july: 7,
+      sierpien: 8, sierpnia: 8, august: 8,
+      wrzesien: 9, wrzesnia: 9, september: 9,
+      pazdziernik: 10, pazdziernika: 10, october: 10,
+      listopad: 11, listopada: 11, november: 11,
+      grudzien: 12, grudnia: 12, december: 12,
+    };
+    for (const [name, month] of Object.entries(names)) {
+      if (new RegExp("\\b" + name + "\\b").test(text)) months.push(month);
+    }
+    if (year && months.length) return Date.UTC(year, Math.max(...months) - 1, 1);
+    if (year) return Date.UTC(year, 0, 1);
+    return null;
+  }
+
+  function readProjectSort() {
+    try {
+      if (localStorage.getItem(SORT_KEY) === "najstarsze") return "najstarsze";
+    } catch (error) {
+      /* bez dostępu do pamięci przeglądarki zostaje domyślny wybór */
+    }
+    return "najnowsze";
+  }
+
+  function setProjectSort(value) {
+    projectSort = value === "najstarsze" ? "najstarsze" : "najnowsze";
+    sortSelect.value = projectSort;
+    try {
+      localStorage.setItem(SORT_KEY, projectSort);
+    } catch (error) {
+      /* wybór obowiązuje do odświeżenia strony */
+    }
+    renderProjects();
   }
 
   /* ukonczony = true tylko w ukończonych projektach. Pole służy wyłącznie panelowi. */
@@ -996,6 +1113,7 @@
     const project = data.projekty.find((item) => item.id === id);
     const form = document.getElementById("project-form");
     form.hidden = !project;
+    rememberLocation();
     if (!project) return;
     if (project.zakladka && project.zakladka !== currentTab) {
       currentTab = project.zakladka;
@@ -1100,8 +1218,11 @@
 
   /* Przestawiamy sąsiednie wiersze, żeby przeciągany wiersz nie tracił wskaźnika ani fokusu. */
   function movePhotoRow(row, to) {
+    moveRow(row, to, photoRows());
+  }
+
+  function moveRow(row, to, rows) {
     const root = row.parentNode;
-    const rows = photoRows();
     const from = rows.indexOf(row);
     if (from < 0 || to === from || to < 0 || to >= rows.length) return;
     if (to > from) {
@@ -1460,6 +1581,7 @@
     data.projekty = data.projekty.filter((item) => item.id !== project.id);
     currentId = null;
     document.getElementById("project-form").hidden = true;
+    rememberLocation();
     renderProjectSearchOptions();
     renderProjects();
     await saveAll();
@@ -1544,87 +1666,221 @@
 
   function renderRoles(project) {
     const root = document.getElementById("role-list");
+    if (stopListDrag) stopListDrag(true);
     root.replaceChildren();
     const rows = project.role && project.role.length ? project.role : [{ rola: "", inni: "" }];
-    rows.forEach((item, index) => {
+    rows.forEach((item) => {
       const box = document.createElement("div");
       box.className = "role-item";
       box.innerHTML = `
-        <button type="button" class="row-drag" aria-label="Przeciągnij, żeby zmienić kolejność">⋮⋮</button>
+        ${rowOrderControls()}
         <label>Rola <input data-role placeholder="np. Reżyser dźwięku" /></label>
         <label>Osoby, które też to robiły <input data-role-others placeholder="np. Jan Kowalski, Anna Nowak" /></label>
         <button type="button" class="danger">Usuń</button>
       `;
       box.querySelector("[data-role]").value = item.rola || "";
       box.querySelector("[data-role-others]").value = item.inni || "";
-      box.querySelector(".danger").addEventListener("click", () => {
-        readProjectForm(project);
-        project.role.splice(index, 1);
-        if (!project.role.length) project.role = [{ rola: "", inni: "" }];
-        renderRoles(project);
-      });
       root.append(box);
     });
-    bindListDrag(root, ".role-item");
+    bindListOrder(root, project, "Rola", () => renderRoles(project));
   }
 
-  function bindListDrag(root, itemSelector) {
-    let dragItem = null;
-    root.querySelectorAll(".row-drag").forEach((handle) => {
-      handle.addEventListener("pointerdown", (event) => {
-        if (event.button !== 0) return;
-        event.preventDefault();
-        dragItem = handle.closest(itemSelector);
-        dragItem.classList.add("is-dragging");
-        handle.setPointerCapture(event.pointerId);
-      });
-      handle.addEventListener("pointermove", (event) => {
-        if (!dragItem) return;
-        const over = document.elementFromPoint(event.clientX, event.clientY);
-        const target = over && over.closest(itemSelector);
-        root.querySelectorAll(itemSelector).forEach((item) => {
-          item.classList.toggle("is-over", Boolean(target && item === target && item !== dragItem && root.contains(target)));
-        });
-        if (!target || target === dragItem || !root.contains(target)) return;
-        const rect = target.getBoundingClientRect();
-        const before = event.clientY < rect.top + rect.height / 2;
-        root.insertBefore(dragItem, before ? target : target.nextSibling);
-      });
-      const finish = () => {
-        if (!dragItem) return;
-        dragItem.classList.remove("is-dragging");
-        root.querySelectorAll(itemSelector).forEach((item) => item.classList.remove("is-over"));
-        dragItem = null;
-        const project = currentProject();
-        if (project) readProjectForm(project);
-      };
-      handle.addEventListener("pointerup", finish);
-      handle.addEventListener("pointercancel", finish);
+  function rowOrderControls() {
+    return `
+      <div class="row-order">
+        <button type="button" class="row-drag" aria-label="Przeciągnij, żeby zmienić kolejność" title="Przeciągnij, żeby zmienić kolejność">⋮⋮</button>
+        <button type="button" class="row-move" data-row-move="-1" title="Przesuń wyżej">↑</button>
+        <button type="button" class="row-move" data-row-move="1" title="Przesuń niżej">↓</button>
+      </div>
+    `;
+  }
+
+  function refreshListRows(root, label) {
+    const rows = [...root.children];
+    rows.forEach((row, index) => {
+      const name = label + " " + (index + 1);
+      const up = row.querySelector('[data-row-move="-1"]');
+      const down = row.querySelector('[data-row-move="1"]');
+      up.disabled = index === 0;
+      down.disabled = index === rows.length - 1;
+      up.setAttribute("aria-label", "Przesuń wyżej: " + name);
+      down.setAttribute("aria-label", "Przesuń niżej: " + name);
     });
+  }
+
+  function commitListOrder(root, project, label, row, to) {
+    moveRow(row, to, [...root.children]);
+    readProjectForm(project);
+    refreshListRows(root, label);
+    setStatus("Nowa pozycja: " + (to + 1) + " z " + root.children.length + ". Zapisz projekt, żeby zachować kolejność.");
+  }
+
+  function bindListOrder(root, project, label, onEmpty) {
+    [...root.children].forEach((row) => {
+      row.querySelectorAll("[data-row-move]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const rows = [...root.children];
+          const to = rows.indexOf(row) + Number(button.dataset.rowMove);
+          if (to < 0 || to >= rows.length) return;
+          commitListOrder(root, project, label, row, to);
+          const next = button.disabled ? row.querySelector("[data-row-move]:not(:disabled)") : button;
+          if (next) next.focus();
+        });
+      });
+      /* Usuwamy ten konkretny wiersz, bo po przestawieniu jego numer z chwili rysowania już nie pasuje. */
+      row.querySelector(".danger").addEventListener("click", () => {
+        row.remove();
+        readProjectForm(project);
+        if (!root.children.length && onEmpty) onEmpty();
+        else refreshListRows(root, label);
+      });
+      const handle = row.querySelector(".row-drag");
+      handle.addEventListener("pointerdown", (event) => startListDrag(event, root, project, label, row));
+      handle.addEventListener("contextmenu", (event) => event.preventDefault());
+    });
+    refreshListRows(root, label);
+  }
+
+  /* Podczas przeciągania wiersze przesuwa tylko transform. Wymiary czytamy raz, a DOM zmienia się po puszczeniu. */
+  function startListDrag(event, root, project, label, row) {
+    if (event.button !== 0 || !event.isPrimary || stopListDrag) return;
+    event.preventDefault();
+    const rows = [...root.children];
+    if (rows.length < 2) return;
+    const handle = event.currentTarget;
+    const pointerId = event.pointerId;
+    const startY = event.clientY;
+    const startScroll = window.scrollY;
+    const height = window.innerHeight;
+    const edge = Math.min(80, height / 6);
+    const boxes = rows.map((item) => {
+      const rect = item.getBoundingClientRect();
+      return { top: rect.top + startScroll, bottom: rect.bottom + startScroll, height: rect.height };
+    });
+    const from = rows.indexOf(row);
+    const box = boxes[from];
+    const listTop = boxes[0].top;
+    const listBottom = boxes[boxes.length - 1].bottom;
+    const gap = boxes[1].top - boxes[0].bottom;
+    const shift = box.height + gap;
+    const middle = (index) => boxes[index].top + boxes[index].height / 2;
+    let y = startY;
+    let to = from;
+    let moved = false;
+    let frame = 0;
+
+    const place = () => {
+      const offset = Math.min(Math.max(y - startY + window.scrollY - startScroll, listTop - box.top), listBottom - box.bottom);
+      row.style.transform = "translate3d(0, " + offset + "px, 0)";
+      let next = from;
+      while (next < rows.length - 1 && box.bottom + offset > middle(next + 1)) next += 1;
+      if (next === from) {
+        while (next > 0 && box.top + offset < middle(next - 1)) next -= 1;
+      }
+      if (next === to) return;
+      to = next;
+      rows.forEach((item, index) => {
+        if (index === from) return;
+        let by = 0;
+        if (index > from && index <= to) by = -shift;
+        else if (index < from && index >= to) by = shift;
+        const value = by ? "translate3d(0, " + by + "px, 0)" : "";
+        if (item.style.transform !== value) item.style.transform = value;
+      });
+    };
+    const scrollStep = () => {
+      if (!moved) return 0;
+      if (y < edge && y < startY && listTop - window.scrollY < edge) return -Math.ceil((edge - Math.max(y, 0)) / 5);
+      if (y > height - edge && y > startY && listBottom - window.scrollY > height - edge) {
+        return Math.ceil((Math.min(y, height) - (height - edge)) / 5);
+      }
+      return 0;
+    };
+    const tick = () => {
+      frame = 0;
+      const step = scrollStep();
+      let scrolling = false;
+      if (step) {
+        const before = window.scrollY;
+        window.scrollBy(0, step);
+        scrolling = window.scrollY !== before;
+      }
+      place();
+      if (scrolling) schedule();
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onMove = (move) => {
+      if (move.pointerId !== pointerId) return;
+      if (move.pointerType === "mouse" && move.buttons === 0) {
+        stop(false);
+        return;
+      }
+      y = move.clientY;
+      if (!moved && Math.abs(y - startY) < 4) return;
+      moved = true;
+      schedule();
+    };
+    const stop = (cancel) => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("scroll", schedule);
+      stopListDrag = null;
+      if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+      if (!cancel && moved) place();
+      row.classList.remove("is-dragging");
+      root.classList.remove("is-sorting");
+      rows.forEach((item) => { item.style.transform = ""; });
+      if (!cancel && to !== from && row.parentNode === root) commitListOrder(root, project, label, row, to);
+    };
+    const onUp = (up) => {
+      if (up.pointerId !== pointerId) return;
+      if (moved) y = up.clientY;
+      stop(false);
+    };
+    const onCancel = (cancel) => {
+      if (cancel.pointerId === pointerId) stop(true);
+    };
+    const onKey = (key) => {
+      if (key.key === "Escape") stop(true);
+    };
+    const onBlur = () => stop(false);
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("scroll", schedule, { passive: true });
+    stopListDrag = stop;
+    handle.setPointerCapture(pointerId);
+    root.classList.add("is-sorting");
+    row.classList.add("is-dragging");
   }
 
   function renderCreators(project) {
     const root = document.getElementById("creator-list");
+    if (stopListDrag) stopListDrag(true);
     root.replaceChildren();
-    (project.tworcy || []).forEach((item, index) => {
+    (project.tworcy || []).forEach((item) => {
       const box = document.createElement("div");
       box.className = "creator-item";
       box.innerHTML = `
-        <button type="button" class="row-drag" aria-label="Przeciągnij, żeby zmienić kolejność">⋮⋮</button>
+        ${rowOrderControls()}
         <label>Funkcja <input data-creator-role placeholder="np. Reżyser" /></label>
         <label>Imię i nazwisko <input data-creator-name /></label>
         <button type="button" class="danger">Usuń</button>
       `;
       box.querySelector("[data-creator-role]").value = item.rola || "";
       box.querySelector("[data-creator-name]").value = item.osoba || "";
-      box.querySelector(".danger").addEventListener("click", () => {
-        readProjectForm(project);
-        project.tworcy.splice(index, 1);
-        renderCreators(project);
-      });
       root.append(box);
     });
-    bindListDrag(root, ".creator-item");
+    bindListOrder(root, project, "Osoba");
   }
 
   function renderLinks(project) {

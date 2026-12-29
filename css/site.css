@@ -886,118 +886,257 @@ html.js-motion .project-preview:not(.is-in) p {
   text-underline-offset: 4px;
 }
 
-.detail-gallery {
-  /* Największa szerokość jak w dawnym kadrze 16:9 o wysokości 420px. */
-  --gallery-max-width: calc(420px * 16 / 9);
-  --gallery-max-height: 80vh;
-  --gallery-width: var(--gallery-max-width);
-  margin: 8px 0 28px;
-  display: grid;
-  gap: 10px;
+/* Strona projektu: jedna wspólna szerokość dla tytułu, galerii, opisu, faktów i odtwarzaczy. */
+.page[data-projekt] {
+  --project-gap: 40px;
+  width: 100%;
+  max-width: calc(1200px + 12vw);
+  padding-top: 48px;
+  padding-bottom: 80px;
 }
 
-/* --gallery-ratio to szerokość / wysokość zdjęcia; ramka i podpis mają tę samą szerokość. */
-.detail-gallery.has-ratio {
-  --gallery-width: min(var(--gallery-max-width), calc(var(--gallery-max-height) * var(--gallery-ratio)));
+.page[data-projekt] > h1 {
+  margin: 0 0 32px;
+  max-width: 24em;
+  font-size: clamp(2.2rem, 4.8vw, 3.9rem);
+  /* Odstęp, przy którym dolne wydłużenia (g, y) nie wchodzą w litery następnej linii. */
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Galeria to jeden panel: stała ramka na zdjęcie, pasek z podpisem i siatka miniatur. */
+.detail-gallery {
+  --gallery-pad: 16px;
+  --thumb-gap: 8px;
+  container-type: inline-size;
+  margin: 0 0 var(--project-gap, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  background: var(--card);
 }
 
 .gallery-stage,
 .gallery-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
-  background: transparent;
-  cursor: pointer;
+  background: var(--card);
+  color: inherit;
   overflow: hidden;
+}
+
+button.gallery-stage { cursor: zoom-in; }
+button.gallery-thumb { cursor: pointer; }
+
+/* Wysokość ramki zależy tylko od ekranu, nigdy od kształtu zdjęcia. */
+.gallery-stage {
+  height: clamp(320px, 68vh, calc(100cqw * 9 / 16));
+  height: clamp(320px, 68svh, calc(100cqw * 9 / 16));
 }
 
 .gallery-stage img,
 .gallery-stage video,
 .gallery-thumb img,
 .gallery-thumb video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  object-fit: cover;
-  background: var(--bg-2);
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
 }
 
 .gallery-stage img,
 .gallery-stage video {
-  height: auto;
-  max-width: var(--gallery-width);
-  max-height: var(--gallery-max-height);
-  aspect-ratio: auto;
-  object-fit: contain;
-  clip-path: inset(12% 8%);
-  transform: scale(1.08);
-  filter: brightness(0.84);
-  transition:
-    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease;
+  inset: var(--gallery-pad);
+  width: calc(100% - 2 * var(--gallery-pad));
+  height: calc(100% - 2 * var(--gallery-pad));
+  transition: filter 0.3s ease;
 }
 
-/* Miejsce na zdjęcie, zanim się wczyta; po wczytaniu liczą się jego własne proporcje. */
-.detail-gallery.has-ratio .gallery-stage img,
-.detail-gallery.has-ratio .gallery-stage video {
-  aspect-ratio: auto var(--gallery-ratio);
+.gallery-stage .is-switched {
+  animation: fade 0.3s ease both;
 }
 
-.detail-gallery.is-in .gallery-stage img,
-.detail-gallery.is-in .gallery-stage video {
-  clip-path: inset(0);
-  transform: scale(1);
-  filter: none;
-}
-
-.detail-gallery.is-in .gallery-stage:hover img,
-.detail-gallery.is-in .gallery-stage:hover video {
-  transform: scale(1.035);
+button.gallery-stage:hover img,
+button.gallery-stage:hover video {
   filter: brightness(1.05);
 }
 
-/* Bez JavaScriptu nic nie odsłania zdjęcia, więc od razu pokazujemy całe. */
-@media (scripting: none) {
-  .gallery-stage img,
-  .gallery-stage video {
-    clip-path: none;
-    transform: none;
-    filter: none;
-  }
+/* Projekt bez zdjęć: ta sama szerokość i styl, niższy pas. Wewnętrzna obwódka grafiki jest ukryta. */
+.detail-gallery:is(.is-empty, :has(.gallery-stage img[src*="brak-zdjecia"])) .gallery-stage {
+  height: 220px;
 }
 
-.gallery-thumbs {
+.gallery-stage img[src*="brak-zdjecia"] {
+  inset: 50% auto auto 50%;
+  width: 560px;
+  height: 350px;
+  transform: translate(-50%, -50%);
+  clip-path: inset(4px);
+}
+
+.gallery-bar {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px var(--gallery-pad);
+  border-top: 1px solid var(--line);
+}
+
+.gallery-captions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.gallery-captions > .gallery-caption {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.gallery-captions > .gallery-caption.is-active {
+  visibility: visible;
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-left: auto;
+}
+
+.gallery-control {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-control:has(svg) {
+  margin-left: 6px;
+  padding: 0;
+}
+
+.gallery-control:first-child {
+  margin-left: 0;
+}
+
+.gallery-control svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gallery-control:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gallery-counter {
+  min-width: 4.2em;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Miniatury: równe kafelki w siatce o tej samej szerokości co ramka. */
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--thumb-gap);
+  padding: var(--gallery-pad);
+  border-top: 1px solid var(--line);
 }
 
 .gallery-thumb {
-  flex: 0 0 92px;
+  aspect-ratio: 4 / 3;
+  background: var(--bg);
+}
+
+.gallery-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  pointer-events: none;
+  transition: border-color 0.2s ease;
 }
 
 .gallery-thumb img,
 .gallery-thumb video {
-  height: 64px;
-  aspect-ratio: auto;
-  clip-path: inset(18% 12%);
-  transform: scale(1.12);
-  transition:
-    clip-path 0.7s ease var(--stagger, 0ms),
-    transform 0.7s ease var(--stagger, 0ms),
-    opacity 0.35s ease,
-    filter 0.3s ease;
-}
-
-.gallery-thumb.is-in img,
-.gallery-thumb.is-in video {
-  clip-path: inset(0);
-  transform: scale(1);
+  object-fit: cover;
+  opacity: 0.62;
+  transition: opacity 0.25s ease;
 }
 
 .gallery-thumb:hover img,
-.gallery-thumb:hover video {
-  transform: scale(1.08);
-  filter: brightness(1.08);
+.gallery-thumb:hover video,
+.gallery-thumb.is-active img,
+.gallery-thumb.is-active video,
+div.gallery-thumb img,
+div.gallery-thumb video {
+  opacity: 1;
+}
+
+.gallery-thumb.is-active::after {
+  border: 2px solid var(--accent);
+}
+
+/* Zwinięta siatka: dwa rzędy. */
+.gallery-thumbs.is-collapsed > .gallery-thumb:nth-child(n + 15) {
+  display: none;
+}
+
+.gallery-thumbs.is-collapsible:not(:has(> :nth-child(15))) + .gallery-more {
+  display: none;
+}
+
+.gallery-more {
+  display: block;
+  width: 100%;
+  padding: 10px var(--gallery-pad);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.gallery-more:hover {
+  color: var(--accent);
+}
+
+.detail-gallery button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.gallery-thumb:focus-visible::after {
+  border: 2px solid var(--ink);
 }
 
 .lightbox {
@@ -1078,10 +1217,28 @@ body.lightbox-open {
 }
 
 .gallery-caption {
-  /* szerokość zdjęcia nad podpisem */
-  max-width: var(--gallery-width);
   padding: 2px 0 2px 12px;
   border-left: 2px solid var(--accent);
+}
+
+/* Podpis w statycznym HTML-u zajmuje to samo miejsce co pasek galerii. */
+.detail-gallery > .gallery-caption {
+  justify-content: center;
+  min-height: 72px;
+  padding: 12px var(--gallery-pad) 12px calc(var(--gallery-pad) + 14px);
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.detail-gallery > .gallery-caption::before {
+  content: "";
+  position: absolute;
+  left: var(--gallery-pad);
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--accent);
 }
 
 .caption-text {
@@ -1101,7 +1258,8 @@ body.lightbox-open {
 
 .gallery-caption-list {
   margin: 0;
-  padding-left: 1.2em;
+  padding: 12px var(--gallery-pad) 12px calc(var(--gallery-pad) + 1.2em);
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.92rem;
 }
@@ -1140,9 +1298,15 @@ body.lightbox-open {
 }
 
 .project-copy {
-  max-width: 42rem;
+  max-width: 46rem;
+  margin: 0 0 var(--project-gap, 40px);
   color: var(--muted);
   font-size: 1.12rem;
+  overflow-wrap: break-word;
+}
+
+.project-copy > :last-child {
+  margin-bottom: 0;
 }
 
 .project {
@@ -1179,15 +1343,26 @@ body.lightbox-open {
 }
 
 .project-facts {
-  margin: 18px 0 0;
+  margin: 0;
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 4px 22px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cool);
+  background: var(--card);
 }
 
-.project-facts div {
+.project-facts > div {
   display: grid;
-  grid-template-columns: minmax(0, 220px) 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  align-content: start;
+  gap: 6px 24px;
+  padding: 16px 0;
+}
+
+.project-facts > div + div {
+  border-top: 1px solid var(--line);
 }
 
 .project-facts dt {
@@ -1198,7 +1373,23 @@ body.lightbox-open {
 
 .project-facts dd {
   margin: 0;
+  min-width: 0;
   color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* Blok odtwarzaczy: same odtwarzacze mają już ramkę. */
+.project-facts.project-players {
+  margin-top: var(--project-gap, 40px);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.project-players > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
 }
 
 .project-facts ul {
@@ -1232,6 +1423,8 @@ body.lightbox-open {
 }
 
 .project-facts .project-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1255,14 +1448,11 @@ body.lightbox-open {
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   min-width: 0;
-  padding-top: 4px;
 }
 
 .project-embed {
   margin: 0;
   width: 100%;
-  /* ta sama szerokość co podpis pod galerią */
-  max-width: calc(420px * 16 / 9);
   border: 1px solid var(--line);
   border-top: 2px solid var(--accent);
   background: var(--card);
@@ -1630,6 +1820,15 @@ html.js-motion .page > h1.reveal:not(.is-in) {
   clip-path: inset(0);
 }
 
+/* Litery Fraunces (g, y, ę, Ó) wychodzą poza pudełko nagłówka, więc obszar przycięcia jest większy. */
+html.js-motion .page > h1.reveal:not(.is-in) {
+  clip-path: inset(-0.3em 100% -0.3em -0.3em);
+}
+
+.page > h1.reveal.is-in {
+  clip-path: inset(-0.3em);
+}
+
 html.js-motion .home-section-head.reveal:not(.is-in) a,
 html.js-motion .band.reveal:not(.is-in) .rich-text p,
 html.js-motion .project-copy.reveal:not(.is-in) p {
@@ -1801,14 +2000,6 @@ button:focus-visible {
 
 body.is-ready main {
   animation: rise 0.55s ease both;
-}
-
-.gallery-thumb {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.gallery-thumb:hover {
-  transform: translateY(-2px);
 }
 
 .home-section-head a:not(.more-link),
@@ -1990,8 +2181,7 @@ body.is-ready main {
   .projects,
   .home-section .projects,
   .gear,
-  .contact-stack,
-  .project-facts div {
+  .contact-stack {
     grid-template-columns: 1fr;
   }
 
@@ -2073,6 +2263,186 @@ body.is-ready main {
   }
 }
 
+/* Układ strony projektu na szerokim ekranie: opis i odtwarzacze po lewej, fakty po prawej. */
+@media (min-width: 960px) {
+  .page[data-projekt] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--project-gap);
+    align-content: start;
+    align-items: start;
+  }
+
+  .page[data-projekt] > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .page[data-projekt] > .back-link { grid-row: 1; justify-self: start; }
+  .page[data-projekt] > h1 { grid-row: 2; }
+  .page[data-projekt] > .detail-gallery { grid-row: 3; }
+
+  .page[data-projekt] > .project-copy {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+  }
+
+  .page[data-projekt] > .project-players {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+  }
+
+  .page[data-projekt] > .project-copy ~ .project-players {
+    grid-row: 5;
+    margin-top: var(--project-gap);
+  }
+
+  .page[data-projekt]:has(> .project-copy, > .project-players) > .project-facts:not(.project-players):not(:has(.project-embeds)) {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+  }
+
+  .page[data-projekt]:has(> .project-copy, > .project-players) > .project-facts:not(.project-players):not(:has(.project-embeds)) > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Same fakty zajmują całą szerokość w równych kolumnach. */
+  .page[data-projekt]:not(:has(> .project-copy, > .project-players)) > .project-facts:not(:has(.project-embeds)) {
+    grid-row: 4;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px 32px;
+    padding: 22px 24px 26px;
+  }
+
+  .page[data-projekt]:not(:has(> .project-copy, > .project-players)) > .project-facts:not(:has(.project-embeds)) > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    border: 0;
+  }
+
+  /* Starszy statyczny HTML z odtwarzaczami wśród faktów. */
+  .page[data-projekt] > .project-copy ~ .project-facts:not(.project-players):has(.project-embeds) {
+    grid-row: 5;
+    margin-top: var(--project-gap);
+  }
+}
+
+@media (max-width: 959px) {
+  .gallery-thumbs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .gallery-thumbs.is-collapsed > .gallery-thumb:nth-child(n + 11) {
+    display: none;
+  }
+
+  .gallery-thumbs.is-collapsible:has(> :nth-child(11)) + .gallery-more {
+    display: block;
+  }
+}
+
+@media (max-width: 740px) {
+  .page[data-projekt] {
+    --project-gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 56px;
+  }
+
+  .page[data-projekt] > .back-link {
+    margin-bottom: 16px;
+  }
+
+  .page[data-projekt] > h1 {
+    margin-bottom: 22px;
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+    line-height: 1.14;
+  }
+
+  .detail-gallery {
+    --gallery-pad: 10px;
+    --thumb-gap: 6px;
+  }
+
+  .gallery-stage {
+    height: min(100cqw, 60vh);
+    height: min(100cqw, 60svh);
+  }
+
+  .detail-gallery:is(.is-empty, :has(.gallery-stage img[src*="brak-zdjecia"])) .gallery-stage {
+    height: 170px;
+  }
+
+  .gallery-stage img[src*="brak-zdjecia"] {
+    width: 480px;
+    height: 300px;
+  }
+
+  .gallery-bar {
+    gap: 12px;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .gallery-bar:has(.gallery-counter) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gallery-bar:has(.gallery-counter) .gallery-controls {
+    margin-left: 0;
+  }
+
+  .gallery-bar .gallery-control:has(svg) {
+    margin-left: auto;
+  }
+
+  .gallery-bar:not(:has(.gallery-caption:not([hidden]))) .gallery-captions {
+    display: none;
+  }
+
+  .detail-gallery > .gallery-caption {
+    min-height: 0;
+  }
+
+  .gallery-captions > .gallery-caption {
+    padding-left: 10px;
+  }
+
+  .gallery-control {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gallery-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gallery-thumbs.is-collapsed > .gallery-thumb:nth-child(n + 9) {
+    display: none;
+  }
+
+  .gallery-thumbs.is-collapsible + .gallery-more {
+    display: block;
+  }
+
+  .project-copy {
+    font-size: 1.05rem;
+  }
+
+  .project-facts:not(.project-players) {
+    padding: 2px 16px;
+  }
+
+  .project-facts:not(.project-players) > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2120,6 +2490,25 @@ body.is-ready main {
     transform: none;
     clip-path: none;
     filter: none;
+  }
+
+  .gallery-thumb img,
+  .gallery-thumb video {
+    opacity: 0.62;
+  }
+
+  .gallery-thumb:hover img,
+  .gallery-thumb:hover video,
+  .gallery-thumb.is-active img,
+  .gallery-thumb.is-active video,
+  div.gallery-thumb img,
+  div.gallery-thumb video {
+    opacity: 1;
+  }
+
+  .gallery-stage img[src*="brak-zdjecia"] {
+    transform: translate(-50%, -50%);
+    clip-path: inset(4px);
   }
 
   .hero-gallery img:not(.is-on) {

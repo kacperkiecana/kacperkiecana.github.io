@@ -7,7 +7,6 @@ import html
 import json
 import re
 import ssl
-import struct
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -630,137 +629,16 @@ def facts_html(project: dict) -> str:
     if str(project.get("miejsce") or "").strip():
         rows.append(f'<div><dt>Miejsce projektu:</dt><dd>{esc(project.get("miejsce"))}</dd></div>')
     links = project_links(project)
+    players = ""
     if links:
-        rows.append(links_row(links, str(project.get("tytul") or "").strip()))
-    if not rows:
-        return ""
-    return '<dl class="project-facts">' + "".join(rows) + "</dl>"
-
-
-# Wymiary zdjęć i filmów, żeby ramka galerii miała dobry rozmiar, zanim plik się wczyta.
-def exif_orientation(tiff: bytes) -> int:
-    order = {b"II": "<", b"MM": ">"}.get(tiff[:2])
-    if not order or len(tiff) < 8:
-        return 1
-    ifd = struct.unpack(order + "I", tiff[4:8])[0]
-    if ifd + 2 > len(tiff):
-        return 1
-    for index in range(struct.unpack(order + "H", tiff[ifd:ifd + 2])[0]):
-        entry = ifd + 2 + index * 12
-        if entry + 12 > len(tiff):
-            break
-        tag, kind = struct.unpack(order + "HH", tiff[entry:entry + 4])
-        if tag == 0x0112 and kind == 3:
-            return struct.unpack(order + "H", tiff[entry + 8:entry + 10])[0]
-    return 1
-
-
-def jpeg_size(handle):
-    handle.seek(2)
-    orientation = 1
-    while True:
-        head = handle.read(4)
-        if len(head) < 4 or head[0] != 0xFF:
-            return None
-        marker = head[1]
-        if marker == 0xFF:
-            handle.seek(-3, 1)
-            continue
-        length = struct.unpack(">H", head[2:])[0]
-        if length < 2 or marker in (0xD9, 0xDA):
-            return None
-        body = handle.read(length - 2)
-        if marker == 0xE1 and body[:6] == b"Exif\x00\x00":
-            orientation = exif_orientation(body[6:])
-        elif 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
-            height, width = struct.unpack(">HH", body[1:5])
-            # Przeglądarka obraca zdjęcie zgodnie z orientacją EXIF.
-            return (height, width) if 5 <= orientation <= 8 else (width, height)
-
-
-def webp_size(head: bytes):
-    kind = head[12:16]
-    if kind == b"VP8X":
-        return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
-    if kind == b"VP8 ":
-        width, height = struct.unpack("<HH", head[26:30])
-        return width & 0x3FFF, height & 0x3FFF
-    if kind == b"VP8L":
-        bits = int.from_bytes(head[21:25], "little")
-        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
-    return None
-
-
-def mp4_boxes(handle, start: int, end: int):
-    pos = start
-    while pos + 8 <= end:
-        handle.seek(pos)
-        size, kind = struct.unpack(">I4s", handle.read(8))
-        body = pos + 8
-        if size == 1:
-            size = struct.unpack(">Q", handle.read(8))[0]
-            body = pos + 16
-        elif size == 0:
-            size = end - pos
-        if pos + size < body or pos + size > end:
-            return
-        yield kind, body, pos + size
-        pos += size
-
-
-def mp4_size(handle):
-    end = handle.seek(0, 2)
-    for kind, moov, moov_end in mp4_boxes(handle, 0, end):
-        if kind != b"moov":
-            continue
-        for kind, trak, trak_end in mp4_boxes(handle, moov, moov_end):
-            if kind != b"trak":
-                continue
-            for kind, tkhd, _ in mp4_boxes(handle, trak, trak_end):
-                if kind != b"tkhd":
-                    continue
-                handle.seek(tkhd)
-                data = handle.read(96)
-                matrix = 52 if data[0] == 1 else 40
-                a, b, _, _, d = struct.unpack(">5i", data[matrix:matrix + 20])
-                width, height = (value >> 16 for value in struct.unpack(">II", data[matrix + 36:matrix + 44]))
-                if width and height:
-                    return (height, width) if a == 0 and d == 0 and b else (width, height)
-    return None
-
-
-def media_size(src: str):
-    """Zwraca (szerokość, wysokość) pliku ze strony albo None, gdy nie da się ich odczytać."""
-    if src == "img/brak-zdjecia.svg?v=analog":
-        return 800, 500
-    try:
-        path = (ROOT / src).resolve()
-        if ROOT not in path.parents or not path.is_file():
-            return None
-        with path.open("rb") as handle:
-            head = handle.read(32)
-            size = None
-            if head[:8] == b"\x89PNG\r\n\x1a\n":
-                size = struct.unpack(">II", head[16:24])
-            elif head[:2] == b"\xff\xd8":
-                size = jpeg_size(handle)
-            elif head[:6] in (b"GIF87a", b"GIF89a"):
-                size = struct.unpack("<HH", head[6:10])
-            elif head[:4] == b"RIFF" and head[8:12] == b"WEBP":
-                size = webp_size(head)
-            elif path.suffix.lower() in (".mp4", ".mov"):
-                size = mp4_size(handle)
-    except (OSError, ValueError, IndexError, struct.error):
-        return None
-    return size if size and size[0] > 0 and size[1] > 0 else None
-
-
-def gallery_open(src: str) -> str:
-    size = media_size(src)
-    if not size:
-        return '<div class="detail-gallery"><div class="gallery-stage">'
-    ratio = f"{size[0] / size[1]:.5f}"
-    return f'<div class="detail-gallery has-ratio" style="--gallery-ratio: {ratio}"><div class="gallery-stage">'
+        row = links_row(links, str(project.get("tytul") or "").strip())
+        # Odtwarzacze trafiają do osobnego bloku pod opisem, tak jak w js/site.js.
+        if '<dd class="project-embeds">' in row:
+            players = '<dl class="project-facts project-players">' + row + "</dl>"
+        else:
+            rows.append(row)
+    facts = '<dl class="project-facts">' + "".join(rows) + "</dl>" if rows else ""
+    return facts + players
 
 
 def project_page(project: dict, name: str) -> str:
@@ -770,7 +648,7 @@ def project_page(project: dict, name: str) -> str:
     gallery = []
     if images:
         first = images[0]
-        gallery.append(gallery_open(first))
+        gallery.append('<div class="detail-gallery"><div class="gallery-stage">')
         if re.search(r"\.(mp4|webm|mov)$", first, re.I):
             gallery.append(f'<video src="{esc(first)}" controls playsinline></video>')
         else:
@@ -781,12 +659,13 @@ def project_page(project: dict, name: str) -> str:
             gallery.append(f'<p class="gallery-caption">{first_caption}</p>')
         if len(images) > 1:
             gallery.append('<div class="gallery-thumbs">')
-            for src in images:
+            for index, src in enumerate(images):
+                thumb = "gallery-thumb is-active" if index == 0 else "gallery-thumb"
                 if re.search(r"\.(mp4|webm|mov)$", src, re.I):
-                    gallery.append(f'<div class="gallery-thumb"><video src="{esc(src)}" muted playsinline></video></div>')
+                    gallery.append(f'<div class="{thumb}"><video src="{esc(src)}" muted playsinline></video></div>')
                 else:
                     alt = esc(photo_caption(project, src)[0])
-                    gallery.append(f'<div class="gallery-thumb"><img src="{esc(src)}" alt="{alt}" /></div>')
+                    gallery.append(f'<div class="{thumb}"><img src="{esc(src)}" alt="{alt}" loading="lazy" /></div>')
             gallery.append("</div>")
             rest = [inner for inner in (caption_inner(project, src) for src in images[1:]) if inner]
             if rest:
@@ -794,7 +673,7 @@ def project_page(project: dict, name: str) -> str:
         gallery.append("</div>")
     else:
         gallery.append(
-            gallery_open("img/brak-zdjecia.svg?v=analog")
+            '<div class="detail-gallery is-empty"><div class="gallery-stage">'
             + '<img src="img/brak-zdjecia.svg?v=analog" alt="" />'
             "</div></div>"
         )

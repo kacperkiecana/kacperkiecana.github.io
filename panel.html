@@ -179,6 +179,12 @@
         <div class="portfolio-layout">
           <div>
             <button type="button" class="save" id="add-project">Dodaj projekt</button>
+            <label class="project-sort">Sortowanie według daty wykonania
+              <select id="project-sort">
+                <option value="najnowsze">Od najnowszych</option>
+                <option value="najstarsze">Od najstarszych</option>
+              </select>
+            </label>
             <div id="project-list" class="project-list"></div>
           </div>
           <form id="project-form" class="project-form" hidden>
@@ -209,13 +215,13 @@
             </div>
             <div class="editor-field">
               <p class="field-label">Mój udział w projekcie</p>
-              <p class="hint">Jeśli tę rolę wykonywałeś z kimś jeszcze, dopisz te osoby obok. Na stronie pojawi się dopisek „wspólnie z”, żeby było jasne, że one też to robiły. Żeby zmienić kolejność, złap uchwyt po lewej i przeciągnij rolę w inne miejsce.</p>
+              <p class="hint">Jeśli tę rolę wykonywałeś z kimś jeszcze, dopisz te osoby obok. Na stronie pojawi się dopisek „wspólnie z”, żeby było jasne, że one też to robiły. Żeby zmienić kolejność, złap uchwyt po lewej i przeciągnij rolę w inne miejsce albo użyj strzałek.</p>
               <div id="role-list" class="stack-list"></div>
               <button type="button" class="ghost" id="add-role">Dodaj rolę</button>
             </div>
             <div class="editor-field">
               <p class="field-label">Inne osoby w projekcie</p>
-              <p class="hint">Wypisz pozostałych twórców, na przykład reżysera, scenarzystę albo operatora. Żeby zmienić kolejność, złap uchwyt po lewej i przeciągnij osobę w inne miejsce.</p>
+              <p class="hint">Wypisz pozostałych twórców, na przykład reżysera, scenarzystę albo operatora. Żeby zmienić kolejność, złap uchwyt po lewej i przeciągnij osobę w inne miejsce albo użyj strzałek.</p>
               <div id="creator-list" class="stack-list"></div>
               <button type="button" class="ghost" id="add-creator">Dodaj osobę</button>
             </div>

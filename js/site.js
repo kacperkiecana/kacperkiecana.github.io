@@ -14,8 +14,6 @@
   let heroTimer = null;
   const soundcloudResolved = new Map();
   const soundcloudPending = new Map();
-  /* Proporcje (szerokość / wysokość) zdjęć i filmów, żeby ramka miała dobry rozmiar przed wczytaniem. */
-  const mediaRatios = new Map([["img/brak-zdjecia.svg?v=analog", 800 / 500]]);
 
   try {
     const response = await fetch("dane/tresc.json", { cache: "no-store" });
@@ -724,7 +722,6 @@
     const projectId = root.getAttribute("data-project-id") || new URLSearchParams(location.search).get("id");
     const project = projekty.find((item) => item.id === projectId);
     rememberResolvedSoundcloud(root);
-    rememberMediaRatios(root);
     root.replaceChildren();
     if (!project) {
       const missing = document.createElement("p");
@@ -756,7 +753,7 @@
 
     const images = projectMedia(project);
     root.append(back, heading);
-    root.append(projectGallery(images.length ? images : ["img/brak-zdjecia.svg?v=analog"], title, captions));
+    root.append(projectGallery(images, title, captions));
     if (description) {
       const text = document.createElement("div");
       text.className = "project-copy rich-text";
@@ -770,8 +767,13 @@
     addFactCreators(facts, i18n.ui("project.creators"), creators);
     addFact(facts, i18n.ui("project.date"), project.data || "");
     addFact(facts, i18n.ui("project.place"), place);
-    addFactLinks(facts, i18n.ui("project.link"), projectLinks(project), title);
+    // Linki z odtwarzaczami trafiają do osobnego bloku pod opisem; zwykłe linki zostają w faktach.
+    const links = projectLinks(project);
+    const players = document.createElement("dl");
+    players.className = "project-facts project-players";
+    addFactLinks(links.some((url) => parseEmbed(url)) ? players : facts, i18n.ui("project.link"), links, title);
     if (facts.childElementCount) root.append(facts);
+    if (players.childElementCount) root.append(players);
   }
 
   async function projectCaptions(project) {
@@ -830,98 +832,152 @@
     return (caption && caption.text) || fallback;
   }
 
-  function mediaRatio(node) {
-    const width = node.tagName === "VIDEO" ? node.videoWidth : node.naturalWidth;
-    const height = node.tagName === "VIDEO" ? node.videoHeight : node.naturalHeight;
-    return width > 0 && height > 0 ? width / height : 0;
-  }
-
-  function rememberMediaRatio(node) {
-    const src = node.getAttribute("src");
-    const ratio = mediaRatio(node);
-    if (src && ratio) mediaRatios.set(src, ratio);
-    return ratio;
-  }
-
-  function rememberMediaRatios(root) {
-    const gallery = root.querySelector(".detail-gallery");
-    if (!gallery) return;
-    gallery.querySelectorAll("img, video").forEach(rememberMediaRatio);
-    // Proporcje zapisane przez generuj_html.py, gdy zdjęcie jeszcze się wczytuje.
-    const first = gallery.querySelector(".gallery-stage img, .gallery-stage video");
-    const src = first && first.getAttribute("src");
-    const ratio = parseFloat(gallery.style.getPropertyValue("--gallery-ratio"));
-    if (src && ratio > 0 && !mediaRatios.has(src)) mediaRatios.set(src, ratio);
-  }
-
+  /* Ramka galerii ma stały rozmiar z CSS, a zdjęcie mieści się w niej w całości. */
   function projectGallery(images, title, captions = new Map()) {
     const gallery = document.createElement("div");
     gallery.className = "detail-gallery";
-    const stage = document.createElement("button");
-    stage.type = "button";
-    stage.className = "gallery-stage";
+    if (!images.length) {
+      gallery.classList.add("is-empty");
+      const frame = document.createElement("div");
+      frame.className = "gallery-stage";
+      frame.append(mediaPreview("img/brak-zdjecia.svg?v=analog", "", false));
+      gallery.append(frame);
+      return gallery;
+    }
+
+    const english = i18n.lang() === "en";
+    const many = images.length > 1;
     let current = 0;
     let featured = mediaPreview(images[0], captionAlt(captions, images[0], title), false);
 
-    function setRatio(ratio) {
-      gallery.style.setProperty("--gallery-ratio", String(ratio));
-      gallery.classList.add("has-ratio");
-    }
-
-    /* Nieznane proporcje: do czasu wczytania zostaje poprzednia ramka albo 16:9. */
-    function fitGallery(node, src) {
-      const known = rememberMediaRatio(node) || mediaRatios.get(src);
-      if (known) setRatio(known);
-      else if (!gallery.classList.contains("has-ratio")) setRatio(16 / 9);
-      const update = () => {
-        const ratio = rememberMediaRatio(node);
-        if (ratio && node === featured) setRatio(ratio);
-      };
-      if (node.tagName === "VIDEO") {
-        node.addEventListener("loadedmetadata", update);
-        node.addEventListener("resize", update);
-      } else if (!node.complete) {
-        node.addEventListener("load", update, { once: true });
-      }
-    }
-
-    fitGallery(featured, images[0]);
+    const stage = document.createElement("button");
+    stage.type = "button";
+    stage.className = "gallery-stage";
     stage.append(featured);
-    stage.addEventListener("click", () => openLightbox(images, current, title, captions));
+    const open = () => openLightbox(images, current, title, captions, many ? select : null);
+    stage.addEventListener("click", open);
     gallery.append(stage);
 
-    const caption = captions.size ? captionBox("gallery-caption") : null;
-    if (caption) {
-      fillCaption(caption, captions.get(images[0]));
-      gallery.append(caption);
-    }
+    const bar = document.createElement("div");
+    bar.className = "gallery-bar";
+    // Wszystkie podpisy leżą w jednym miejscu, więc pasek ma wysokość najdłuższego i nie skacze.
+    const captionStack = document.createElement("div");
+    captionStack.className = "gallery-captions";
+    const captionBoxes = images.map((src) => {
+      const box = captionBox("gallery-caption");
+      fillCaption(box, captions.get(src));
+      captionStack.append(box);
+      return box;
+    });
+    const controls = document.createElement("div");
+    controls.className = "gallery-controls";
+    bar.append(captionStack, controls);
+    gallery.append(bar);
 
-    if (images.length > 1) {
+    const control = (label, content, action) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-control";
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      button.append(content);
+      button.addEventListener("click", action);
+      controls.append(button);
+      return button;
+    };
+
+    let counter = null;
+    if (many) {
+      control(i18n.ui("gallery.prev"), "‹", () => select(current - 1));
+      counter = document.createElement("span");
+      counter.className = "gallery-counter";
+      counter.setAttribute("aria-live", "polite");
+      controls.append(counter);
+      control(i18n.ui("gallery.next"), "›", () => select(current + 1));
+    }
+    control(english ? "Open fullscreen" : "Powiększ na pełny ekran", expandIcon(), open);
+
+    const thumbButtons = [];
+    let setExpanded = null;
+    if (many) {
       const thumbs = document.createElement("div");
       thumbs.className = "gallery-thumbs";
       images.forEach((src, index) => {
         const thumb = document.createElement("button");
         thumb.type = "button";
         thumb.className = "gallery-thumb";
-        const preview = mediaPreview(src, captionAlt(captions, src, ""), true);
+        const number = (english ? "Photo " : "Zdjęcie ") + (index + 1) + (english ? " of " : " z ") + images.length;
+        const alt = captionAlt(captions, src, "");
+        thumb.setAttribute("aria-label", alt ? number + ": " + alt : number);
+        const preview = mediaPreview(src, "", true);
+        if (preview.tagName === "IMG") preview.loading = "lazy";
         thumb.append(preview);
+        // Pierwsze kliknięcie pokazuje zdjęcie w ramce, drugie otwiera pełny ekran.
         thumb.addEventListener("click", () => {
-          const next = mediaPreview(src, captionAlt(captions, src, title), false);
-          featured.replaceWith(next);
-          featured = next;
-          rememberMediaRatio(preview);
-          fitGallery(next, src);
-          if (caption) {
-            current = index;
-            fillCaption(caption, captions.get(src));
-          }
-          openLightbox(images, index, title, captions);
+          if (index === current) open();
+          else select(index);
         });
+        thumbButtons.push(thumb);
         thumbs.append(thumb);
       });
       gallery.append(thumbs);
+      // Duże galerie pokazują na start dwa rzędy miniatur; liczbę kolumn ustala CSS.
+      if (images.length > 8) {
+        thumbs.classList.add("is-collapsible");
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "gallery-more";
+        setExpanded = (expanded) => {
+          thumbs.classList.toggle("is-collapsed", !expanded);
+          more.setAttribute("aria-expanded", String(expanded));
+          more.textContent = expanded
+            ? (english ? "Show fewer photos" : "Zwiń miniatury")
+            : (english ? "Show all photos (" : "Pokaż wszystkie zdjęcia (") + images.length + ")";
+        };
+        more.addEventListener("click", () => setExpanded(thumbs.classList.contains("is-collapsed")));
+        setExpanded(false);
+        gallery.append(more);
+      }
     }
+
+    function mark() {
+      captionBoxes.forEach((box, index) => box.classList.toggle("is-active", index === current));
+      thumbButtons.forEach((thumb, index) => {
+        thumb.classList.toggle("is-active", index === current);
+        if (index === current) thumb.setAttribute("aria-current", "true");
+        else thumb.removeAttribute("aria-current");
+      });
+      if (counter) counter.textContent = current + 1 + " / " + images.length;
+      const active = thumbButtons[current];
+      if (setExpanded && active && active.isConnected && !active.getClientRects().length) setExpanded(true);
+    }
+
+    function select(nextIndex) {
+      const index = (nextIndex + images.length) % images.length;
+      if (index === current) return;
+      current = index;
+      const next = mediaPreview(images[index], captionAlt(captions, images[index], title), false);
+      next.classList.add("is-switched");
+      featured.replaceWith(next);
+      featured = next;
+      mark();
+    }
+
+    mark();
     return gallery;
+  }
+
+  function expandIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.8");
+    svg.append(path);
+    return svg;
   }
 
   function projectMedia(project) {
@@ -960,7 +1016,7 @@
     return video;
   }
 
-  function openLightbox(images, start, title, captions = new Map()) {
+  function openLightbox(images, start, title, captions = new Map(), onChange = null) {
     closeLightbox();
     let index = start;
     const box = document.createElement("div");
@@ -999,6 +1055,7 @@
 
     function show(nextIndex) {
       index = (nextIndex + images.length) % images.length;
+      if (onChange) onChange(index);
       const src = images[index];
       if (caption) {
         fillCaption(caption, captions.get(src));

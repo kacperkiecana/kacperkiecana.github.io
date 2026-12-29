@@ -320,8 +320,8 @@
     {
       "id": "projekt-1798130921769",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Analogowa sesja nagraniowa (Projekt uczelniany) - zespół jazzowy",
-      "opis": "",
+      "tytul": "Nie jest źle — sesja analogowa",
+      "opis": "<p style=\"text-align: justify;\">Analogowa sesja nagraniowa z overdubbingiem utworu „Nie jest źle” (muz. Krzysztof Komeda, sł. Agnieszka Osiecka) w wykonaniu zespołu (fortepian, perkusja, trąbka, wokal), zrealizowana w Studio A12 AMKP w lutym 2026 roku (6 min 26 s). Rejestrację i miks przeprowadzono w pełni analogowo na rejestratorze Tascam Studio Bridge oraz konsoletach SSL BiG SiX i Mackie PRO FX22, łącząc podwójne omikrofonowanie fortepianu (XY i AB oraz room) z rozbudowanym zestawem na perkusji - obejmującym stopę, werbel, hi-hat, tomy, overheady i mikrofon room. Podczas miksu wykorzystano wbudowane korektory i filtry dolnozaporowe konsolet, kompresję kanałową oraz zewnętrzny kompresor na perkusji (dbx 166XL) i pogłos sprzętowy na wokalu (Lexicon MX400XL).</p>",
       "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
       "role": [
         {
@@ -343,16 +343,106 @@
       ],
       "tworcy": [
         {
+          "rola": "Kompozytor",
+          "osoba": "Krzysztof Komeda"
+        },
+        {
+          "rola": "Tekst",
+          "osoba": "Agnieszka Osiecka"
+        },
+        {
           "rola": "Asystent realizatora nagrania",
           "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Magdalena Gierek"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Beniamin Gleń"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jan Pałdyna"
+        },
+        {
+          "rola": "Trąbka",
+          "osoba": "Jakub Soczek"
         }
       ],
       "data": "Styczeń 2025",
       "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
+      "link": "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b",
+      "linki": [
+        "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg",
+        "projekty/projekt-1798130921769/DRUMS-REC---SSL.jpeg",
+        "projekty/projekt-1798130921769/IMG_5506.jpg",
+        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg",
+        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg",
+        "projekty/projekt-1798130921769/MIX---Reverb.jpeg",
+        "projekty/projekt-1798130921769/PIANIST.jpeg",
+        "projekty/projekt-1798130921769/DRUMS-2.jpeg",
+        "projekty/projekt-1798130921769/TRUMPETER.jpeg",
+        "projekty/projekt-1798130921769/VOCALIST.jpeg"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg": {
+          "opis": "Krosownica podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-REC---SSL.jpeg": {
+          "opis": "Konsoleta SSL BIG SIX podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/IMG_5506.jpg": {
+          "opis": "Konsoleta Mackie PRO FX22 podczas nagrań",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg": {
+          "opis": "Tascam Studio Bridge podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg": {
+          "opis": "Ustawienia parametrów kompresora DBX 166XL",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/MIX---Reverb.jpeg": {
+          "opis": "Ustawienia parametrów efektu pogłosowego Lexicon MX400XL",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/PIANIST.jpeg": {
+          "opis": "Nagranie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-2.jpeg": {
+          "opis": "Zestaw perkusyjny podczas nagrywania",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/TRUMPETER.jpeg": {
+          "opis": "Nagranie trąbki",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/VOCALIST.jpeg": {
+          "opis": "Nagranie wokalu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      }
     },
     {
       "id": "projekt-1798130796077",
@@ -733,7 +823,7 @@
     {
       "id": "projekt-1798126242354",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie pianisty Mirona Gomułki",
+      "tytul": "Glassworks: Opening - nagranie studyjne",
       "opis": "<p style=\"text-align: justify;\">Nagranie odbyło się dnia 20.06.2026 r., w studio A12 Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie. Nagrywanym wykonawcą był pianista Miron Gomułka, który zagrał kompozycję Philipa Glassa „Glassworks: Opening”. Do nagrania korzystano z wyposażenia Studio A12 Krakowskiej Akademii Muzycznej. Użyto kilku technik mikrofonowych w tym techniki LCR, Decca, ORTF oraz pary mikrofonów umiejscowionych wewnątrz instrumentu.</p>",
       "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
       "role": [
@@ -758,6 +848,10 @@
         {
           "rola": "Fortepian",
           "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Kompozytor",
+          "osoba": "Philip Glass"
         }
       ],
       "data": "czerwiec 2026",
@@ -855,13 +949,14 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "zdjecieGlowne": "projekty/projekt-1798126242354/IMG_6371.jpg"
+      "zdjecieGlowne": "projekty/projekt-1798126242354/IMG_6371.jpg",
+      "ukonczony": true
     },
     {
       "id": "projekt-1798125974081",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie utworu \"Jajecznica\"",
-      "opis": "",
+      "tytul": "Jajecznica - nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Autorski utwór <i>Jajecznica</i> w stylistyce reggae, zarejestrowany w studiu na 13 ścieżkach (fortepian, zestaw perkusyjny, gitara basowa, flet oraz wokal), dla którego zrealizowano nagranie, miks oraz mastering. Realizacja opierała się na kontrolowanej separacji źródeł — z osobnym pomieszczeniem dla wokalu, ekranami z pleksi na sali nagraniowej, podwójnym ujęciem AB na fortepianie oraz pięciomikrofonowym omikrofonowaniem perkusji (stopa, werbel, hi-hat i para overheadów). W miksie zastosowano m.in. równoległe przechwycenie basu (DI i mikrofon) oraz pracę na grupach z kompresją, saturacją i pogłosami.</p>",
       "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
       "role": [
         {
@@ -891,6 +986,10 @@
           "osoba": "Magdalena Signus"
         },
         {
+          "rola": "Tekst",
+          "osoba": "Julia Dobrowolska"
+        },
+        {
           "rola": "Wokal",
           "osoba": "Julia Dobrowolska"
         },
@@ -917,8 +1016,90 @@
       "linki": [
         "https://on.soundcloud.com/YwpDIUeW7OlMuDIsxq"
       ],
-      "zdjecia": [],
-      "przypiety": false
+      "zdjecia": [
+        "projekty/projekt-1798125974081/IMG_6466.jpg",
+        "projekty/projekt-1798125974081/IMG_6465.jpg",
+        "projekty/projekt-1798125974081/IMG_6469.jpg",
+        "projekty/projekt-1798125974081/IMG_6471.jpg",
+        "projekty/projekt-1798125974081/IMG_6473.jpg",
+        "projekty/projekt-1798125974081/IMG_6474.jpg",
+        "projekty/projekt-1798125974081/IMG_6483.jpg",
+        "projekty/projekt-1798125974081/IMG_6485.jpg",
+        "projekty/projekt-1798125974081/IMG_6487.jpg",
+        "projekty/projekt-1798125974081/IMG_6488.jpg",
+        "projekty/projekt-1798125974081/IMG_6492.jpg",
+        "projekty/projekt-1798125974081/IMG_6497.jpg",
+        "projekty/projekt-1798125974081/IMG_6500.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798125974081/IMG_6466.jpg": {
+          "opis": "Pozycja mikrofonów Piano In AB",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6465.jpg": {
+          "opis": "Pozycja mikrofonów Piano In AB",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6469.jpg": {
+          "opis": "Pozycja mikrofonów Piano Out AB",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6471.jpg": {
+          "opis": "Stanowisko flecistki oraz ustawienie pieca gitarowego wraz z mikrofonami",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6473.jpg": {
+          "opis": "Stanowisko flecistki oraz ustawienie pieca gitarowego wraz z mikrofonami",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6474.jpg": {
+          "opis": "Ustawienie mikrofonu względem pieca gitarowego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6483.jpg": {
+          "opis": "Zestaw perkusyjny wraz z omikrofonowaniem oraz zastosowanymi osłonami akustycznymi (front)",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6485.jpg": {
+          "opis": "Zestaw perkusyjny wraz z omikrofonowaniem oraz zastosowanymi osłonami akustycznymi (tył)",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6487.jpg": {
+          "opis": "Werbel oraz skierowany na niego mikrofon dynamiczny",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6488.jpg": {
+          "opis": "Talerz HiHat oraz skierowany na niego mikrofon pojemnościowy",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6492.jpg": {
+          "opis": "Ustawienie mikrofonu względem bębna basowego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6497.jpg": {
+          "opis": "Ustawienie wokalistki względem mikrofonu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125974081/IMG_6500.jpg": {
+          "opis": "Ustawienie wokalistki względem mikrofonu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798125815945",
@@ -1083,7 +1264,7 @@
       "id": "projekt-1798078289892",
       "zakladka": "zakladka-1798071447777",
       "tytul": "\"Romeo Cracks\" EP",
-      "opis": "<p style=\"text-align: justify;\">EP-ka <i>Romeo Cracks</i> to wydawnictwo z pogranicza jazzu i muzyki filmowej, nagrane przez Jeremi Goraj Trio na potrzeby krótkometrażowego filmu w reżyserii Julii Klijer. Na minialbumie znalazły się dwa utwory skomponowane przez Jeremiego Goraja i zrealizowane w klasycznym składzie tria: fortepian, kontrabas oraz perkusja. Całość stanowi zarówno oryginalną ścieżkę dźwiękową obrazu, jak i samodzielną formę muzyczną, zarejestrowaną podczas sesji w Studio A12 AMKP.</p>",
+      "opis": "<p style=\"text-align: justify;\">EP-ka Romeo Cracks to wydawnictwo z pogranicza jazzu i muzyki filmowej, nagrane przez Jeremi Goraj Trio na potrzeby krótkometrażowego filmu w reżyserii Julii Klijer. Na minialbumie znalazły się dwa utwory skomponowane przez Jeremiego Goraja i zrealizowane w klasycznym składzie tria: fortepian, kontrabas oraz perkusja. Całość stanowi zarówno oryginalną ścieżkę dźwiękową obrazu, jak i samodzielną formę muzyczną, zarejestrowaną podczas sesji w Studio A12 AMKP. Podczas nagrania zastosowano stereo AB na fortepianie, omikrofonowanie perkusji obejmujące stopę, werbel, hi-hat oraz overheady, mikrofon zamocowany bezpośrednio na kontrabasie, a także mono room tone.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix (Miron Gomułka), Mastering (Miron Gomułka)",
       "role": [
         {
@@ -1125,18 +1306,26 @@
       "miejsce": "Kraków, Studio A12, AMKP",
       "link": "https://open.spotify.com/intl-pl/album/4CaqNLq4OcMu6Sma1tKkgT?si=ms6wqnpXSn2e-8PYauUWDQ",
       "linki": [
-        "https://open.spotify.com/intl-pl/album/4CaqNLq4OcMu6Sma1tKkgT?si=ms6wqnpXSn2e-8PYauUWDQ"
+        "https://open.spotify.com/intl-pl/album/4CaqNLq4OcMu6Sma1tKkgT?si=ms6wqnpXSn2e-8PYauUWDQ",
+        "https://www.instagram.com/share/Q3MM0JQw7"
       ],
       "zdjecia": [
-        "projekty/projekt-1798078289892/Romeo-Cracks.png"
+        "projekty/projekt-1798078289892/Romeo-Cracks.png",
+        "projekty/projekt-1798078289892/IMG_5913.jpg"
       ],
       "przypiety": true,
       "podpisyZdjec": {
         "projekty/projekt-1798078289892/Romeo-Cracks.png": {
           "opis": "Okładka EP",
-          "autor": "Jeremi Goraj"
+          "autor": ""
+        },
+        "projekty/projekt-1798078289892/IMG_5913.jpg": {
+          "opis": "Ustawienie instrumentów oraz mikrofonów",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
         }
-      }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798075401562",
