@@ -732,8 +732,8 @@
     {
       "id": "projekt-1798126242354",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie fortepianu - Miron Gomułka",
-      "opis": "<p>Nagrany utwór: Glassworks: opening - Philip Glass</p>",
+      "tytul": "Studyjne nagranie pianisty Mirona Gomułki",
+      "opis": "<p style=\"text-align: justify;\">Nagranie odbyło się dnia 20.06.2026 r., w studio A12 Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie. Nagrywanym wykonawcą był pianista Miron Gomułka, który zagrał kompozycję Philipa Glassa „Glassworks: Opening”. Do nagrania korzystano z wyposażenia Studio A12 Krakowskiej Akademii Muzycznej. Użyto kilku technik mikrofonowych w tym techniki LCR, Decca, ORTF oraz pary mikrofonów umiejscowionych wewnątrz instrumentu.</p>",
       "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
       "role": [
         {
@@ -765,8 +765,96 @@
       "linki": [
         "https://on.soundcloud.com/esHtWzVn3ARxGUMDfB"
       ],
-      "zdjecia": [],
-      "przypiety": false
+      "zdjecia": [
+        "projekty/projekt-1798126242354/IMG_6371.jpg",
+        "projekty/projekt-1798126242354/IMG_6363.jpg",
+        "projekty/projekt-1798126242354/IMG_6364.jpg",
+        "projekty/projekt-1798126242354/IMG_6367.jpg",
+        "projekty/projekt-1798126242354/IMG_6366.jpg",
+        "projekty/projekt-1798126242354/IMG_6365.jpg",
+        "projekty/projekt-1798126242354/IMG_6389.jpg",
+        "projekty/projekt-1798126242354/IMG_6368.jpg",
+        "projekty/projekt-1798126242354/IMG_6361.jpg",
+        "projekty/projekt-1798126242354/IMG_6369.jpg",
+        "projekty/projekt-1798126242354/IMG_6370.jpg",
+        "projekty/projekt-1798126242354/IMG_6373.jpg",
+        "projekty/projekt-1798126242354/IMG_6386.jpg",
+        "projekty/projekt-1798126242354/IMG_6387.jpg"
+      ],
+      "przypiety": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798126242354/IMG_6371.jpg": {
+          "opis": "Ustawienie technik nagraniowych LCR oraz Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6363.jpg": {
+          "opis": "Ustawienie mikrofonów techniki nagraniowej LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6364.jpg": {
+          "opis": "Ustawienie mikrofonów techniki nagraniowej LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6367.jpg": {
+          "opis": "Ustawienie mikrofonów techniki nagraniowej Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6366.jpg": {
+          "opis": "Lewy mikrofon techniki nagraniowej Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6365.jpg": {
+          "opis": "Prawy mikrofon techniki nagraniowej Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6389.jpg": {
+          "opis": "Ustawienie mikrofonów techniki nagraniowej Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6368.jpg": {
+          "opis": "Ustawienie technik nagraniowych LCR oraz Decca",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6361.jpg": {
+          "opis": "Mikrofony umiejscowione w środku instrumentu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6369.jpg": {
+          "opis": "Technika nagraniowa ORTF – od przodu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6370.jpg": {
+          "opis": "Technika nagraniowa ORTF – od tyłu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6373.jpg": {
+          "opis": "Stanowisko realizatora nagrania",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6386.jpg": {
+          "opis": "Preampy mikrofonowe",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126242354/IMG_6387.jpg": {
+          "opis": "Ustawienie mikrofonów techniki nagraniowej LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798126242354/IMG_6371.jpg"
     },
     {
       "id": "projekt-1798125974081",
@@ -1069,7 +1157,24 @@
         }
       ],
       "tworcy": [],
-      "linki": []
+      "linki": [],
+      "podpisyZdjec": {
+        "projekty/projekt-1798075401562/Dzik-i-wiewiorka-przy-pochodniach.png": {
+          "opis": "Fragment rozgrywki",
+          "autor": "Miłosz Kospin",
+          "rodzaj": "Zrzut ekranu"
+        },
+        "projekty/projekt-1798075401562/Kot-i-szop-przy-pochodniach.png": {
+          "opis": "Fragment rozgrywki",
+          "autor": "Miłosz Kospin",
+          "rodzaj": "Zrzut ekranu"
+        },
+        "projekty/projekt-1798075401562/Rzeka-w-hubie.png": {
+          "opis": "Fragment rozgrywki",
+          "autor": "Miłosz Kospin",
+          "rodzaj": "Zrzut ekranu"
+        }
+      }
     },
     {
       "id": "projekt-1798071629106",
@@ -1085,7 +1190,7 @@
         "projekty/projekt-1798071629106/3.png",
         "projekty/projekt-1798071629106/1.png"
       ],
-      "przypiety": true,
+      "przypiety": false,
       "role": [
         {
           "rola": "Reżyseria dźwięku",
@@ -1097,7 +1202,24 @@
         }
       ],
       "tworcy": [],
-      "linki": []
+      "linki": [],
+      "podpisyZdjec": {
+        "projekty/projekt-1798071629106/2.png": {
+          "opis": "Lokalizacja początkowa",
+          "autor": "Michał Mertens",
+          "rodzaj": "Zrzut ekranu"
+        },
+        "projekty/projekt-1798071629106/3.png": {
+          "opis": "Lokalizacja początkowa",
+          "autor": "Michał Mertens",
+          "rodzaj": "Zrzut ekranu"
+        },
+        "projekty/projekt-1798071629106/1.png": {
+          "opis": "Lokalizacja początkowa",
+          "autor": "Michał Mertens",
+          "rodzaj": "Zrzut ekranu"
+        }
+      }
     },
     {
       "id": "projekt-1798071486082",

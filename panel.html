@@ -87,7 +87,7 @@
           <p class="field-label">Zdjęcia na górze strony</p>
           <p class="hint">Dodaj jedno albo kilka zdjęć. Jeśli będzie ich kilka, na stronie będą się zmieniać co 3 sekundy.</p>
           <div id="start-photo-list" class="photo-list"></div>
-          <label class="upload">Dodaj zdjęcia <input id="start-photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple /></label>
+          <label class="upload">Dodaj zdjęcia <input id="start-photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif" multiple /></label>
         </div>
         <button type="button" class="save" data-save>Zapisz stronę główną</button>
       </section>
@@ -130,20 +130,35 @@
         </div>
         <div class="project-search">
           <p class="field-label">Szukaj projektu</p>
-          <p class="hint">Filtry można łączyć. Puste pola pokazują projekty z wybranej zakładki. Przy wyszukiwaniu widać pasujące projekty ze wszystkich zakładek.</p>
+          <p class="hint">W każdym filtrze możesz dodać kilka wartości: wybierz podpowiedź albo wpisz tekst i naciśnij Enter lub „Dodaj”. Projekt musi pasować do wszystkich wybranych wartości. Filtry można łączyć. Puste pola pokazują projekty z wybranej zakładki. Przy wyszukiwaniu widać pasujące projekty ze wszystkich zakładek.</p>
           <div class="project-search-fields">
-            <label>Moja rola
-              <input id="filter-role" type="search" placeholder="np. Mix" autocomplete="off" list="filter-role-options" />
-            </label>
-            <label>Osoba w projekcie
-              <input id="filter-person" type="search" placeholder="np. Olga Król" autocomplete="off" list="filter-person-options" />
-            </label>
-            <label>Słowo w tytule lub opisie
-              <input id="filter-keyword" type="search" placeholder="np. recital" autocomplete="off" />
-            </label>
+            <div class="filter-field" data-filter="role">
+              <label for="filter-role">Moja rola</label>
+              <div class="filter-entry">
+                <input id="filter-role" type="search" placeholder="np. Mix" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-role-options" />
+                <button type="button" class="ghost" data-filter-add>Dodaj</button>
+                <ul class="filter-options" id="filter-role-options" role="listbox" aria-label="Podpowiedzi ról" hidden></ul>
+              </div>
+              <div class="filter-chips" data-filter-chips hidden></div>
+            </div>
+            <div class="filter-field" data-filter="person">
+              <label for="filter-person">Osoba w projekcie</label>
+              <div class="filter-entry">
+                <input id="filter-person" type="search" placeholder="np. Olga Król" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-person-options" />
+                <button type="button" class="ghost" data-filter-add>Dodaj</button>
+                <ul class="filter-options" id="filter-person-options" role="listbox" aria-label="Podpowiedzi osób" hidden></ul>
+              </div>
+              <div class="filter-chips" data-filter-chips hidden></div>
+            </div>
+            <div class="filter-field" data-filter="keyword">
+              <label for="filter-keyword">Słowo w tytule lub opisie</label>
+              <div class="filter-entry">
+                <input id="filter-keyword" type="search" placeholder="np. recital" autocomplete="off" />
+                <button type="button" class="ghost" data-filter-add>Dodaj</button>
+              </div>
+              <div class="filter-chips" data-filter-chips hidden></div>
+            </div>
           </div>
-          <datalist id="filter-role-options"></datalist>
-          <datalist id="filter-person-options"></datalist>
           <div class="project-search-actions">
             <button type="button" class="ghost" id="filter-clear">Wyczyść filtry</button>
             <p class="hint" id="filter-status" hidden></p>
@@ -175,6 +190,7 @@
                   <button type="button" data-cmd="formatBlock" data-value="h2" title="Nagłówek">Nagłówek</button>
                   <button type="button" data-cmd="formatBlock" data-value="p" title="Akapit">Akapit</button>
                   <button type="button" data-cmd="insertUnorderedList" title="Lista">Lista</button>
+                  <button type="button" data-cmd="justify" aria-pressed="false" title="Wyjustuj zaznaczone akapity. Kliknij ponownie, żeby wrócić do zwykłego wyrównania.">Wyjustuj</button>
                 </div>
                 <div class="editor-area tall" id="opis" contenteditable="true"></div>
               </div>
@@ -199,10 +215,19 @@
               <div id="link-list" class="stack-list"></div>
               <button type="button" class="ghost" id="add-link">Dodaj link</button>
             </div>
-            <div>
+            <div class="editor-field">
               <p class="field-label">Zdjęcia i filmy</p>
-              <div id="photo-list" class="photo-list"></div>
-              <label class="upload">Dodaj zdjęcia albo filmy <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple /></label>
+              <p class="hint">Przy każdym zdjęciu możesz dopisać, co na nim widać, jaki to rodzaj materiału i kto je zrobił. Rodzaj wybierz z podpowiedzi albo wpisz własny. Wszystkie pola są nieobowiązkowe. Podpisy zapiszesz przyciskiem „Zapisz projekt”.</p>
+              <p class="hint" id="photo-order-hint" hidden>Żeby zmienić kolejność, złap uchwyt ⋮⋮ i przeciągnij zdjęcie wyżej albo niżej, lub użyj strzałek. „Zdjęcie główne” pokaże się na podglądzie projektu; bez wyboru jest nim pierwsze z listy. Te zmiany też zapiszesz przyciskiem „Zapisz projekt”.</p>
+              <div id="photo-list" class="photo-list photo-rows"></div>
+              <p class="sr-only" id="photo-order-status" aria-live="polite"></p>
+              <datalist id="photo-kind-options">
+                <option value="Zdjęcie"></option>
+                <option value="Zrzut ekranu"></option>
+                <option value="Obraz"></option>
+                <option value="Grafika"></option>
+              </datalist>
+              <label class="upload">Dodaj zdjęcia albo filmy <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif,video/mp4,video/webm,video/quicktime" multiple /></label>
             </div>
             <div class="form-actions">
               <button type="submit" class="save">Zapisz projekt</button>

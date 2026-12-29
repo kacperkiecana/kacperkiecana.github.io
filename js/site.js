@@ -677,6 +677,9 @@
     const title = await i18n.translate(project.tytul || "");
     const role = await formatProjectRole(project);
     const date = project.data ? await i18n.translate(project.data) : "";
+    const cover = projectCover(project);
+    const coverCaption = cover ? coverCaptionText(project, cover) : "";
+    const coverAlt = coverCaption ? await i18n.translate(coverCaption) : title;
     if (id !== renderId) return null;
 
     const link = document.createElement("a");
@@ -684,9 +687,8 @@
     link.href = "prace/" + encodeURIComponent(project.id) + ".html";
     const media = document.createElement("span");
     media.className = "project-media";
-    const images = projectMedia(project);
-    if (images[0]) {
-      media.append(mediaPreview(images[0], title));
+    if (cover) {
+      media.append(mediaPreview(cover, coverAlt || title));
     } else {
       const placeholder = document.createElement("img");
       placeholder.className = "preview-empty";
@@ -730,6 +732,7 @@
     const roles = await projectRoleDetails(project);
     const creators = await formatCreators(project);
     const place = project.miejsce ? await i18n.translate(project.miejsce) : "";
+    const captions = await projectCaptions(project);
     if (id !== renderId) return;
 
     document.title = title + " — " + (profil.imie || "Kacper Kiecana");
@@ -746,7 +749,7 @@
 
     const images = projectMedia(project);
     root.append(back, heading);
-    root.append(projectGallery(images.length ? images : ["img/brak-zdjecia.svg?v=analog"], title));
+    root.append(projectGallery(images.length ? images : ["img/brak-zdjecia.svg?v=analog"], title, captions));
     if (description) {
       const text = document.createElement("div");
       text.className = "project-copy rich-text";
@@ -764,16 +767,79 @@
     if (facts.childElementCount) root.append(facts);
   }
 
-  function projectGallery(images, title) {
+  async function projectCaptions(project) {
+    const map = project.podpisyZdjec;
+    const captions = new Map();
+    if (!map || typeof map !== "object") return captions;
+    for (const src of projectMedia(project)) {
+      const entry = Object.prototype.hasOwnProperty.call(map, src) ? map[src] : null;
+      const text = String((entry && entry.opis) || "").trim();
+      const author = String((entry && entry.autor) || "").trim();
+      const kind = String((entry && entry.rodzaj) || "").trim();
+      if (!text && !author && !kind) continue;
+      captions.set(src, {
+        kind: kind ? await i18n.translate(kind) : "",
+        text: text ? await i18n.translate(text) : "",
+        author,
+        label: i18n.ui("gallery.author"),
+      });
+    }
+    return captions;
+  }
+
+  function captionBox(className) {
+    const box = document.createElement("p");
+    box.className = className;
+    box.hidden = true;
+    return box;
+  }
+
+  function fillCaption(box, caption) {
+    box.replaceChildren();
+    box.hidden = !caption;
+    if (!caption) return;
+    const span = (className, content) => {
+      const node = document.createElement("span");
+      node.className = className;
+      node.textContent = content;
+      return node;
+    };
+    if (caption.text) box.append(span("caption-text", caption.text));
+    if (!caption.kind && !caption.author) return;
+    const meta = span("caption-meta", "");
+    if (caption.kind) meta.append(span("caption-kind", caption.kind));
+    if (caption.kind && caption.author) meta.append(" · ");
+    if (caption.author) {
+      const author = span("caption-author", "");
+      author.append(span("caption-label", caption.label), " " + caption.author);
+      meta.append(author);
+    }
+    if (caption.text) box.append(" ");
+    box.append(meta);
+  }
+
+  function captionAlt(captions, src, fallback) {
+    const caption = captions.get(src);
+    return (caption && caption.text) || fallback;
+  }
+
+  function projectGallery(images, title, captions = new Map()) {
     const gallery = document.createElement("div");
     gallery.className = "detail-gallery";
     const stage = document.createElement("button");
     stage.type = "button";
     stage.className = "gallery-stage";
-    let featured = mediaPreview(images[0], title, false);
+    let current = 0;
+    let featured = mediaPreview(images[0], captionAlt(captions, images[0], title), false);
     stage.append(featured);
-    stage.addEventListener("click", () => openLightbox(images, 0, title));
+    stage.addEventListener("click", () => openLightbox(images, current, title, captions));
     gallery.append(stage);
+
+    const caption = captions.size ? captionBox("gallery-caption") : null;
+    if (caption) {
+      fillCaption(caption, captions.get(images[0]));
+      gallery.append(caption);
+    }
 
     if (images.length > 1) {
       const thumbs = document.createElement("div");
@@ -782,12 +848,16 @@
         const thumb = document.createElement("button");
         thumb.type = "button";
         thumb.className = "gallery-thumb";
-        thumb.append(mediaPreview(src, "", true));
+        thumb.append(mediaPreview(src, captionAlt(captions, src, ""), true));
         thumb.addEventListener("click", () => {
-          const next = mediaPreview(src, title, false);
+          const next = mediaPreview(src, captionAlt(captions, src, title), false);
           featured.replaceWith(next);
           featured = next;
-          openLightbox(images, index, title);
+          if (caption) {
+            current = index;
+            fillCaption(caption, captions.get(src));
+          }
+          openLightbox(images, index, title, captions);
         });
         thumbs.append(thumb);
       });
@@ -798,6 +868,18 @@
 
   function projectMedia(project) {
     return Array.isArray(project.zdjecia) ? project.zdjecia.filter(Boolean) : [];
+  }
+
+  /* Wybrane zdjęcie główne; bez wyboru (albo gdy go już nie ma) pierwsze z listy. */
+  function projectCover(project) {
+    const images = projectMedia(project);
+    return images.includes(project.zdjecieGlowne) ? project.zdjecieGlowne : images[0] || "";
+  }
+
+  function coverCaptionText(project, src) {
+    const map = project.podpisyZdjec;
+    const entry = map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, src) ? map[src] : null;
+    return String((entry && entry.opis) || "").trim();
   }
 
   function isVideoSrc(src) {
@@ -820,7 +902,7 @@
     return video;
   }
 
-  function openLightbox(images, start, title) {
+  function openLightbox(images, start, title, captions = new Map()) {
     closeLightbox();
     let index = start;
     const box = document.createElement("div");
@@ -854,9 +936,17 @@
     close.setAttribute("aria-label", i18n.ui("gallery.close"));
     close.textContent = "×";
 
+    const caption = captions.size ? captionBox("lightbox-caption") : null;
+    if (caption) caption.setAttribute("aria-live", "polite");
+
     function show(nextIndex) {
       index = (nextIndex + images.length) % images.length;
       const src = images[index];
+      if (caption) {
+        fillCaption(caption, captions.get(src));
+        box.classList.toggle("has-caption", captions.has(src));
+        image.alt = captionAlt(captions, src, title);
+      }
       image.classList.remove("is-shown");
       video.classList.remove("is-shown");
       if (isVideoSrc(src)) {
@@ -902,6 +992,7 @@
     box._onKey = onKey;
     show(index);
     box.append(prev, image, video, next, close);
+    if (caption) box.insertBefore(caption, next);
     document.body.append(box);
     document.body.classList.add("lightbox-open");
     close.focus();

@@ -9,6 +9,9 @@ import json
 import os
 import re
 import secrets
+import struct
+import subprocess
+import tempfile
 import threading
 import time
 from html.parser import HTMLParser
@@ -27,10 +30,32 @@ START_PHOTOS = ROOT / "zdjecia"
 HOST = os.environ.get("PANEL_HOST", "127.0.0.1")
 PORT = int(os.environ.get("PANEL_PORT", "8765"))
 MAX_UPLOAD = 80 * 1024 * 1024
-ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+HEIC_EXT = {".heic", ".heif"}
+ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"} | HEIC_EXT
 ALLOWED_VIDEO_EXT = {".mp4", ".webm", ".mov"}
+HEVC_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"hevm", b"hevs"}
+HEIF_BRANDS = {b"mif1", b"msf1"}
+AVIF_BRANDS = {b"avif", b"avis"}
+SIPS = "/usr/bin/sips"
+SIPS_TIMEOUT = 120
+JPEG_QUALITY = "90"
+HEIC_ERROR = "Nie udało się przekonwertować zdjęcia HEIC na JPG. Sprawdź, czy plik nie jest uszkodzony."
+# Obrót i odbicie (w tej kolejności), które ustawiają zdjęcie zgodnie z orientacją EXIF.
+ORIENTATION_FIX = {
+    2: (None, "horizontal"),
+    3: ("180", None),
+    4: (None, "vertical"),
+    5: ("90", "horizontal"),
+    6: ("90", None),
+    7: ("90", "vertical"),
+    8: ("270", None),
+}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALLOWED_TAGS = {"p", "br", "strong", "b", "em", "i", "u", "h2", "h3", "ul", "ol", "li"}
+# Jedyny dozwolony styl. Ten sam zapis i ta sama lista w js/format.js.
+JUSTIFY_TAGS = {"p", "h2", "h3", "li"}
+JUSTIFY_ATTR = ' style="text-align: justify;"'
+JUSTIFY_ATTR_RE = r'(?: style="text-align: justify;")?'
 PBKDF2_ITERATIONS = 600_000
 SESSION_TTL = 12 * 60 * 60
 COOKIE_NAME = "panel_sesja"
@@ -47,10 +72,21 @@ FAILS: dict[str, list[float]] = {}
 LOCKED_UNTIL: dict[str, float] = {}
 
 
+def is_justified(attrs) -> bool:
+    style = next((value or "" for name, value in attrs if name == "style"), "")
+    result = False
+    for part in style.split(";"):
+        name, colon, value = part.partition(":")
+        if colon and name.strip().lower() == "text-align":
+            result = bool(re.fullmatch(r"justify(?:\s*!\s*important)?", value.strip().lower()))
+    return result
+
+
 class HtmlSanitizer(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
+        self.lists: list[bool] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         if tag == "div":
@@ -58,9 +94,15 @@ class HtmlSanitizer(HTMLParser):
         if tag == "h1":
             tag = "h2"
         if tag in ALLOWED_TAGS:
-            self.parts.append(f"<{tag}>")
+            inherited = bool(self.lists) and self.lists[-1]
+            if tag in {"ul", "ol"}:
+                self.lists.append(inherited or is_justified(attrs))
+            justified = tag in JUSTIFY_TAGS and (inherited or is_justified(attrs))
+            self.parts.append(f"<{tag}{JUSTIFY_ATTR if justified else ''}>")
 
     def handle_endtag(self, tag: str) -> None:
+        if tag in {"ul", "ol"} and self.lists:
+            self.lists.pop()
         if tag == "div":
             tag = "p"
         if tag == "h1":
@@ -147,9 +189,9 @@ def sanitize_html(value: str) -> str:
     parser.feed(text)
     parser.close()
     cleaned = "".join(parser.parts).strip()
-    cleaned = re.sub(r"<p>(\s*<(?:ul|ol|h2|h3)>)", r"\1", cleaned)
+    cleaned = re.sub(rf"<p{JUSTIFY_ATTR_RE}>(\s*<(?:ul|ol|h2|h3){JUSTIFY_ATTR_RE}>)", r"\1", cleaned)
     cleaned = re.sub(r"(</(?:ul|ol|h2|h3)>\s*)</p>", r"\1", cleaned)
-    cleaned = re.sub(r"<p>\s*</p>", "", cleaned)
+    cleaned = re.sub(rf"<p{JUSTIFY_ATTR_RE}>\s*</p>", "", cleaned)
     return cleaned.strip()
 
 
@@ -303,9 +345,112 @@ def safe_image_name(name: str, allow_video: bool = False) -> str:
     allowed = ALLOWED_EXT | ALLOWED_VIDEO_EXT if allow_video else ALLOWED_EXT
     if ext not in allowed:
         if allow_video:
-            raise ValueError("Dozwolone są pliki JPG, PNG, WEBP, GIF, MP4, WEBM i MOV.")
-        raise ValueError("Dozwolone są pliki JPG, PNG, WEBP i GIF.")
+            raise ValueError("Dozwolone są pliki JPG, PNG, WEBP, GIF, HEIC, MP4, WEBM i MOV.")
+        raise ValueError("Dozwolone są pliki JPG, PNG, WEBP, GIF i HEIC.")
     return stem + ext
+
+
+def is_heic(body: bytes) -> bool:
+    """Rozpoznaje HEIC/HEIF po nagłówku ftyp."""
+    if len(body) < 16 or body[4:8] != b"ftyp":
+        return False
+    size = min(struct.unpack(">I", body[:4])[0], len(body), 4096)
+    major = body[8:12]
+    brands = {major} | {body[i:i + 4] for i in range(16, size - 3, 4)}
+    if major in HEVC_BRANDS:
+        return True
+    return major in HEIF_BRANDS and not brands & AVIF_BRANDS
+
+
+def jpeg_segments(data: bytes):
+    """Zwraca (znacznik, początek, koniec) segmentów nagłówka JPEG aż do danych obrazu."""
+    if data[:2] != b"\xff\xd8":
+        return
+    pos = 2
+    while pos + 4 <= len(data) and data[pos] == 0xFF:
+        marker = data[pos + 1]
+        if marker == 0xDA:
+            yield marker, pos, len(data)
+            return
+        end = pos + 2 + struct.unpack(">H", data[pos + 2:pos + 4])[0]
+        if end < pos + 4 or end > len(data):
+            return
+        yield marker, pos + 4, end
+        pos = end
+
+
+def find_orientation(data: bytes) -> tuple[int, int, str]:
+    """Zwraca orientację EXIF, jej położenie w pliku i kolejność bajtów."""
+    for marker, start, end in jpeg_segments(data):
+        if marker != 0xE1 or data[start:start + 6] != b"Exif\x00\x00":
+            continue
+        tiff = start + 6
+        order = {b"II": "<", b"MM": ">"}.get(bytes(data[tiff:tiff + 2]))
+        if not order or tiff + 8 > end:
+            break
+        ifd = tiff + struct.unpack(order + "I", data[tiff + 4:tiff + 8])[0]
+        if ifd + 2 > end:
+            break
+        count = struct.unpack(order + "H", data[ifd:ifd + 2])[0]
+        for index in range(count):
+            entry = ifd + 2 + index * 12
+            if entry + 12 > end:
+                break
+            tag, kind = struct.unpack(order + "HH", data[entry:entry + 4])
+            if tag == 0x0112 and kind == 3:
+                value = struct.unpack(order + "H", data[entry + 8:entry + 10])[0]
+                return value, entry + 8, order
+        break
+    return 1, 0, ">"
+
+
+def run_sips(options: list, source: Path, target: Path) -> None:
+    result = subprocess.run(
+        [SIPS, *options, str(source), "--out", str(target)],
+        capture_output=True,
+        timeout=SIPS_TIMEOUT,
+    )
+    if result.returncode != 0 or not target.is_file():
+        raise ValueError(HEIC_ERROR)
+
+
+def sips_to_jpeg(source: Path, target: Path, extra: list) -> bytes:
+    run_sips(["-s", "format", "jpeg", "-s", "formatOptions", JPEG_QUALITY, *extra], source, target)
+    data = target.read_bytes()
+    # Przy uciętym pliku sips potrafi zwrócić sam nagłówek JPEG bez obrazu.
+    segments = list(jpeg_segments(data))
+    if not segments or segments[-1][0] != 0xDA or data.find(b"\xff\xd9", segments[-1][1]) < 0:
+        raise ValueError(HEIC_ERROR)
+    return data
+
+
+def heic_to_jpeg(body: bytes) -> bytes:
+    if not os.path.isfile(SIPS):
+        raise ValueError("Konwersja zdjęć HEIC działa tylko na macOS. Dodaj zdjęcie w formacie JPG.")
+    try:
+        with tempfile.TemporaryDirectory(prefix="panel-heic-") as tmp:
+            source = Path(tmp) / "wejscie.heic"
+            source.write_bytes(body)
+            data = sips_to_jpeg(source, Path(tmp) / "wynik.jpg", [])
+            orientation = find_orientation(data)[0]
+            if orientation in ORIENTATION_FIX:
+                rotate, flip = ORIENTATION_FIX[orientation]
+                extra = ["-r", rotate] if rotate else ["-f", flip]
+                if rotate and flip:
+                    # Dwa kroki, bo sips nie trzyma się kolejności opcji w jednym wywołaniu.
+                    middle = Path(tmp) / "posredni.tiff"
+                    run_sips(["-s", "format", "tiff", "-r", rotate], source, middle)
+                    source, extra = middle, ["-f", flip]
+                data = bytearray(sips_to_jpeg(source, Path(tmp) / "obrocony.jpg", extra))
+                _, offset, order = find_orientation(data)
+                if offset:
+                    data[offset:offset + 2] = struct.pack(order + "H", 1)
+                data = bytes(data)
+    except (OSError, subprocess.SubprocessError, struct.error) as error:
+        raise ValueError(HEIC_ERROR) from error
+    if len(data) > MAX_UPLOAD:
+        raise ValueError("Zdjęcie po konwersji na JPG jest większe niż 80 MB.")
+    return data
 
 
 def is_blocked_path(path: str) -> bool:
@@ -379,7 +524,7 @@ class Handler(SimpleHTTPRequestHandler):
         except OSError:
             self.send_json(500, {"blad": "Zapisano treść, ale nie udało się zapisać jej do HTML-a."})
             return
-        self.send_json(200, {"ok": True})
+        self.send_json(200, {"ok": True, "justowanie": True})
 
     def do_POST(self):
         parsed = urlparse(self.path)
@@ -540,6 +685,12 @@ class Handler(SimpleHTTPRequestHandler):
                 project_id = safe_id(query.get("projekt", [""])[0])
                 folder = PROJECTS / project_id
                 prefix = f"projekty/{project_id}"
+            ext = Path(filename).suffix
+            if ext in ALLOWED_EXT and (ext in HEIC_EXT or is_heic(body)):
+                if not is_heic(body):
+                    raise ValueError("Ten plik nie jest prawidłowym zdjęciem HEIC.")
+                body = heic_to_jpeg(body)
+                filename = Path(filename).stem + ".jpg"
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / filename
             if target.exists():

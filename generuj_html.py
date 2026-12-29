@@ -82,6 +82,36 @@ def project_images(project: dict) -> list[str]:
     return [str(item).strip() for item in images if str(item or "").strip()]
 
 
+def photo_caption(project: dict, src: str) -> tuple[str, str]:
+    captions = project.get("podpisyZdjec")
+    entry = captions.get(src) if isinstance(captions, dict) else None
+    if not isinstance(entry, dict):
+        return "", ""
+    return str(entry.get("opis") or "").strip(), str(entry.get("autor") or "").strip()
+
+
+def photo_kind(project: dict, src: str) -> str:
+    captions = project.get("podpisyZdjec")
+    entry = captions.get(src) if isinstance(captions, dict) else None
+    return str(entry.get("rodzaj") or "").strip() if isinstance(entry, dict) else ""
+
+
+def caption_inner(project: dict, src: str) -> str:
+    text, author = photo_caption(project, src)
+    kind = photo_kind(project, src)
+    parts = []
+    if text:
+        parts.append(f'<span class="caption-text">{esc(text)}</span>')
+    meta = []
+    if kind:
+        meta.append(f'<span class="caption-kind">{esc(kind)}</span>')
+    if author:
+        meta.append(f'<span class="caption-author"><span class="caption-label">Autor:</span> {esc(author)}</span>')
+    if meta:
+        parts.append(f'<span class="caption-meta">{" · ".join(meta)}</span>')
+    return " ".join(parts)
+
+
 def project_href(project: dict) -> str:
     return "prace/" + esc(project.get("id") or "") + ".html"
 
@@ -90,7 +120,14 @@ def preview_card(project: dict) -> str:
     title = esc(project.get("tytul") or "Projekt")
     images = project_images(project)
     if images:
-        media = f'<img src="{esc(images[0])}" alt="{title}" />'
+        # Wybrane zdjęcie główne; bez wyboru (albo gdy go już nie ma) pierwsze z listy.
+        chosen = str(project.get("zdjecieGlowne") or "").strip()
+        cover = chosen if chosen in images else images[0]
+        alt = esc(photo_caption(project, cover)[0]) or title
+        if re.search(r"\.(mp4|webm|mov)$", cover, re.I):
+            media = f'<video src="{esc(cover)}" muted playsinline preload="metadata" aria-label="{alt}"></video>'
+        else:
+            media = f'<img src="{esc(cover)}" alt="{alt}" />'
     else:
         media = '<img class="preview-empty" src="img/brak-zdjecia.svg?v=analog" alt="" />'
     role = role_names(project)
@@ -290,16 +327,23 @@ def project_page(project: dict, name: str) -> str:
         if re.search(r"\.(mp4|webm|mov)$", first, re.I):
             gallery.append(f'<video src="{esc(first)}" controls playsinline></video>')
         else:
-            gallery.append(f'<img src="{esc(first)}" alt="{esc(title)}" />')
+            gallery.append(f'<img src="{esc(first)}" alt="{esc(photo_caption(project, first)[0] or title)}" />')
         gallery.append("</div>")
+        first_caption = caption_inner(project, first)
+        if first_caption:
+            gallery.append(f'<p class="gallery-caption">{first_caption}</p>')
         if len(images) > 1:
             gallery.append('<div class="gallery-thumbs">')
             for src in images:
                 if re.search(r"\.(mp4|webm|mov)$", src, re.I):
                     gallery.append(f'<div class="gallery-thumb"><video src="{esc(src)}" muted playsinline></video></div>')
                 else:
-                    gallery.append(f'<div class="gallery-thumb"><img src="{esc(src)}" alt="" /></div>')
+                    alt = esc(photo_caption(project, src)[0])
+                    gallery.append(f'<div class="gallery-thumb"><img src="{esc(src)}" alt="{alt}" /></div>')
             gallery.append("</div>")
+            rest = [inner for inner in (caption_inner(project, src) for src in images[1:]) if inner]
+            if rest:
+                gallery.append('<ul class="gallery-caption-list">' + "".join(f"<li>{inner}</li>" for inner in rest) + "</ul>")
         gallery.append("</div>")
     else:
         gallery.append(

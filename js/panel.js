@@ -18,6 +18,7 @@
   let csrf = "";
   let loginMode = "login";
   let panelReady = false;
+  let stopPhotoDrag = null;
 
   const titles = {
     start: ["Strona główna", "Teksty na starcie"],
@@ -74,13 +75,17 @@
   document.getElementById("add-tab").addEventListener("click", addTab);
   document.getElementById("rename-tab").addEventListener("click", renameTab);
   document.getElementById("delete-tab").addEventListener("click", deleteTab);
-  ["filter-role", "filter-person", "filter-keyword"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", renderProjects);
+  const searchFilters = {};
+  ["role", "person", "keyword"].forEach((key) => {
+    searchFilters[key] = bindSearchFilter(key);
   });
   document.getElementById("filter-clear").addEventListener("click", () => {
-    document.getElementById("filter-role").value = "";
-    document.getElementById("filter-person").value = "";
-    document.getElementById("filter-keyword").value = "";
+    Object.values(searchFilters).forEach((filter) => {
+      filter.input.value = "";
+      filter.selected = [];
+      renderFilterChips(filter);
+      closeFilterOptions(filter);
+    });
     renderProjects();
   });
   document.getElementById("project-form").addEventListener("submit", (event) => {
@@ -547,7 +552,7 @@
     root.replaceChildren();
     if (!data) return;
     const filters = projectFilters();
-    const searching = Boolean(filters.role || filters.person || filters.keyword);
+    const searching = Boolean(filters.role.length || filters.person.length || filters.keyword.length);
     const visible = data.projekty.filter((project) => {
       if (!searching && currentTab && project.zakladka !== currentTab) return false;
       return projectMatchesFilters(project, filters);
@@ -575,39 +580,177 @@
 
   function renderProjectSearchOptions() {
     if (!data) return;
-    fillDatalist("filter-role-options", uniqueProjectRoles());
-    fillDatalist("filter-person-options", uniqueProjectPeople());
+    searchFilters.role.options = uniqueProjectRoles();
+    searchFilters.person.options = uniqueProjectPeople();
   }
 
-  function fillDatalist(id, values) {
-    const list = document.getElementById(id);
-    if (!list) return;
-    list.replaceChildren();
-    values.forEach((value) => {
-      const option = document.createElement("option");
-      option.value = value;
-      list.append(option);
+  function bindSearchFilter(key) {
+    const root = document.querySelector('[data-filter="' + key + '"]');
+    const filter = {
+      input: document.getElementById("filter-" + key),
+      list: document.getElementById("filter-" + key + "-options"),
+      chips: root.querySelector("[data-filter-chips]"),
+      selected: [],
+      options: [],
+      shown: [],
+      active: -1,
+    };
+    const add = root.querySelector("[data-filter-add]");
+
+    filter.input.addEventListener("input", () => {
+      openFilterOptions(filter);
+      renderProjects();
+    });
+    filter.input.addEventListener("keydown", (event) => onFilterKey(filter, event));
+    add.addEventListener("click", () => {
+      addFilterValue(filter, filter.input.value);
+      filter.input.focus({ preventScroll: true });
+      closeFilterOptions(filter);
+    });
+
+    if (filter.list) {
+      filter.input.addEventListener("focus", () => openFilterOptions(filter));
+      filter.input.addEventListener("click", () => {
+        if (filter.list.hidden) openFilterOptions(filter);
+      });
+      filter.input.addEventListener("blur", () => closeFilterOptions(filter));
+      /* kursor zostaje w polu, żeby lista nie zniknęła przed kliknięciem */
+      filter.list.addEventListener("mousedown", (event) => event.preventDefault());
+    }
+    return filter;
+  }
+
+  function onFilterKey(filter, event) {
+    if (event.isComposing) return;
+    const open = Boolean(filter.list && !filter.list.hidden);
+    if (event.key === "Enter") {
+      event.preventDefault();
+      addFilterValue(filter, open && filter.active >= 0 ? filter.shown[filter.active] : filter.input.value);
+    } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && filter.list) {
+      event.preventDefault();
+      if (!open) openFilterOptions(filter);
+      const count = filter.shown.length;
+      if (!count) return;
+      if (event.key === "ArrowDown") filter.active = (filter.active + 1) % count;
+      else filter.active = filter.active <= 0 ? count - 1 : filter.active - 1;
+      [...filter.list.children].forEach((item, index) => {
+        const on = index === filter.active;
+        item.classList.toggle("is-on", on);
+        item.setAttribute("aria-selected", String(on));
+        if (on) {
+          filter.input.setAttribute("aria-activedescendant", item.id);
+          item.scrollIntoView({ block: "nearest" });
+        }
+      });
+    } else if (event.key === "Escape" && open) {
+      event.preventDefault();
+      closeFilterOptions(filter);
+    }
+  }
+
+  function addFilterValue(filter, raw) {
+    const typed = String(raw || "").trim();
+    const key = foldSearch(typed);
+    if (!key) return;
+    const matches = filter.options.filter((option) => foldSearch(option).includes(key));
+    const value = matches.find((option) => foldSearch(option) === key) || (matches.length === 1 ? matches[0] : typed);
+    if (!filter.selected.some((item) => foldSearch(item) === foldSearch(value))) filter.selected.push(value);
+    filter.input.value = "";
+    closeFilterOptions(filter);
+    renderFilterChips(filter);
+    renderProjects();
+  }
+
+  function renderFilterChips(filter) {
+    filter.chips.replaceChildren();
+    filter.chips.hidden = !filter.selected.length;
+    filter.selected.forEach((value, index) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-chip";
+      chip.setAttribute("aria-label", "Usuń z filtra: " + value);
+      chip.title = "Usuń z filtra";
+      const text = document.createElement("span");
+      text.textContent = value;
+      const mark = document.createElement("span");
+      mark.className = "filter-chip-remove";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "×";
+      chip.append(text, mark);
+      chip.addEventListener("click", (event) => {
+        filter.selected.splice(index, 1);
+        renderFilterChips(filter);
+        renderProjects();
+        if (event.detail === 0) {
+          const next = filter.chips.children[Math.min(index, filter.selected.length - 1)];
+          (next || filter.input).focus();
+        }
+      });
+      filter.chips.append(chip);
     });
   }
 
+  function openFilterOptions(filter) {
+    if (!filter.list) return;
+    const query = foldSearch(filter.input.value);
+    const taken = new Set(filter.selected.map(foldSearch));
+    filter.shown = filter.options.filter((option) => {
+      const key = foldSearch(option);
+      return !taken.has(key) && key.includes(query);
+    });
+    if (!filter.shown.length) {
+      closeFilterOptions(filter);
+      return;
+    }
+    filter.active = -1;
+    filter.input.removeAttribute("aria-activedescendant");
+    filter.list.replaceChildren();
+    filter.shown.forEach((value, index) => {
+      const item = document.createElement("li");
+      item.id = filter.list.id + "-" + index;
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", "false");
+      item.textContent = value;
+      item.addEventListener("click", () => addFilterValue(filter, value));
+      filter.list.append(item);
+    });
+    filter.list.scrollTop = 0;
+    filter.list.hidden = false;
+    filter.input.setAttribute("aria-expanded", "true");
+  }
+
+  function closeFilterOptions(filter) {
+    if (!filter.list) return;
+    filter.shown = [];
+    filter.active = -1;
+    filter.list.hidden = true;
+    filter.list.replaceChildren();
+    filter.input.setAttribute("aria-expanded", "false");
+    filter.input.removeAttribute("aria-activedescendant");
+  }
+
   function projectFilters() {
+    /* wpisywany tekst filtruje na bieżąco, razem z dodanymi wartościami */
+    const values = (filter) => [...filter.selected, filter.input.value].map(foldSearch).filter(Boolean);
     return {
-      role: foldSearch(document.getElementById("filter-role").value),
-      person: foldSearch(document.getElementById("filter-person").value),
-      keyword: foldSearch(document.getElementById("filter-keyword").value),
+      role: values(searchFilters.role),
+      person: values(searchFilters.person),
+      keyword: values(searchFilters.keyword),
     };
   }
 
   function projectMatchesFilters(project, filters) {
-    if (filters.role && !projectRoles(project).some((role) => foldSearch(role).includes(filters.role))) {
-      return false;
+    if (filters.role.length) {
+      const roles = projectRoles(project).map(foldSearch);
+      if (!filters.role.every((wanted) => roles.some((role) => role.includes(wanted)))) return false;
     }
-    if (filters.person && !projectPeople(project).some((person) => foldSearch(person).includes(filters.person))) {
-      return false;
+    if (filters.person.length) {
+      const people = projectPeople(project).map(foldSearch);
+      if (!filters.person.every((wanted) => people.some((person) => person.includes(wanted)))) return false;
     }
-    if (filters.keyword) {
+    if (filters.keyword.length) {
       const haystack = foldSearch((project.tytul || "") + " " + plainText(project.opis));
-      if (!haystack.includes(filters.keyword)) return false;
+      if (!filters.keyword.every((wanted) => haystack.includes(wanted))) return false;
     }
     return true;
   }
@@ -743,6 +886,8 @@
         const result = await response.json();
         if (!response.ok) throw new Error(result.blad || "plik");
         copy.zdjecia.push(result.sciezka);
+        setPhotoCaption(copy, result.sciezka, photoCaption(source, src));
+        if (source.zdjecieGlowne === src) copy.zdjecieGlowne = result.sciezka;
       } catch (error) {
         photosOk = false;
       }
@@ -783,10 +928,270 @@
     renderProjects();
   }
 
+  /* Podpisy leżą obok listy ścieżek: podpisyZdjec = { ścieżka: { opis, autor, rodzaj } }. */
+  function cleanCaption(entry) {
+    const caption = {
+      opis: String((entry && entry.opis) || "").trim(),
+      autor: String((entry && entry.autor) || "").trim(),
+    };
+    const rodzaj = String((entry && entry.rodzaj) || "").trim();
+    if (rodzaj) caption.rodzaj = rodzaj;
+    return caption;
+  }
+
+  function photoCaption(project, src) {
+    const map = project.podpisyZdjec;
+    const entry = map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, src) ? map[src] : null;
+    return cleanCaption(entry);
+  }
+
+  function setPhotoCaption(project, src, caption) {
+    const next = cleanCaption(caption);
+    const map = {};
+    (project.zdjecia || []).forEach((path) => {
+      const entry = path === src ? next : photoCaption(project, path);
+      if (entry.opis || entry.autor || entry.rodzaj) map[path] = entry;
+    });
+    if (Object.keys(map).length) project.podpisyZdjec = map;
+    else delete project.podpisyZdjec;
+  }
+
+  function readPhotoCaptions(project) {
+    const root = document.getElementById("photo-list");
+    if (root.dataset.project !== project.id) return;
+    readPhotoOrder(project);
+    root.querySelectorAll(".photo-row").forEach((row) => row._readCaption());
+  }
+
+  function photoRows() {
+    return [...document.querySelectorAll("#photo-list .photo-row")];
+  }
+
+  /* Kolejność bierzemy z listy w panelu. Pliki wgrane w tle, których lista jeszcze nie ma, zostają na końcu. */
+  function readPhotoOrder(project) {
+    const root = document.getElementById("photo-list");
+    if (root.dataset.project !== project.id || !Array.isArray(project.zdjecia)) return;
+    const rest = [...project.zdjecia];
+    const ordered = [];
+    photoRows().forEach((row) => {
+      const at = rest.indexOf(row._src);
+      if (at >= 0) ordered.push(rest.splice(at, 1)[0]);
+    });
+    project.zdjecia = ordered.concat(rest);
+    clearMissingCover(project);
+  }
+
+  /* zdjecieGlowne = ścieżka wybranego zdjęcia na podgląd. Bez tego pola podgląd bierze pierwsze zdjęcie. */
+  function clearMissingCover(project) {
+    if ("zdjecieGlowne" in project && !(project.zdjecia || []).includes(project.zdjecieGlowne)) {
+      delete project.zdjecieGlowne;
+    }
+  }
+
+  function refreshPhotoRows(project) {
+    const rows = photoRows();
+    const paths = rows.map((row) => row._src);
+    const cover = paths.includes(project.zdjecieGlowne) ? project.zdjecieGlowne : paths[0];
+    rows.forEach((row, index) => {
+      const name = (isVideoSrc(row._src) ? "Film " : "Zdjęcie ") + (index + 1);
+      const main = row._src === cover;
+      row.setAttribute("aria-label", name);
+      row.classList.toggle("is-main", main && rows.length > 1);
+      const up = row.querySelector('[data-photo-move="-1"]');
+      const down = row.querySelector('[data-photo-move="1"]');
+      if (!up) return;
+      row.querySelector(".photo-number").textContent = index + 1;
+      up.disabled = index === 0;
+      down.disabled = index === rows.length - 1;
+      up.setAttribute("aria-label", "Przesuń wyżej: " + name);
+      down.setAttribute("aria-label", "Przesuń niżej: " + name);
+      row.querySelector("[data-photo-cover]").checked = main;
+    });
+  }
+
+  /* Przestawiamy sąsiednie wiersze, żeby przeciągany wiersz nie tracił wskaźnika ani fokusu. */
+  function movePhotoRow(row, to) {
+    const root = row.parentNode;
+    const rows = photoRows();
+    const from = rows.indexOf(row);
+    if (from < 0 || to === from || to < 0 || to >= rows.length) return;
+    if (to > from) {
+      for (let index = from + 1; index <= to; index += 1) root.insertBefore(rows[index], row);
+    } else {
+      const after = row.nextSibling;
+      for (let index = to; index < from; index += 1) root.insertBefore(rows[index], after);
+    }
+  }
+
+  function commitPhotoOrder(project, row) {
+    readPhotoCaptions(project);
+    refreshPhotoRows(project);
+    const rows = photoRows();
+    const text = "Nowa pozycja: " + (rows.indexOf(row) + 1) + " z " + rows.length + ". Zapisz projekt, żeby zachować kolejność.";
+    document.getElementById("photo-order-status").textContent = text;
+    setStatus(text);
+  }
+
+  function photoOrderBar(project, row, src, video) {
+    const bar = document.createElement("div");
+    bar.className = "photo-order";
+    bar.innerHTML = `
+      <span class="row-drag photo-drag" title="Przeciągnij, żeby zmienić kolejność" aria-hidden="true">⋮⋮</span>
+      <span class="photo-number" aria-hidden="true"></span>
+      <button type="button" class="photo-move" data-photo-move="-1" title="Przesuń wyżej">↑</button>
+      <button type="button" class="photo-move" data-photo-move="1" title="Przesuń niżej">↓</button>
+      <label class="photo-cover" title="Pokaż na podglądzie projektu"><input type="radio" name="photo-cover" data-photo-cover /> ${video ? "Główny na podglądzie" : "Zdjęcie główne"}</label>
+    `;
+    bar.querySelectorAll("[data-photo-move]").forEach((button) => {
+      button.addEventListener("click", () => {
+        movePhotoRow(row, photoRows().indexOf(row) + Number(button.dataset.photoMove));
+        commitPhotoOrder(project, row);
+        const next = button.disabled ? bar.querySelector("[data-photo-move]:not(:disabled)") : button;
+        if (next) next.focus();
+      });
+    });
+    bar.querySelector("[data-photo-cover]").addEventListener("change", () => {
+      project.zdjecieGlowne = src;
+      refreshPhotoRows(project);
+      setStatus("Wybrano zdjęcie główne. Zapisz projekt, żeby je zachować.");
+    });
+    const handle = bar.querySelector(".photo-drag");
+    handle.addEventListener("pointerdown", (event) => startPhotoDrag(event, project, row, true));
+    handle.addEventListener("contextmenu", (event) => event.preventDefault());
+    const media = row.querySelector(".photo img, .photo video");
+    media.draggable = false;
+    /* myszą można złapać też samą miniaturę; dotyk na miniaturze dalej przewija stronę */
+    media.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") startPhotoDrag(event, project, row, false);
+    });
+    return bar;
+  }
+
+  /* Docelowe miejsce wiersza: górna połowa celu = przed, dolna = za. W siatce liczą się lewa i prawa połowa. */
+  function photoDropIndex(row, x, y) {
+    const rows = photoRows();
+    const from = rows.indexOf(row);
+    const rects = rows.map((item) => item.getBoundingClientRect());
+    const grid = rects.some((rect, index) => index > 0 && Math.abs(rect.top - rects[index - 1].top) < 2);
+    let to = from;
+    if (!grid) {
+      const middle = (index) => rects[index].top + rects[index].height / 2;
+      while (to < rows.length - 1 && y >= middle(to + 1)) to += 1;
+      if (to === from) {
+        while (to > 0 && y < middle(to - 1)) to -= 1;
+      }
+      return to;
+    }
+    let target = -1;
+    let best = Infinity;
+    rects.forEach((rect, index) => {
+      const dx = Math.max(rect.left - x, 0, x - rect.right);
+      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      const distance = dx + dy * 4;
+      if (distance < best) {
+        best = distance;
+        target = index;
+      }
+    });
+    if (target < 0 || target === from) return from;
+    const before = x < rects[target].left + rects[target].width / 2;
+    to = before ? target : target + 1;
+    return to > from ? to - 1 : to;
+  }
+
+  function startPhotoDrag(event, project, row, immediate) {
+    if (event.button !== 0 || !event.isPrimary || stopPhotoDrag) return;
+    event.preventDefault();
+    const root = row.parentNode;
+    const pointerId = event.pointerId;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const startIndex = photoRows().indexOf(row);
+    let x = startX;
+    let y = startY;
+    let active = false;
+    let moved = false;
+    let frame = 0;
+
+    const activate = () => {
+      active = true;
+      row.classList.add("is-dragging");
+      root.classList.add("is-sorting");
+    };
+    const place = () => {
+      const to = photoDropIndex(row, x, y);
+      if (to === photoRows().indexOf(row)) return;
+      movePhotoRow(row, to);
+      refreshPhotoRows(project);
+    };
+    const scroll = () => {
+      frame = requestAnimationFrame(scroll);
+      if (!active || !moved) return;
+      const edge = Math.min(80, window.innerHeight / 6);
+      const box = root.getBoundingClientRect();
+      let step = 0;
+      if (y < edge && box.top < edge) step = -Math.ceil((edge - Math.max(y, 0)) / 5);
+      else if (y > window.innerHeight - edge && box.bottom > window.innerHeight - edge) {
+        step = Math.ceil((Math.min(y, window.innerHeight) - (window.innerHeight - edge)) / 5);
+      }
+      if (!step) return;
+      window.scrollBy(0, step);
+      place();
+    };
+    const onMove = (move) => {
+      if (move.pointerId !== pointerId) return;
+      x = move.clientX;
+      y = move.clientY;
+      if (!moved && Math.hypot(x - startX, y - startY) < 6) return;
+      moved = true;
+      if (!active) activate();
+      place();
+    };
+    const stop = (cancel) => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("blur", onBlur);
+      row.classList.remove("is-dragging");
+      root.classList.remove("is-sorting");
+      stopPhotoDrag = null;
+      if (!active || row.parentNode !== root) return;
+      if (cancel) {
+        movePhotoRow(row, startIndex);
+        refreshPhotoRows(project);
+      } else if (photoRows().indexOf(row) !== startIndex) {
+        commitPhotoOrder(project, row);
+      }
+    };
+    const onUp = (up) => {
+      if (up.pointerId === pointerId) stop(false);
+    };
+    const onKey = (key) => {
+      if (key.key === "Escape") stop(true);
+    };
+    const onBlur = () => stop(false);
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("blur", onBlur);
+    stopPhotoDrag = stop;
+    if (immediate) activate();
+    frame = requestAnimationFrame(scroll);
+  }
+
   function renderPhotos(project) {
     const root = document.getElementById("photo-list");
+    if (stopPhotoDrag) stopPhotoDrag(false);
     root.replaceChildren();
-    (project.zdjecia || []).forEach((src) => {
+    root.dataset.project = project.id;
+    const sortable = (project.zdjecia || []).length > 1;
+    document.getElementById("photo-order-hint").hidden = !sortable;
+    document.getElementById("photo-order-status").textContent = "";
+    (project.zdjecia || []).forEach((src, index) => {
       const box = document.createElement("div");
       box.className = "photo";
       const media = isVideoSrc(src) ? document.createElement("video") : document.createElement("img");
@@ -803,8 +1208,40 @@
       remove.textContent = "Usuń";
       remove.addEventListener("click", () => removePhoto(src));
       box.append(media, remove);
-      root.append(box);
+
+      const video = isVideoSrc(src);
+      const row = document.createElement("div");
+      row.className = "photo-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", (video ? "Film " : "Zdjęcie ") + (index + 1));
+      const fields = document.createElement("div");
+      fields.className = "photo-fields";
+      fields.innerHTML = `
+        <label>${video ? "Co jest na filmie" : "Co jest na zdjęciu"} <input data-photo-caption placeholder="np. Sesja nagraniowa w studiu" autocomplete="off" /></label>
+        <label>Rodzaj materiału <input data-photo-kind list="photo-kind-options" placeholder="np. Zrzut ekranu" autocomplete="off" /></label>
+        <label>${video ? "Autor filmu" : "Autor zdjęcia"} <input data-photo-author placeholder="np. Anna Nowak" autocomplete="off" /></label>
+      `;
+      const caption = photoCaption(project, src);
+      const captionInput = fields.querySelector("[data-photo-caption]");
+      const kindInput = fields.querySelector("[data-photo-kind]");
+      const authorInput = fields.querySelector("[data-photo-author]");
+      captionInput.value = caption.opis;
+      kindInput.value = caption.rodzaj || "";
+      authorInput.value = caption.autor;
+      row._readCaption = () => setPhotoCaption(project, src, {
+        opis: captionInput.value,
+        autor: authorInput.value,
+        rodzaj: kindInput.value,
+      });
+      /* zapamiętane od razu, żeby dodanie albo usunięcie innego pliku nie zgubiło wpisu */
+      fields.addEventListener("input", row._readCaption);
+      fields.addEventListener("change", row._readCaption);
+      row._src = src;
+      row.append(box, fields);
+      if (sortable) row.prepend(photoOrderBar(project, row, src, video));
+      root.append(row);
     });
+    refreshPhotoRows(project);
   }
 
   function currentProject() {
@@ -831,6 +1268,7 @@
     project.link = project.linki[0] || "";
     project.zakladka = document.getElementById("zakladka").value || currentTab;
     project.przypiety = document.getElementById("przypiety").checked;
+    readPhotoCaptions(project);
   }
 
   async function saveProject() {
@@ -887,6 +1325,7 @@
       }
       project.zdjecia.push(result.sciezka);
     }
+    readPhotoCaptions(project);
     renderPhotos(project);
     await saveAll();
   }
@@ -905,7 +1344,10 @@
         body: JSON.stringify({ sciezka: src }),
       });
     }
+    readPhotoCaptions(project);
     project.zdjecia = project.zdjecia.filter((item) => item !== src);
+    clearMissingCover(project);
+    setPhotoCaption(project, src, {});
     renderPhotos(project);
     await saveAll();
   }
@@ -939,6 +1381,10 @@
     });
     const result = await response.json();
     setStatus(response.ok ? "Zapisane." : result.blad || "Nie udało się zapisać.");
+    // Serwer uruchomiony przed dodaniem justowania usuwa je przy zapisie.
+    if (response.ok && !result.justowanie && data.projekty.some((project) => String(project.opis || "").includes('style="text-align: justify;"'))) {
+      setStatus("Zapisane bez justowania. Uruchom ponownie serwer panelu, zaloguj się i wyjustuj tekst jeszcze raz.");
+    }
     return response.ok;
   }
 

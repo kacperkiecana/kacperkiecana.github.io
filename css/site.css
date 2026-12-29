@@ -517,6 +517,14 @@ h3 {
   color: var(--ink);
 }
 
+/* Akapity wyjustowane w panelu. Dzielenie wyrazów zmniejsza odstępy, zwłaszcza na telefonach. */
+.rich-text [style*="text-align: justify"] {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word;
+}
+
 .actions {
   display: flex;
   gap: 22px;
@@ -1009,6 +1017,85 @@ html.js-motion .project-preview:not(.is-in) p {
 
 body.lightbox-open {
   overflow: hidden;
+}
+
+.gallery-caption,
+.lightbox-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gallery-caption[hidden],
+.lightbox-caption[hidden] {
+  display: none;
+}
+
+.gallery-caption {
+  /* szerokość zdjęcia nad podpisem: 420px wysokości w proporcji 16:9 */
+  max-width: calc(420px * 16 / 9);
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--accent);
+}
+
+.caption-text {
+  color: var(--ink);
+}
+
+.caption-meta,
+.caption-kind,
+.caption-author,
+.caption-label {
+  color: var(--muted);
+}
+
+.caption-meta {
+  font-size: 0.86rem;
+}
+
+.gallery-caption-list {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Pozostałe podpisy w statycznym HTML-u; z JavaScriptem pokazuje je galeria. */
+@media (scripting: enabled) {
+  .gallery-caption-list { display: none; }
+}
+
+.lightbox.has-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox.has-caption img,
+.lightbox.has-caption video {
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.lightbox-caption {
+  flex: none;
+  align-items: center;
+  max-width: min(46rem, 100%);
+  max-height: 30vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+@media (max-width: 740px) {
+  .lightbox.has-caption { padding-bottom: 28px; }
 }
 
 .project-copy {

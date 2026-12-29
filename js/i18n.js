@@ -43,6 +43,7 @@ window.I18N = (function () {
       "gallery.prev": "Poprzednie zdjęcie",
       "gallery.next": "Następne zdjęcie",
       "gallery.close": "Zamknij podgląd",
+      "gallery.author": "Autor:",
       "ui.top": "Wróć na górę",
     },
     en: {
@@ -85,6 +86,7 @@ window.I18N = (function () {
       "gallery.prev": "Previous photo",
       "gallery.next": "Next photo",
       "gallery.close": "Close preview",
+      "gallery.author": "Author:",
       "ui.top": "Back to top",
     },
   };
@@ -104,6 +106,14 @@ window.I18N = (function () {
     "mastering": "Mastering",
     "W trakcie": "In progress",
     "Telefon": "Phone",
+    "Zdjęcie": "Photo",
+    "zdjęcie": "Photo",
+    "Zrzut ekranu": "Screenshot",
+    "zrzut ekranu": "Screenshot",
+    "Obraz": "Image",
+    "obraz": "Image",
+    "Grafika": "Graphic",
+    "grafika": "Graphic",
   };
 
   const KEEP = new Set([
