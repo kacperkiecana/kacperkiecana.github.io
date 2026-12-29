@@ -91,6 +91,12 @@
     });
     renderProjects();
   });
+  const STATE_KEY = "panel-stan-projektow";
+  const STATE_LABELS = { wszystkie: "Wszystkie", "w-toku": "W toku", ukonczone: "Ukończone" };
+  let projectState = readProjectState();
+  document.querySelectorAll("#project-state [data-state]").forEach((button) => {
+    button.addEventListener("click", () => setProjectState(button.dataset.state));
+  });
   document.getElementById("project-form").addEventListener("submit", (event) => {
     event.preventDefault();
     saveProject();
@@ -571,10 +577,12 @@
     if (!data) return;
     const filters = projectFilters();
     const searching = Boolean(filters.role.length || filters.person.length || filters.keyword.length);
-    const visible = data.projekty.filter((project) => {
+    const matching = data.projekty.filter((project) => {
       if (!searching && currentTab && project.zakladka !== currentTab) return false;
       return projectMatchesFilters(project, filters);
     });
+    const visible = matching.filter((project) => projectMatchesState(project, projectState));
+    renderProjectState(matching);
     if (statusLine) {
       statusLine.hidden = !searching;
       statusLine.textContent = searching ? projectCountLabel(visible.length) : "";
@@ -582,7 +590,12 @@
     if (!visible.length) {
       const empty = document.createElement("p");
       empty.className = "project-search-empty";
-      empty.textContent = searching ? "Brak projektów dla wybranych filtrów." : "Brak projektów w tej zakładce.";
+      if (matching.length) {
+        empty.textContent = (projectState === "w-toku" ? "Brak projektów w toku." : "Brak ukończonych projektów.")
+          + " Wybierz „Wszystkie”, żeby zobaczyć pozostałe.";
+      } else {
+        empty.textContent = searching ? "Brak projektów dla wybranych filtrów." : "Brak projektów w tej zakładce.";
+      }
       root.append(empty);
       return;
     }
@@ -590,10 +603,66 @@
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = project.tytul || "Bez tytułu";
+      if (isFinished(project)) {
+        const mark = document.createElement("span");
+        mark.className = "project-done";
+        mark.textContent = "ukończony";
+        button.append(" ", mark);
+      }
       button.classList.toggle("is-on", project.id === currentId);
       button.addEventListener("click", () => openProject(project.id));
       root.append(button);
     });
+  }
+
+  /* ukonczony = true tylko w ukończonych projektach. Pole służy wyłącznie panelowi. */
+  function isFinished(project) {
+    return project.ukonczony === true;
+  }
+
+  function projectMatchesState(project, state) {
+    if (state === "wszystkie") return true;
+    return isFinished(project) === (state === "ukonczone");
+  }
+
+  function readProjectState() {
+    try {
+      const saved = localStorage.getItem(STATE_KEY);
+      if (Object.prototype.hasOwnProperty.call(STATE_LABELS, saved)) return saved;
+    } catch (error) {
+      /* bez dostępu do pamięci przeglądarki zostaje domyślny wybór */
+    }
+    return "w-toku";
+  }
+
+  function setProjectState(state) {
+    projectState = state;
+    try {
+      localStorage.setItem(STATE_KEY, state);
+    } catch (error) {
+      /* wybór obowiązuje do odświeżenia strony */
+    }
+    renderProjects();
+  }
+
+  function renderProjectState(matching) {
+    document.querySelectorAll("#project-state [data-state]").forEach((button) => {
+      const state = button.dataset.state;
+      const on = state === projectState;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", String(on));
+      button.querySelector(".project-state-count").textContent =
+        matching.filter((project) => projectMatchesState(project, state)).length;
+    });
+    /* otwarty projekt zostaje w edytorze, nawet gdy filtr ukrywa go na liście */
+    const open = document.getElementById("project-form").hidden ? null : currentProject();
+    const hidden = Boolean(open && !projectMatchesState(open, projectState));
+    const note = document.getElementById("project-state-note");
+    note.hidden = !hidden;
+    note.textContent = hidden
+      ? "Otwarty projekt „" + (open.tytul || "Bez tytułu") + "” jest ukryty na liście przez filtr „"
+        + STATE_LABELS[projectState] + "”. Nadal możesz go edytować i zapisać."
+      : "";
   }
 
   function renderProjectSearchOptions() {
@@ -866,6 +935,7 @@
     if (!source) return;
     readProjectForm(source);
     const id = "projekt-" + Date.now();
+    /* kopia nie przejmuje pola ukonczony, więc zaczyna jako projekt w toku */
     const copy = {
       id,
       zakladka: source.zakladka || currentTab,
@@ -939,6 +1009,7 @@
     renderLinks(project);
     document.getElementById("miejsce").value = project.miejsce || "";
     document.getElementById("przypiety").checked = Boolean(project.przypiety);
+    document.getElementById("ukonczony").checked = isFinished(project);
     replacePinnedId = null;
     hidePinSwap();
     fillTabSelect(project.zakladka || currentTab);
@@ -1286,6 +1357,8 @@
     project.link = project.linki[0] || "";
     project.zakladka = document.getElementById("zakladka").value || currentTab;
     project.przypiety = document.getElementById("przypiety").checked;
+    if (document.getElementById("ukonczony").checked) project.ukonczony = true;
+    else delete project.ukonczony;
     readPhotoCaptions(project);
   }
 
@@ -1345,6 +1418,7 @@
     }
     readPhotoCaptions(project);
     renderPhotos(project);
+    renderProjects();
     await saveAll();
   }
 
@@ -1367,6 +1441,7 @@
     clearMissingCover(project);
     setPhotoCaption(project, src, {});
     renderPhotos(project);
+    renderProjects();
     await saveAll();
   }
 

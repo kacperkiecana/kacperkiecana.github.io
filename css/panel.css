@@ -438,6 +438,26 @@ select {
 
 .project-list button.is-on { border-color: var(--accent); }
 
+.project-state {
+  display: grid;
+  gap: 12px;
+  max-width: 1100px;
+  margin-bottom: 8px;
+}
+
+.project-state-count {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-done {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
 .photo-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));

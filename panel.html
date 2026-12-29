@@ -167,6 +167,15 @@
             <p class="hint" id="filter-status" hidden></p>
           </div>
         </div>
+        <div class="project-state" id="project-state" role="group" aria-labelledby="project-state-label">
+          <p class="field-label" id="project-state-label">Stan projektu</p>
+          <div class="tab-list">
+            <button type="button" data-state="wszystkie" aria-pressed="false">Wszystkie <span class="project-state-count"></span></button>
+            <button type="button" data-state="w-toku" class="is-on" aria-pressed="true">W toku <span class="project-state-count"></span></button>
+            <button type="button" data-state="ukonczone" aria-pressed="false">Ukończone <span class="project-state-count"></span></button>
+          </div>
+          <p class="hint" id="project-state-note" role="status" hidden></p>
+        </div>
         <div class="portfolio-layout">
           <div>
             <button type="button" class="save" id="add-project">Dodaj projekt</button>
@@ -232,6 +241,7 @@
               </datalist>
               <label class="upload">Dodaj zdjęcia albo filmy <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif,video/mp4,video/webm,video/quicktime" multiple /></label>
             </div>
+            <label class="check"><input id="ukonczony" type="checkbox" /> Projekt ukończony (widoczne tylko w panelu)</label>
             <div class="form-actions">
               <button type="submit" class="save">Zapisz projekt</button>
               <button type="button" class="ghost" id="copy-project">Kopiuj projekt</button>
