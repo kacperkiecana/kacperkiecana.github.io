@@ -218,34 +218,16 @@
 
     const gearPreview = document.querySelector("[data-sprzet-skrot]");
     if (gearPreview) {
-      gearPreview.replaceChildren();
-      for (const group of sprzet) {
-        const items = group.pozycje || [];
-        const section = document.createElement("section");
-        const heading = document.createElement("h2");
-        const count = document.createElement("p");
-        const list = document.createElement("ul");
-        heading.textContent = await i18n.translate(group.grupa || "");
+      const cards = [];
+      // Grupa "Inne" zawsze na końcu skrótu; kolejność w danych zostaje bez zmian.
+      const isOther = (group) => String(group.grupa || "").trim().toLowerCase() === "inne";
+      const ordered = [...sprzet.filter((group) => !isOther(group)), ...sprzet.filter(isOther)];
+      for (const [index, group] of ordered.entries()) {
+        const name = await i18n.translate(group.grupa || "");
         if (id !== renderId) return;
-        count.className = "gear-count";
-        count.textContent = gearCountLabel(items.length);
-        const shown = items.slice(0, 3);
-        for (const item of shown) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          list.append(li);
-        }
-        section.className = "gear-card reveal";
-        section.append(heading, count, list);
-        const hidden = items.length - shown.length;
-        if (hidden > 0) {
-          const more = document.createElement("p");
-          more.className = "gear-more";
-          more.textContent = gearMoreLabel(hidden);
-          section.append(more);
-        }
-        gearPreview.append(section);
+        cards.push(gearPreviewCard(group, name, index));
       }
+      gearPreview.replaceChildren(...cards);
     }
 
     const contactPreview = document.querySelector("[data-kontakt-skrot]");
@@ -485,12 +467,113 @@
   }
 
   function gearMoreLabel(count) {
-    if (i18n.lang() === "en") return count === 1 ? "and 1 more" : "and " + count + " more";
+    if (i18n.lang() === "en") return "and " + count + " more";
     if (count === 1) return "i 1 kolejna";
     const mod10 = count % 10;
     const mod100 = count % 100;
     if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "i " + count + " kolejne";
     return "i " + count + " kolejnych";
+  }
+
+  // Skrót na stronie głównej pomija końcową liczbę sztuk, np. " x2,".
+  function gearShortName(item) {
+    const text = item.replace(/[\s,;]+$/, "");
+    return text.replace(/\s+[x×]\s*\d+$/i, "").trim() || text || item;
+  }
+
+  function gearList(items) {
+    const list = document.createElement("ul");
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.textContent = gearShortName(item);
+      list.append(li);
+    }
+    return list;
+  }
+
+  function gearPreviewCard(group, name, index) {
+    const collapsed = 2;
+    const expanded = 5;
+    const items = (group.pozycje || []).map((item) => String(item || "").trim()).filter(Boolean);
+    const card = document.createElement("section");
+    card.className = "gear-card reveal";
+
+    const head = document.createElement("div");
+    head.className = "gear-head";
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    const count = document.createElement("p");
+    count.className = "gear-count";
+    count.textContent = gearCountLabel(items.length);
+    head.append(heading, count);
+    card.append(head);
+    if (items.length) card.append(gearList(items.slice(0, collapsed)));
+    if (items.length <= collapsed) return card;
+
+    const extra = document.createElement("div");
+    extra.className = "gear-extra";
+    extra.id = "gear-extra-" + index;
+    const inner = document.createElement("div");
+    inner.className = "gear-extra-inner";
+    const body = document.createElement("div");
+    body.className = "gear-extra-body";
+    body.append(gearList(items.slice(collapsed, expanded)));
+    if (items.length > expanded) {
+      const more = document.createElement("a");
+      more.className = "gear-more";
+      more.href = "sprzet.html";
+      more.textContent = gearMoreLabel(items.length - expanded);
+      body.append(more);
+    }
+    inner.append(body);
+    extra.append(inner);
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "gear-toggle";
+    toggle.setAttribute("aria-controls", extra.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", i18n.ui("gear.expand") + ": " + name);
+    toggle.textContent = "+" + (items.length - collapsed);
+    card.classList.add("has-extra");
+    card.append(toggle, extra);
+
+    let timer = null;
+    const setOpen = (open) => {
+      clearTimeout(timer);
+      if (open) {
+        card.parentElement?.querySelectorAll(".gear-card.is-open").forEach((other) => {
+          if (other !== card) other._closeGear();
+        });
+      }
+      card.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    card._closeGear = () => setOpen(false);
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setOpen(true), 80);
+    });
+    card.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      if (card.querySelector(":focus-visible")) return;
+      timer = setTimeout(() => setOpen(false), 120);
+    });
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      setOpen(!card.classList.contains("is-open"));
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !card.classList.contains("is-open")) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    card.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !card.contains(event.relatedTarget)) setOpen(false);
+    });
+    return card;
   }
 
   function normalizeKontakt(raw) {

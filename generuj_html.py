@@ -155,24 +155,71 @@ def contact_html(data: dict) -> str:
     return "\n".join(links)
 
 
+def gear_count_label(count: int) -> str:
+    if count == 1:
+        return "1 pozycja"
+    if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
+        return f"{count} pozycje"
+    return f"{count} pozycji"
+
+
+def gear_more_label(count: int) -> str:
+    if count == 1:
+        return "i 1 kolejna"
+    if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
+        return f"i {count} kolejne"
+    return f"i {count} kolejnych"
+
+
+def gear_short_name(item: str) -> str:
+    # Skrót na stronie głównej pomija końcową liczbę sztuk, np. " x2,".
+    text = re.sub(r"[\s,;]+$", "", item)
+    return re.sub(r"\s+[x×]\s*\d+$", "", text, flags=re.I).strip() or text or item
+
+
+def gear_list(items: list[str]) -> str:
+    return "<ul>" + "".join(f"<li>{esc(gear_short_name(item))}</li>" for item in items) + "</ul>"
+
+
+def gear_preview_html(data: dict) -> str:
+    groups = data.get("sprzet") if isinstance(data.get("sprzet"), list) else []
+    groups = [group for group in groups if isinstance(group, dict)]
+    # Grupa "Inne" zawsze na końcu skrótu; kolejność w danych zostaje bez zmian.
+    groups.sort(key=lambda group: str(group.get("grupa") or "").strip().lower() == "inne")
+    blocks = []
+    for group in groups:
+        items = [str(item).strip() for item in (group.get("pozycje") or []) if str(item or "").strip()]
+        parts = [
+            f'<div class="gear-head"><h3>{esc(group.get("grupa") or "")}</h3>'
+            f'<p class="gear-count">{gear_count_label(len(items))}</p></div>'
+        ]
+        if items:
+            parts.append(gear_list(items[:2]))
+        cls = "gear-card"
+        if len(items) > 2:
+            cls += " has-extra"
+            more = ""
+            if len(items) > 5:
+                more = f'<a class="gear-more" href="sprzet.html">{gear_more_label(len(items) - 5)}</a>'
+            parts.append(
+                f'<div class="gear-extra"><div class="gear-extra-inner"><div class="gear-extra-body">'
+                f"{gear_list(items[2:5])}{more}</div></div></div>"
+            )
+        blocks.append(f'<section class="{cls}">{"".join(parts)}</section>')
+    return "\n".join(blocks)
+
+
 def gear_html(data: dict, preview: bool = False) -> str:
+    if preview:
+        return gear_preview_html(data)
     groups = data.get("sprzet") if isinstance(data.get("sprzet"), list) else []
     blocks = []
     for group in groups:
         if not isinstance(group, dict):
             continue
         items = [str(item).strip() for item in (group.get("pozycje") or []) if str(item or "").strip()]
-        shown = items[:3] if preview else items
-        lis = "\n".join(f"<li>{esc(item)}</li>" for item in shown)
-        extra = ""
-        if preview and len(items) > 3:
-            extra = f'<p class="gear-more">i {len(items) - 3} więcej</p>'
-        count = f'<p class="gear-count">{len(items)} pozycji</p>' if preview else ""
-        tag = "section" if preview else "section"
-        cls = ' class="gear-card"' if preview else ""
-        blocks.append(
-            f"<{tag}{cls}><h2>{esc(group.get('grupa') or '')}</h2>{count}<ul>{lis}</ul>{extra}</{tag}>"
-        )
+        lis = "\n".join(f"<li>{esc(item)}</li>" for item in items)
+        blocks.append(f"<section><h2>{esc(group.get('grupa') or '')}</h2><ul>{lis}</ul></section>")
     return "\n".join(blocks)
 
 
