@@ -438,6 +438,13 @@ select {
 
 .project-list button.is-on { border-color: var(--accent); }
 
+/* Publiczne projekty są wyraźniejsze, prywatne przygaszone. */
+.project-list button:not(.is-private) { background: var(--panel); }
+.project-list button:not(.is-private):not(.is-on) { border-color: #4a4741; }
+.project-list button.is-private { color: var(--muted); }
+.project-list button.is-private .project-meta { color: #858077; }
+.project-list button.is-private:not(.is-on) { border-style: dashed; }
+
 .project-state {
   display: grid;
   gap: 12px;
@@ -468,7 +475,10 @@ select {
   overflow-wrap: anywhere;
 }
 
-.project-done { white-space: nowrap; }
+.project-category { margin-top: 0; }
+
+.project-done,
+.project-private { white-space: nowrap; }
 
 .photo-list {
   display: grid;
@@ -663,6 +673,19 @@ select {
 .upload input { margin-top: 8px; }
 
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.project-form-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-flags { flex: 1 1 16rem; display: grid; gap: 14px; }
+.project-form-top .save-result { flex-basis: 100%; }
+.save-result { align-self: center; }
+.save-result:empty { display: none; }
 
 .stack-list {
   display: grid;

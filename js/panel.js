@@ -16,6 +16,9 @@
   let currentTab = null;
   let currentView = "start";
   let replacePinnedId = null;
+  // Serwer uruchomiony przed dodaniem projektów prywatnych opublikowałby je na stronie.
+  let privateSupported = false;
+  const PRIVATE_RESTART = "Uruchom ponownie serwer panelu, żeby ukrywać projekty jako prywatne.";
   let csrf = "";
   let loginMode = "login";
   let panelReady = false;
@@ -104,11 +107,16 @@
   let projectSort = readProjectSort();
   sortSelect.value = projectSort;
   sortSelect.addEventListener("change", () => setProjectSort(sortSelect.value));
+  const ALL_TABS_KEY = "panel-wszystkie-projekty";
+  // W widoku wszystkich projektów currentTab zostaje domyślną zakładką dla nowego projektu.
+  let allTabs = readAllTabs();
   document.getElementById("project-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    saveProject();
+    showSaveResult("");
+    saveProject().then(() => showSaveResult(status.textContent));
   });
   document.getElementById("przypiety").addEventListener("change", onPinToggle);
+  document.getElementById("prywatny").addEventListener("change", onPrivateToggle);
   document.getElementById("pin-swap-cancel").addEventListener("click", cancelPinSwap);
   document.getElementById("copy-project").addEventListener("click", copyProject);
   document.getElementById("delete-project").addEventListener("click", deleteProject);
@@ -264,6 +272,7 @@
   }
 
   async function load() {
+    await checkPrivateSupport();
     const response = await api("/api/tresc");
     if (!response.ok) {
       setStatus("Panel działa tylko przy uruchomionym serwerze strony.");
@@ -524,19 +533,51 @@
   function renderTabs() {
     const root = document.getElementById("tab-list");
     root.replaceChildren();
+    if (data.zakladki.length) {
+      const all = document.createElement("button");
+      all.type = "button";
+      all.id = "all-projects";
+      all.textContent = "Wszystkie projekty";
+      all.classList.toggle("is-on", allTabs);
+      all.addEventListener("click", () => {
+        setAllTabs(true);
+        selectTab(currentTab);
+      });
+      root.append(all);
+    }
     data.zakladki.forEach((tab) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = tab.nazwa || "Bez nazwy";
-      button.classList.toggle("is-on", tab.id === currentTab);
-      button.addEventListener("click", () => selectTab(tab.id));
+      button.classList.toggle("is-on", !allTabs && tab.id === currentTab);
+      button.addEventListener("click", () => {
+        setAllTabs(false);
+        selectTab(tab.id);
+      });
       root.append(button);
     });
     const manage = document.getElementById("tab-manage");
     const tab = data.zakladki.find((item) => item.id === currentTab);
-    manage.hidden = !tab;
+    manage.hidden = !tab || allTabs;
     if (tab) document.getElementById("tab-rename").value = tab.nazwa || "";
     document.getElementById("add-project").hidden = !tab;
+  }
+
+  function readAllTabs() {
+    try {
+      return localStorage.getItem(ALL_TABS_KEY) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function setAllTabs(on) {
+    allTabs = on;
+    try {
+      localStorage.setItem(ALL_TABS_KEY, on ? "1" : "0");
+    } catch (error) {
+      /* wybór obowiązuje do odświeżenia strony */
+    }
   }
 
   function selectTab(id) {
@@ -556,6 +597,7 @@
     }
     const tab = { id: "zakladka-" + Date.now(), nazwa: name };
     data.zakladki.push(tab);
+    setAllTabs(false);
     document.getElementById("tab-name").value = "";
     currentTab = tab.id;
     currentId = null;
@@ -615,7 +657,7 @@
     const filters = projectFilters();
     const searching = Boolean(filters.role.length || filters.person.length || filters.keyword.length);
     const matching = data.projekty.filter((project) => {
-      if (!searching && currentTab && project.zakladka !== currentTab) return false;
+      if (!searching && !allTabs && currentTab && project.zakladka !== currentTab) return false;
       return projectMatchesFilters(project, filters);
     });
     const visible = matching.filter((project) => projectMatchesState(project, projectState));
@@ -653,8 +695,22 @@
         mark.textContent = "ukończony";
         meta.append(" · ", mark);
       }
+      if (isPrivate(project)) {
+        const mark = document.createElement("span");
+        mark.className = "project-private";
+        mark.textContent = "prywatny";
+        meta.append(" · ", mark);
+      }
       button.append(" ", meta);
+      if (allTabs) {
+        const tab = data.zakladki.find((item) => item.id === project.zakladka);
+        const category = document.createElement("span");
+        category.className = "project-meta project-category";
+        category.textContent = tab ? tab.nazwa || "Bez nazwy" : "Bez zakładki";
+        button.append(" ", category);
+      }
       button.classList.toggle("is-on", project.id === currentId);
+      button.classList.toggle("is-private", isPrivate(project));
       button.addEventListener("click", () => openProject(project.id));
       root.append(button);
     });
@@ -735,6 +791,20 @@
   /* ukonczony = true tylko w ukończonych projektach. Pole służy wyłącznie panelowi. */
   function isFinished(project) {
     return project.ukonczony === true;
+  }
+
+  /* prywatny = true tylko w prywatnych projektach. Serwer trzyma je poza publicznym dane/tresc.json. */
+  function isPrivate(project) {
+    return Boolean(project.prywatny);
+  }
+
+  async function checkPrivateSupport() {
+    try {
+      privateSupported = (await readSession()).prywatne === true;
+    } catch (error) {
+      privateSupported = false;
+    }
+    return privateSupported;
   }
 
   function projectMatchesState(project, state) {
@@ -1068,6 +1138,8 @@
       zdjecia: [],
       przypiety: false,
     };
+    /* kopia prywatnego projektu zostaje prywatna, bo zapisuje się od razu */
+    if (isPrivate(source)) copy.prywatny = true;
     if (!copy.role.length) copy.role = [{ rola: "", inni: "" }];
     if (!copy.linki.length) copy.linki = [""];
     data.projekty.unshift(copy);
@@ -1113,6 +1185,7 @@
     const project = data.projekty.find((item) => item.id === id);
     const form = document.getElementById("project-form");
     form.hidden = !project;
+    showSaveResult("");
     rememberLocation();
     if (!project) return;
     if (project.zakladka && project.zakladka !== currentTab) {
@@ -1128,6 +1201,8 @@
     document.getElementById("miejsce").value = project.miejsce || "";
     document.getElementById("przypiety").checked = Boolean(project.przypiety);
     document.getElementById("ukonczony").checked = isFinished(project);
+    document.getElementById("prywatny").checked = isPrivate(project);
+    syncPinAvailability();
     replacePinnedId = null;
     hidePinSwap();
     fillTabSelect(project.zakladka || currentTab);
@@ -1480,6 +1555,12 @@
     project.przypiety = document.getElementById("przypiety").checked;
     if (document.getElementById("ukonczony").checked) project.ukonczony = true;
     else delete project.ukonczony;
+    if (document.getElementById("prywatny").checked) {
+      project.prywatny = true;
+      project.przypiety = false;
+    } else {
+      delete project.prywatny;
+    }
     readPhotoCaptions(project);
   }
 
@@ -1589,6 +1670,10 @@
 
   async function saveAll() {
     collect();
+    if (data.projekty.some(isPrivate) && !(await checkPrivateSupport())) {
+      setStatus("Nie zapisano. " + PRIVATE_RESTART);
+      return false;
+    }
     const response = await api("/api/tresc", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -1610,6 +1695,7 @@
     }
     if (!project.role.length) project.role = [{ rola: "", inni: "" }];
     if (!Array.isArray(project.tworcy)) project.tworcy = [];
+    if (isPrivate(project)) project.przypiety = false;
     if (!Array.isArray(project.linki) || !project.linki.length) {
       project.linki = project.link ? [project.link] : [""];
     }
@@ -1907,7 +1993,30 @@
   }
 
   function otherPinned(projectId) {
-    return data.projekty.filter((item) => item.przypiety && item.id !== projectId);
+    return data.projekty.filter((item) => item.przypiety && !isPrivate(item) && item.id !== projectId);
+  }
+
+  function syncPinAvailability() {
+    const pin = document.getElementById("przypiety");
+    const hidden = document.getElementById("prywatny").checked;
+    if (hidden) pin.checked = false;
+    pin.disabled = hidden;
+    pin.parentElement.title = hidden ? "Prywatnego projektu nie można pokazać na stronie głównej." : "";
+  }
+
+  function onPrivateToggle() {
+    const box = document.getElementById("prywatny");
+    if (box.checked && !privateSupported) {
+      box.checked = false;
+      setStatus(PRIVATE_RESTART);
+      return;
+    }
+    const wasPinned = document.getElementById("przypiety").checked;
+    syncPinAvailability();
+    if (!box.checked) return;
+    replacePinnedId = null;
+    hidePinSwap();
+    if (wasPinned) setStatus("Projekt nie będzie już przypięty na stronie głównej. Zapisz projekt.");
   }
 
   function onPinToggle() {
@@ -1960,5 +2069,13 @@
 
   function setStatus(text) {
     status.textContent = text;
+    showSaveResult("");
+  }
+
+  /* Ten sam wynik zapisu obok obu przycisków „Zapisz projekt”. */
+  function showSaveResult(text) {
+    document.querySelectorAll("[data-save-result]").forEach((node) => {
+      node.textContent = text;
+    });
   }
 })();

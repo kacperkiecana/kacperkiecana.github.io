@@ -3,3 +3,5 @@ dane/serwer.log
 dane/panel-sekret.json
 dane/panel-sekret.json.tmp
 __pycache__/
+dane/projekty-prywatne.json
+dane/projekty-prywatne.json.tmp

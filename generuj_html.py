@@ -14,6 +14,9 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dane" / "tresc.json"
+# dane/tresc.json trafia do publicznego repozytorium i na GitHub Pages, więc zawiera
+# tylko publiczne projekty. Prywatne leżą w osobnym pliku, pomijanym przez git.
+PRIVATE_DATA = ROOT / "dane" / "projekty-prywatne.json"
 PAGES = ROOT / "prace"
 SITE = "https://kacperkiecana.github.io"
 MARK_START = "<!-- tresc:{name} -->"
@@ -34,9 +37,49 @@ def plain(value) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def is_private(project) -> bool:
+    return isinstance(project, dict) and bool(project.get("prywatny"))
+
+
+def read_private() -> list:
+    """Zwraca listę {"pozycja": indeks na pełnej liście, "projekt": {...}}."""
+    if not PRIVATE_DATA.exists():
+        return []
+    with PRIVATE_DATA.open(encoding="utf-8") as handle:
+        stored = json.load(handle)
+    rows = stored.get("projekty") if isinstance(stored, dict) else None
+    # Uszkodzony plik przerywa pracę, żeby kolejny zapis nie skasował prywatnych projektów.
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and isinstance(row.get("projekt"), dict) for row in rows
+    ):
+        raise ValueError("Nie udało się odczytać pliku dane/projekty-prywatne.json.")
+    return rows
+
+
+def merge_private(data: dict) -> dict:
+    """Pełna treść dla panelu: publiczne i prywatne projekty w jednej liście."""
+    rows = read_private()
+    if not rows:
+        return data
+    hidden = {row["projekt"].get("id") for row in rows}
+    projects = data.get("projekty") if isinstance(data.get("projekty"), list) else []
+    projects = [item for item in projects if not (isinstance(item, dict) and item.get("id") in hidden)]
+    for row in sorted(rows, key=lambda row: int(row.get("pozycja") or 0)):
+        project = dict(row["projekt"], prywatny=True)
+        projects.insert(max(0, int(row.get("pozycja") or 0)), project)
+    return dict(data, projekty=projects)
+
+
+def public_data(data: dict) -> dict:
+    projects = data.get("projekty")
+    if not isinstance(projects, list):
+        return data
+    return dict(data, projekty=[item for item in projects if not is_private(item)])
+
+
 def read_data() -> dict:
     with DATA.open(encoding="utf-8") as handle:
-        return json.load(handle)
+        return merge_private(json.load(handle))
 
 
 def write_text(path: Path, text: str) -> None:
@@ -240,30 +283,18 @@ def contact_html(data: dict) -> str:
     return "\n".join(links)
 
 
-def gear_count_label(count: int) -> str:
-    if count == 1:
-        return "1 pozycja"
-    if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
-        return f"{count} pozycje"
-    return f"{count} pozycji"
+def gear_preview_name(item: str) -> str:
+    # Skrót na stronie głównej zachowuje liczbę sztuk (" x2") i pomija tylko końcowy przecinek.
+    return re.sub(r"[\s,;]+$", "", item) or item
 
 
 def gear_more_label(count: int) -> str:
+    # Ta sama odmiana jest w js/site.js (gearMoreLabel).
     if count == 1:
         return "i 1 kolejna"
     if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
         return f"i {count} kolejne"
     return f"i {count} kolejnych"
-
-
-def gear_short_name(item: str) -> str:
-    # Skrót na stronie głównej pomija końcową liczbę sztuk, np. " x2,".
-    text = re.sub(r"[\s,;]+$", "", item)
-    return re.sub(r"\s+[x×]\s*\d+$", "", text, flags=re.I).strip() or text or item
-
-
-def gear_list(items: list[str]) -> str:
-    return "<ul>" + "".join(f"<li>{esc(gear_short_name(item))}</li>" for item in items) + "</ul>"
 
 
 def gear_preview_html(data: dict) -> str:
@@ -274,23 +305,12 @@ def gear_preview_html(data: dict) -> str:
     blocks = []
     for group in groups:
         items = [str(item).strip() for item in (group.get("pozycje") or []) if str(item or "").strip()]
-        parts = [
-            f'<div class="gear-head"><h3>{esc(group.get("grupa") or "")}</h3>'
-            f'<p class="gear-count">{gear_count_label(len(items))}</p></div>'
-        ]
+        inner = f'<h3>{esc(group.get("grupa") or "")}</h3>'
         if items:
-            parts.append(gear_list(items[:2]))
-        cls = "gear-card"
+            inner += "<ul>" + "".join(f"<li>{esc(gear_preview_name(item))}</li>" for item in items[:2]) + "</ul>"
         if len(items) > 2:
-            cls += " has-extra"
-            more = ""
-            if len(items) > 5:
-                more = f'<a class="gear-more" href="sprzet.html">{gear_more_label(len(items) - 5)}</a>'
-            parts.append(
-                f'<div class="gear-extra"><div class="gear-extra-inner"><div class="gear-extra-body">'
-                f"{gear_list(items[2:5])}{more}</div></div></div>"
-            )
-        blocks.append(f'<section class="{cls}">{"".join(parts)}</section>')
+            inner += f'<p class="gear-more">{gear_more_label(len(items) - 2)}</p>'
+        blocks.append(f'<section class="gear-group">{inner}</section>')
     return "\n".join(blocks)
 
 
@@ -733,6 +753,52 @@ def project_page(project: dict, name: str) -> str:
 """
 
 
+def unavailable_page(name: str) -> str:
+    """Zastępuje stronę prywatnego projektu. Nie zawiera żadnych jego danych."""
+    return f"""<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projekt niedostępny — {esc(name)}</title>
+    <meta name="robots" content="noindex" />
+    <base href="../" />
+{ICON_LINKS}
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body data-title-pl="Projekt niedostępny — {esc(name)}" data-title-en="Project unavailable — {esc(name)}">
+    <header class="top">
+      <a class="brand" href="index.html" data-name>{esc(name)}</a>
+      <div class="top-end">
+        <nav data-i18n-aria="nav.label" aria-label="Strona">
+          <a href="portfolio.html" aria-current="page" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="sprzet.html" data-i18n="nav.gear">Oprogramowanie i sprzęt</a>
+          <a href="kontakt.html" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+        <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Język">
+          <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="page" data-projekt data-niedostepny>
+      <a class="back-link" href="portfolio.html">Wróć do portfolio</a>
+      <p class="empty">Nie znaleziono projektu.</p>
+    </main>
+    <footer class="foot">
+      <span data-name>{esc(name)}</span>
+      <a data-mail href="mailto:kiekacper@gmail.com">kiekacper@gmail.com</a>
+    </footer>
+    <script src="js/format.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/motion.js"></script>
+  </body>
+</html>
+"""
+
+
 def ensure_markers() -> None:
     replacements = {
         ROOT / "index.html": [
@@ -858,7 +924,8 @@ def write_sitemap(projekty: list) -> None:
 
 
 def generate(data: dict | None = None) -> None:
-    payload = data if isinstance(data, dict) else read_data()
+    full = data if isinstance(data, dict) else read_data()
+    payload = public_data(full)
     SC_STATE["offline"] = False
     ensure_markers()
     for name in ("index.html", "portfolio.html", "sprzet.html", "kontakt.html"):
@@ -868,6 +935,11 @@ def generate(data: dict | None = None) -> None:
     profil = payload.get("profil") if isinstance(payload.get("profil"), dict) else {}
     person = str(profil.get("imie") or "Kacper Kiecana")
     keep = set()
+    for project in full.get("projekty") if isinstance(full.get("projekty"), list) else []:
+        if is_private(project) and project.get("id"):
+            filename = str(project["id"]) + ".html"
+            keep.add(filename)
+            write_text(PAGES / filename, unavailable_page(person))
     for project in projekty:
         if not isinstance(project, dict) or not project.get("id"):
             continue

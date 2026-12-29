@@ -188,6 +188,14 @@
             <div id="project-list" class="project-list"></div>
           </div>
           <form id="project-form" class="project-form" hidden>
+            <div class="project-form-top">
+              <div class="project-flags">
+                <label class="check"><input id="prywatny" type="checkbox" /> Projekt prywatny (zostaje w panelu, nie pokazuje się na stronie)</label>
+                <label class="check"><input id="ukonczony" type="checkbox" /> Projekt ukończony (widoczne tylko w panelu)</label>
+              </div>
+              <button type="submit" class="save">Zapisz projekt</button>
+              <span class="status save-result" data-save-result aria-hidden="true"></span>
+            </div>
             <label>Zakładka
               <select id="zakladka"></select>
             </label>
@@ -247,11 +255,11 @@
               </datalist>
               <label class="upload">Dodaj zdjęcia albo filmy <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif,video/mp4,video/webm,video/quicktime" multiple /></label>
             </div>
-            <label class="check"><input id="ukonczony" type="checkbox" /> Projekt ukończony (widoczne tylko w panelu)</label>
             <div class="form-actions">
               <button type="submit" class="save">Zapisz projekt</button>
               <button type="button" class="ghost" id="copy-project">Kopiuj projekt</button>
               <button type="button" class="danger" id="delete-project">Usuń projekt</button>
+              <span class="status save-result" data-save-result aria-hidden="true"></span>
             </div>
           </form>
         </div>

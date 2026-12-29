@@ -20,7 +20,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from generuj_html import generate
+from generuj_html import PRIVATE_DATA, generate, is_private, merge_private, public_data, read_private
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dane" / "tresc.json"
@@ -197,15 +197,33 @@ def sanitize_html(value: str) -> str:
 
 def read_data() -> dict:
     with DATA.open(encoding="utf-8") as handle:
-        return json.load(handle)
+        return merge_private(json.load(handle))
 
 
-def write_data(payload: dict) -> None:
-    tmp = DATA.with_suffix(".json.tmp")
+def write_json(path: Path, payload: dict) -> None:
+    tmp = path.with_suffix(".json.tmp")
     with tmp.open("w", encoding="utf-8") as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
-    tmp.replace(DATA)
+    tmp.replace(path)
+
+
+def write_data(payload: dict) -> None:
+    previous = read_private()
+    public = public_data(payload)
+    private = [
+        {"pozycja": index, "projekt": project}
+        for index, project in enumerate(payload["projekty"])
+        if is_private(project)
+    ]
+    # Projekt, który wraca na stronę, zostaje w prywatnym pliku do czasu zapisu publicznego.
+    published = {project["id"] for project in public["projekty"]}
+    moving = [row for row in previous if row["projekt"].get("id") in published]
+    if private or moving:
+        write_json(PRIVATE_DATA, {"projekty": private + moving})
+    write_json(DATA, public)
+    if moving or (PRIVATE_DATA.exists() and not private):
+        write_json(PRIVATE_DATA, {"projekty": private})
 
 
 def password_is_set() -> bool:
@@ -481,6 +499,18 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         super().end_headers()
 
+    def send_head(self):
+        # Sprawdzamy też rzeczywistą ścieżkę pliku, żeby zakodowany adres nie omijał blokady.
+        target = Path(self.translate_path(self.path)).resolve()
+        try:
+            relative = "/" + target.relative_to(ROOT).as_posix()
+        except ValueError:
+            relative = ""
+        if relative and relative != "/." and is_blocked_path(relative):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
     def list_directory(self, path):
         self.send_error(404)
         return None
@@ -591,6 +621,7 @@ class Handler(SimpleHTTPRequestHandler):
         }
         if session:
             payload["csrf"] = session["csrf"]
+            payload["prywatne"] = True
         self.send_json(200, payload)
 
     def require_login(self, need_csrf: bool = False) -> bool:
@@ -799,6 +830,11 @@ class Handler(SimpleHTTPRequestHandler):
                 project["udzial"] = format_udzial(project["role"])
             project["linki"] = clean_links(project.get("linki"), project.get("link"))
             project["link"] = project["linki"][0] if project["linki"] else ""
+            if is_private(project):
+                project["prywatny"] = True
+                project["przypiety"] = False
+            else:
+                project.pop("prywatny", None)
 
     def send_json(self, status: int, payload: dict, cookie: str | None = None) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")

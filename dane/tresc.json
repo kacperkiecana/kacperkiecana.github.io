@@ -121,706 +121,6 @@
   ],
   "projekty": [
     {
-      "id": "projekt-1798153793204",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Muzyka do filmu",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku, Realizacja nagrania",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": ""
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Kompozytor",
-          "osoba": "Maciej Komosa, Karolina Kaczówka"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Karolina Kaczówka"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Maciej Komosa"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Maciej Komosa"
-        }
-      ],
-      "data": "grudzień 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798131219067",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Sesja nagraniowa zespołu jazzowego",
-      "opis": "",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Weronika Pajor"
-        }
-      ],
-      "data": "listopad 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798131109884",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Sesja nagraniowa zespołu jazzowego",
-      "opis": "",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Weronika Pajor"
-        }
-      ],
-      "data": "czerwiec 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798131057626",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Analogowa sesja nagraniowa (Projekt uczelniany) - zespół Duende",
-      "opis": "",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Miron Gomułka, Olga Król"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Miron Gomułka, Olga Król"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Miron Gomułka, Olga Król"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Miron Gomułka, Olga Król"
-        }
-      ],
-      "data": "Styczeń 2025",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130990117",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Analogowa sesja nagraniowa (Projekt uczelniany) - zespół Jawa",
-      "opis": "",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Jakub Kacysz"
-        }
-      ],
-      "data": "Styczeń 2025",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130921769",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Nie jest źle — sesja analogowa",
-      "opis": "<p style=\"text-align: justify;\">Analogowa sesja nagraniowa z overdubbingiem utworu „Nie jest źle” (muz. Krzysztof Komeda, sł. Agnieszka Osiecka) w wykonaniu zespołu (fortepian, perkusja, trąbka, wokal), zrealizowana w Studio A12 AMKP w lutym 2026 roku (6 min 26 s). Rejestrację i miks przeprowadzono w pełni analogowo na rejestratorze Tascam Studio Bridge oraz konsoletach SSL BiG SiX i Mackie PRO FX22, łącząc podwójne omikrofonowanie fortepianu (XY i AB oraz room) z rozbudowanym zestawem na perkusji - obejmującym stopę, werbel, hi-hat, tomy, overheady i mikrofon room. Podczas miksu wykorzystano wbudowane korektory i filtry dolnozaporowe konsolet, kompresję kanałową oraz zewnętrzny kompresor na perkusji (dbx 166XL) i pogłos sprzętowy na wokalu (Lexicon MX400XL).</p>",
-      "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": ""
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": ""
-        },
-        {
-          "rola": "Mix",
-          "inni": ""
-        },
-        {
-          "rola": "Mastering",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Kompozytor",
-          "osoba": "Krzysztof Komeda"
-        },
-        {
-          "rola": "Tekst",
-          "osoba": "Agnieszka Osiecka"
-        },
-        {
-          "rola": "Asystent realizatora nagrania",
-          "osoba": "Jakub Kacysz"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Magdalena Gierek"
-        },
-        {
-          "rola": "Perkusja",
-          "osoba": "Beniamin Gleń"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Jan Pałdyna"
-        },
-        {
-          "rola": "Trąbka",
-          "osoba": "Jakub Soczek"
-        }
-      ],
-      "data": "Styczeń 2025",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b",
-      "linki": [
-        "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b"
-      ],
-      "zdjecia": [
-        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg",
-        "projekty/projekt-1798130921769/DRUMS-REC---SSL.jpeg",
-        "projekty/projekt-1798130921769/IMG_5506.jpg",
-        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg",
-        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg",
-        "projekty/projekt-1798130921769/MIX---Reverb.jpeg",
-        "projekty/projekt-1798130921769/PIANIST.jpeg",
-        "projekty/projekt-1798130921769/DRUMS-2.jpeg",
-        "projekty/projekt-1798130921769/TRUMPETER.jpeg",
-        "projekty/projekt-1798130921769/VOCALIST.jpeg"
-      ],
-      "przypiety": false,
-      "ukonczony": true,
-      "podpisyZdjec": {
-        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg": {
-          "opis": "Krosownica podczas nagrywania zestawu perkusyjnego",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/DRUMS-REC---SSL.jpeg": {
-          "opis": "Konsoleta SSL BIG SIX podczas nagrywania zestawu perkusyjnego",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/IMG_5506.jpg": {
-          "opis": "Konsoleta Mackie PRO FX22 podczas nagrań",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg": {
-          "opis": "Tascam Studio Bridge podczas nagrywania zestawu perkusyjnego",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg": {
-          "opis": "Ustawienia parametrów kompresora DBX 166XL",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/MIX---Reverb.jpeg": {
-          "opis": "Ustawienia parametrów efektu pogłosowego Lexicon MX400XL",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/PIANIST.jpeg": {
-          "opis": "Nagranie fortepianu",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/DRUMS-2.jpeg": {
-          "opis": "Zestaw perkusyjny podczas nagrywania",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/TRUMPETER.jpeg": {
-          "opis": "Nagranie trąbki",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798130921769/VOCALIST.jpeg": {
-          "opis": "Nagranie wokalu",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        }
-      }
-    },
-    {
-      "id": "projekt-1798130796077",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert Koła Kompozytorów 2026",
-      "opis": "",
-      "udzial": "Realizacja nagrania",
-      "role": [
-        {
-          "rola": "Realizacja nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Józef Bobula, Magdalena Signus"
-        }
-      ],
-      "data": "kwiecień 2026",
-      "miejsce": "Kraków, Sala Kameralna im. Profesora Marka Stachowskiego, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130615068",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Recital dyplomowy Macieja Bernasia i Joanny Kosiby",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Józeg Bobula, Olga Król), Realizacja nagrania (Józef Bobula), Mix (Olga Król), Mastering (Olga Król)",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Józeg Bobula, Olga Król"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Józef Bobula"
-        },
-        {
-          "rola": "Mix",
-          "inni": "Olga Król"
-        },
-        {
-          "rola": "Mastering",
-          "inni": "Olga Król"
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Dyrygent",
-          "osoba": "Maciej Bernaś, Joanna Kosiba"
-        },
-        {
-          "rola": "Chór",
-          "osoba": "Chór projektowy"
-        }
-      ],
-      "data": "czerwiec 2025",
-      "miejsce": "Kraków",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130535788",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Konstruktywne Dysonanse - Recital dyplomowy kompozytorów 2026",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Olga Król), Realizacja nagrania, Sceniczny (Olga Król), Mix, Mastering",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Olga Król"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": ""
-        },
-        {
-          "rola": "Sceniczny",
-          "inni": "Olga Król"
-        },
-        {
-          "rola": "Mix",
-          "inni": ""
-        },
-        {
-          "rola": "Mastering",
-          "inni": ""
-        }
-      ],
-      "tworcy": [],
-      "data": "lipiec 2026",
-      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
-      "link": "https://www.youtube.com/watch?v=YVw5vnxMOxk",
-      "linki": [
-        "https://www.youtube.com/watch?v=YVw5vnxMOxk"
-      ],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130476542",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Recital Dyplomowy Tomasza Tabora",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Olga Król), Realizacja nagrania (Olga Król)",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Olga Król"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Olga Król"
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Mix",
-          "osoba": "Olga Król"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Olga Król"
-        }
-      ],
-      "data": "maj 2026",
-      "miejsce": "Kraków",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130107054",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie zespołu jazzowego",
-      "opis": "<p><br></p>",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Kompozytor",
-          "osoba": "Jeremi Goraj"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Jeremi Goraj"
-        },
-        {
-          "rola": "Perkusja",
-          "osoba": "Jakub Olma"
-        },
-        {
-          "rola": "Kontrabas",
-          "osoba": "Bartłomiej Dudzik"
-        },
-        {
-          "rola": "Reżyser dźwięku",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Miron Gomułka"
-        }
-      ],
-      "data": "czerwiec 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798130007395",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie zespołu rozrywkowego",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku, Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": ""
-        },
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Magdalena Signus"
-        },
-        {
-          "rola": "Asystent realizatora nagrania",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Julia Dobrowolska"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Aleksander Łachacz"
-        },
-        {
-          "rola": "Perkusja",
-          "osoba": "Natalia Drozdowska"
-        },
-        {
-          "rola": "Gitara basowa",
-          "osoba": "Szymon Węglarz"
-        },
-        {
-          "rola": "Flet",
-          "osoba": "Hanna Krakowiak"
-        }
-      ],
-      "data": "lipiec 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798127328576",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Studyjne nagranie fortepianu - Yehuda Prokopowicz",
-      "opis": "",
-      "udzial": "Asystent realizatora nagrania",
-      "role": [
-        {
-          "rola": "Asystent realizatora nagrania",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Mix",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Yehuda Prokopowicz"
-        }
-      ],
-      "data": "czerwiec 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798126618541",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert Kompozytorów Koła Muzyki Filmowej 2026",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz), Mix (Jakub Kacysz), Mastering (Jakub Kacysz), Sceniczny (Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec)",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Jakub Kacysz"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mix",
-          "inni": "Jakub Kacysz"
-        },
-        {
-          "rola": "Mastering",
-          "inni": "Jakub Kacysz"
-        },
-        {
-          "rola": "Sceniczny",
-          "inni": "Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec"
-        }
-      ],
-      "tworcy": [],
-      "data": "listopad 2026",
-      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798126549462",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert symfoniczny Koła Muzyki Filmowej 2026",
-      "opis": "",
-      "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Sceniczny (Studenci Reżyserii dźwięku AMKP)",
-      "role": [
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Mix",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Mastering",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Sceniczny",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        }
-      ],
-      "tworcy": [],
-      "data": "marzec 2026",
-      "miejsce": "Kraków, Sala koncertowa Filharmonii Krakowskiej",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798126451746",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert symfoniczny Koła Muzyki Filmowej 2025",
-      "opis": "",
-      "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Sceniczny (Studenci Reżyserii dźwięku AMKP)",
-      "role": [
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Mix",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Mastering",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        },
-        {
-          "rola": "Sceniczny",
-          "inni": "Studenci Reżyserii dźwięku AMKP"
-        }
-      ],
-      "tworcy": [],
-      "data": "marzec 2025",
-      "miejsce": "Kraków, Sala koncertowa Filharmonii Krakowskiej",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
       "id": "projekt-1798126242354",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Glassworks: Opening - nagranie studyjne",
@@ -1102,168 +402,9 @@
       "ukonczony": true
     },
     {
-      "id": "projekt-1798125815945",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Nagranie studyjne duetu J. Błachuta, J. Kukuczka",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka)",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Miron Gomułka"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Miron Gomułka"
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Mix",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Skrzypce",
-          "osoba": "Julia Błachuta"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Julia Kukuczka"
-        }
-      ],
-      "data": "listopad 2026",
-      "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798125655952",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert Katedry Perkusji i muzyki współczesnej AMKP",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering, Wideo",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": ""
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": ""
-        },
-        {
-          "rola": "Mix",
-          "inni": ""
-        },
-        {
-          "rola": "Mastering",
-          "inni": ""
-        },
-        {
-          "rola": "Wideo",
-          "inni": ""
-        }
-      ],
-      "tworcy": [],
-      "data": "styczeń 2026",
-      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798125379892",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Recital dyplomowy Mirona Gomułki",
-      "opis": "",
-      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz)",
-      "role": [
-        {
-          "rola": "Reżyseria dźwięku",
-          "inni": "Jakub Kacysz"
-        },
-        {
-          "rola": "Realizacja nagrania",
-          "inni": "Jakub Kacysz"
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Mix",
-          "osoba": "Miron Gomułka"
-        },
-        {
-          "rola": "Mastering",
-          "osoba": "Miron Gomułka"
-        }
-      ],
-      "data": "Czerwiec 2026",
-      "miejsce": "Kraków, Aula Florianka AMKP",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
-      "id": "projekt-1798125233835",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert w Piwnicy Pod Baranami 04.03.2026 r.",
-      "opis": "",
-      "udzial": "Mix, Mastering",
-      "role": [
-        {
-          "rola": "Mix",
-          "inni": ""
-        },
-        {
-          "rola": "Mastering",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Maciej Komosa, Olga Król"
-        },
-        {
-          "rola": "Perkusja",
-          "osoba": "Beniamin Gleń"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Jan Pałdyna"
-        },
-        {
-          "rola": "Kontrabas",
-          "osoba": "Bartłomiej Dudzik"
-        },
-        {
-          "rola": "Trąbka",
-          "osoba": "Jakub Soczek"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Magdalena Gierek, Arkadiusz Obrzut"
-        }
-      ],
-      "data": "marzec 2026",
-      "miejsce": "Kraków, Piwnica Pod Baranami",
-      "link": "",
-      "linki": [],
-      "zdjecia": [],
-      "przypiety": false
-    },
-    {
       "id": "projekt-1798078289892",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "\"Romeo Cracks\" EP",
+      "tytul": "Romeo Cracks - EP",
       "opis": "<p style=\"text-align: justify;\">EP-ka Romeo Cracks to wydawnictwo z pogranicza jazzu i muzyki filmowej, nagrane przez Jeremi Goraj Trio na potrzeby krótkometrażowego filmu w reżyserii Julii Klijer. Na minialbumie znalazły się dwa utwory skomponowane przez Jeremiego Goraja i zrealizowane w klasycznym składzie tria: fortepian, kontrabas oraz perkusja. Całość stanowi zarówno oryginalną ścieżkę dźwiękową obrazu, jak i samodzielną formę muzyczną, zarejestrowaną podczas sesji w Studio A12 AMKP. Podczas nagrania zastosowano stereo AB na fortepianie, omikrofonowanie perkusji obejmujące stopę, werbel, hi-hat oraz overheady, mikrofon zamocowany bezpośrednio na kontrabasie, a także mono room tone.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix (Miron Gomułka), Mastering (Miron Gomułka)",
       "role": [
@@ -1330,7 +471,7 @@
     {
       "id": "projekt-1798075401562",
       "zakladka": "zakladka-1798071430860",
-      "tytul": "Gra komputerowa \"Borrowed Paws\"",
+      "tytul": "Borrowed Paws - gra komputerowa",
       "opis": "<p><strong>Gatunek</strong> — zagadko-skradanka z małymi, otwartymi poziomami i kilkoma sposobami na rozegranie napadu</p><p><strong>Silnik</strong> — Godot 4.7 - GDScript</p><p><strong>Klimat</strong> — bajkowy kryminał w nocnej makiecie z malowanego drewna, filcu itp.</p><p><strong>O grze</strong> — Gracz gra szopem, który potrafi <strong>przejmować ciała innych zwierząt</strong>. Obserwujesz patrole, podsłuchujesz rozmowy, a potem kombinujesz, jak ukraść łup. Gatunek zwierzęcia daje ci konkretne zdolności, takie jak wspinaczka czy szarża, a rola decyduje, gdzie możesz wejść i jakie prośby zabrzmią wiarygodnie. Każdy napad ma własną obsadę. <strong>Szop i kot</strong>, twój wspólnik, są stałymi bohaterami.</p><p><br>\n<strong>Główne mechaniki:</strong><br></p><ul><li><strong>Rutyny NPC</strong> — mieszkańcy chodzą własnymi trasami, rozmawiają i wykonują swoje obowiązki. Możesz ich obserwować, żeby znaleźć moment, w którym dwie postacie się miną albo strażnik odejdzie od pilnowanego miejsca.</li><li><strong>Przejmowanie ciał</strong> — podchodzisz do zwierzaka i przejmujesz nad nim kontrolę. Możesz wtedy użyć jego zdolności i uprawnień. Poprzednie ciało zostawiasz w miejscu, w którym je opuściłeś.</li><li><strong>Rozkazy</strong> — przed zmianą ciała możesz dać postaci jedno zadanie. Ma podejść i zaczekać, dostarczyć przedmiot albo zająć kogoś rozmową. Widzisz cel i trasę. Pomocnik rusza, gdy oddasz mu kontrolę, a ty możesz w tym czasie działać innym ciałem. Ponowne przejęcie przerywa zadanie.</li><li><strong>Dialogi</strong> — pytaniem możesz zdobyć informację, a prośbą wpłynąć na zachowanie NPC. Ta sama prośba może skłonić strażnika do odejścia z posterunku albo wzbudzić jego podejrzenia. Liczy się to, kto z nim rozmawia, co już widział i czy trwa alarm.</li></ul>\n<strong>Straż pamięta, kogo widziała przy kradzieży.</strong> Możesz schować łup, za osłoną zmienić ciało i zostawić pościg przy poprzednim sprawcy. Jeśli ktoś zobaczy przejęcie albo zauważy zdobycz w twoich łapach, nowa postać też może zostać rozpoznana. Alarm dalej trwa, więc czasem trzeba szukać bocznego wyjścia. <strong>Łup trzeba fizycznie przenieść lub przekazać</strong>, a na koniec odzyskać ciało szopa i dostarczyć zdobycz kotu.<br><br><p>\nMiędzy napadami wracasz do <strong>kryjówki kota</strong>. Na mapie masz kilka skoków do wyboru, a <strong>niektóre łupy dają tropy do kolejnych</strong>. Czasem znak na odzyskanym przedmiocie prowadzi do nowego miejsca, a wpis w skradzionej księdze odsłania kawałek historii. Sam wybierasz, za którym tropem pójść, więc kolejność napadów i odkrywania fabuły może się różnić.<strong><br></strong></p><p><strong>Przed skokiem wybierasz, w czym kot ma ci pomóc.</strong> Możesz poprosić go o jedną wskazówkę, na przykład o porę dostawy, albo zlecić mu przygotowanie czegoś na miejscu. Może podrzucić pustą skrzynię do fortelu lub umówić się z tobą na odbiór przy bocznym wyjściu.</p><p><i>Opis gry stworzony przez Miłosza Kospina.</i></p>",
       "udzial": "Reżyseria dźwięku, Kompozycja muzyki",
       "data": "W trakcie",
@@ -1375,7 +516,7 @@
     {
       "id": "projekt-1798071629106",
       "zakladka": "zakladka-1798071430860",
-      "tytul": "Gra komputerowa \"kkmm\"",
+      "tytul": "kkmm - Gra komputerowa",
       "opis": "<b>Gatunek</b>: Souls-like",
       "udzial": "Reżyseria dźwięku, Kompozycja muzyki",
       "data": "W trakcie",
@@ -1420,14 +561,17 @@
     {
       "id": "projekt-1798071486082",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "\"Stupor\" - muzyka do filmu krótkometrażowego",
-      "opis": "<p>Muzyka do filmu krótkometrażowego \"Stupor\" kompozycji Wojciecha Szarego oraz Bartosza Sowy.</p>",
+      "tytul": "Stupor - muzyka filmowa",
+      "opis": "<p style=\"text-align: justify;\">Muzyka do filmu krótkometrażowego <i>Stupor</i> w reżyserii Julii Klijer (kompozycja: Wojciech Szary, Bartosz Sowa), nagrana w obsadzie fortepianu i dwóch fletów, z realizacją nagrania, miksem oraz masteringiem. Fortepian zarejestrowano techniką LCR z cofniętym mikrofonem centralnym, całość uzupełniono o stereofoniczne ujęcie ORTF z pomieszczenia oraz mikrofony podpórkowe dla fletów,</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix, Mastering",
       "data": "marzec/kwiecień 2026",
       "miejsce": "Kraków, Studio A12, AMKP",
       "link": "https://on.soundcloud.com/GSNdPHVBJULZrFaNpV",
       "zdjecia": [
-        "projekty/projekt-1798071486082/stupor.png"
+        "projekty/projekt-1798071486082/stupor.png",
+        "projekty/projekt-1798071486082/IMG_5722.jpg",
+        "projekty/projekt-1798071486082/IMG_5723.jpg",
+        "projekty/projekt-1798071486082/IMG_5725.jpg"
       ],
       "przypiety": true,
       "role": [
@@ -1472,20 +616,35 @@
       ],
       "podpisyZdjec": {
         "projekty/projekt-1798071486082/stupor.png": {
-          "opis": "Plakat filmu",
-          "autor": "Wojciech Szary",
-          "rodzaj": "plakat"
+          "opis": "Logo filmu",
+          "autor": ""
+        },
+        "projekty/projekt-1798071486082/IMG_5722.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798071486082/IMG_5723.jpg": {
+          "opis": "Mikrofony podpórkowe dla fletów",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798071486082/IMG_5725.jpg": {
+          "opis": "Technika stereofoniczna ORTF",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
         }
-      }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798070879163",
       "zakladka": "zakladka-projekty",
-      "tytul": "Film krótkometrażowy \"Martwy punkt\"",
-      "opis": "<p>Krótkometrażowy film w reżyserii oraz scenariuszu Mateusza Durowskiego.</p>",
+      "tytul": "Martwy punkt - film krótkometrażowy",
+      "opis": "<p style=\"text-align: justify;\">Film krótkometrażowy w reżyserii i według scenariusza Mateusza Durowskiego, zrealizowany w okolicach Olkusza. Zakres prac dźwiękowych na planie obejmował obsługę tyczki z mikrofonem kierunkowym (shotgun) oraz wyposażenie obsady w bezprzewodowe systemy z mikrofonami krawatowymi.</p>",
       "udzial": "Dźwięk na planie",
       "data": "październik 2026",
-      "miejsce": "",
+      "miejsce": "Olkusz (okolice)",
       "link": "",
       "zdjecia": [],
       "przypiety": false,
@@ -1507,54 +666,6 @@
         {
           "rola": "Autor zdjęć",
           "osoba": "Franciszek Smaż"
-        },
-        {
-          "rola": "Aktorzy",
-          "osoba": "Michalina Zgaińska"
-        },
-        {
-          "rola": "Kierownik produkcji",
-          "osoba": "Gabriel Morgado Gomes"
-        },
-        {
-          "rola": "Kostiumy",
-          "osoba": "Jana Walocha, Marcelina Garbacz"
-        },
-        {
-          "rola": "Konceptualista kostiumów",
-          "osoba": "Julia Tłuczek"
-        },
-        {
-          "rola": "Charakteryzacja",
-          "osoba": "Patrycja Rajtar"
-        },
-        {
-          "rola": "Asystent reżysera / script",
-          "osoba": "Karolina Dorosz"
-        },
-        {
-          "rola": "Montaż",
-          "osoba": "Mateusz Durowski"
-        },
-        {
-          "rola": "Asystent Kamery / ostrzyciel",
-          "osoba": "Aleksander Drozd"
-        },
-        {
-          "rola": "Światło",
-          "osoba": "Kacper Wosik, Jakub Kazusek"
-        },
-        {
-          "rola": "Muzyka",
-          "osoba": "Łukasz Szymański"
-        },
-        {
-          "rola": "Klaps",
-          "osoba": "Szymon Siedlarz"
-        },
-        {
-          "rola": "Montaż dźwięku",
-          "osoba": "Jakub Olender"
         }
       ],
       "linki": []
@@ -1562,8 +673,8 @@
     {
       "id": "projekt-1798070815967",
       "zakladka": "zakladka-projekty",
-      "tytul": "Serial \"Blue Foyer\"",
-      "opis": "<p>6-odcinkowy miniserial w reżyserii oraz scenariuszu Jana Zielosko i Julii Soczyńskiej.</p>",
+      "tytul": "Blue Foyer - serial",
+      "opis": "<p style=\"text-align: justify;\">Sześcioodcinkowy miniserial w reżyserii i według scenariusza Jana Zieloski oraz Julii Soczyńskiej, zrealizowany na terenie Katowic i okolic. Zakres prac dźwiękowych na planie obejmował obsługę tyczki z mikrofonem kierunkowym (shotgun), wyposażenie obsady w bezprzewodowe systemy z mikrofonami krawatowymi oraz rejestrację tła akustycznego (room tone), atmosfer i efektów dźwiękowych.</p>",
       "udzial": "Dźwięk na planie",
       "data": "grudzień 2026",
       "miejsce": "Katowice",
@@ -1590,16 +701,17 @@
           "osoba": "Jan Zielosko"
         }
       ],
-      "linki": []
+      "linki": [],
+      "ukonczony": true
     },
     {
       "id": "projekt-1798070631675",
       "zakladka": "zakladka-projekty",
-      "tytul": "Film krótkometrażowy \"Serdusko\"",
-      "opis": "<p>Krótkometrażowy film w reżyserii oraz scenariuszu Filipa Zaręby.</p>",
+      "tytul": "Serdusko - film krótkometrażowy",
+      "opis": "<p style=\"text-align: justify;\">Film krótkometrażowy w reżyserii i według scenariusza Filipa Zaręby (zdjęcia: Krzysztof Grzybczyk), realizowany w okolicach Krakowa i Zakopanego. Zakres udziału w projekcie obejmował realizację dźwięku na planie — obsługę tyczki oraz rejestrację atmosfer — podczas wybranych dni zdjęciowych (w pozostałe dni pion dźwięku tworzyli Zachariasz Zalewski i Tosia Krajewska).</p>",
       "udzial": "Dźwięk na planie (Zachariasz Zalewski, Tosia Krajewska)",
       "data": "sierpień/wrzesień 2026",
-      "miejsce": "",
+      "miejsce": "Kraków (okolice), Zakopane (okolice)",
       "link": "",
       "zdjecia": [],
       "przypiety": false,
