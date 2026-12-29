@@ -668,7 +668,8 @@
           "osoba": "Franciszek Smaż"
         }
       ],
-      "linki": []
+      "linki": [],
+      "ukonczony": true
     },
     {
       "id": "projekt-1798070815967",
@@ -708,7 +709,7 @@
       "id": "projekt-1798070631675",
       "zakladka": "zakladka-projekty",
       "tytul": "Serdusko - film krótkometrażowy",
-      "opis": "<p style=\"text-align: justify;\">Film krótkometrażowy w reżyserii i według scenariusza Filipa Zaręby (zdjęcia: Krzysztof Grzybczyk), realizowany w okolicach Krakowa i Zakopanego. Zakres udziału w projekcie obejmował realizację dźwięku na planie — obsługę tyczki oraz rejestrację atmosfer — podczas wybranych dni zdjęciowych (w pozostałe dni pion dźwięku tworzyli Zachariasz Zalewski i Tosia Krajewska).</p>",
+      "opis": "<p style=\"text-align: justify;\">Film krótkometrażowy w reżyserii i według scenariusza Filipa Zaręby (zdjęcia: Krzysztof Grzybczyk), realizowany w okolicach Krakowa i Zakopanego. Zakres udziału w projekcie obejmował realizację dźwięku na planie, obsługę tyczki oraz rejestrację atmosfer podczas wybranych dni zdjęciowych (w pozostałe dni pion dźwięku tworzyli Zachariasz Zalewski i Tosia Krajewska).</p>",
       "udzial": "Dźwięk na planie (Zachariasz Zalewski, Tosia Krajewska)",
       "data": "sierpień/wrzesień 2026",
       "miejsce": "Kraków (okolice), Zakopane (okolice)",
@@ -735,7 +736,8 @@
           "osoba": "Krzysztof Grzybczyk"
         }
       ],
-      "linki": []
+      "linki": [],
+      "ukonczony": true
     }
   ]
 }
