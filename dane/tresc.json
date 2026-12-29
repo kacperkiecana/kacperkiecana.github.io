@@ -3,11 +3,12 @@
     "imie": "Kacper Kiecana",
     "miasto": "Kraków",
     "rola": "Reżyser dźwięku, Realizator nagrań, Inżynier miksu i masteringu",
-    "lead": "<p>Cześć! Nazywam się Kacper i jestem reżyserem dźwięku. Głównie zajmuję się realizacją nagrań muzycznych, a także miksem oraz masteringiem. Ponadto tworzę dźwięk do filmów i gier, do których również komponuję muzykę.</p>",
+    "lead": "<p style=\"text-align: justify;\">Cześć! Nazywam się Kacper i jestem reżyserem dźwięku. Głównie zajmuję się realizacją nagrań muzycznych, a także miksem oraz masteringiem. Ponadto tworzę dźwięk do filmów i gier, do których również komponuję muzykę.</p>",
     "oMnie": [
-      "<p>Aktualnie jestem studentem<b> III roku studiów licencjackich na kierunku Kompozycja i teoria muzyki ze specjalizacją reżyseria dźwięku</b> na Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.</p><p>Od 4 lat jestem członkiem <b>koła naukowego AGH Code Industry</b>, w którym zajmuję się tworzeniem oraz implementacją dźwięku oraz muzyki do gier komputerowych.</p><p>Również, od ponad roku, należę do <b>Koła Muzyki Filmowej </b>funkcjonującego na Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie, gdzie zajmuję się realizacją nagrań koncertów muzyki filmowej oraz organizacją studyjnych sesji nagraniowych oraz realizacją nagrań muzyki skomponowanej przez kompozytorów będących również członkami koła.</p>"
+      "<p style=\"text-align: justify;\">Aktualnie jestem studentem<b> III roku studiów licencjackich na kierunku Kompozycja i teoria muzyki ze specjalizacją reżyseria dźwięku</b> w Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.</p><p>Od 4 lat jestem członkiem <b>koła naukowego AGH Code Industry</b>, w którym zajmuję się tworzeniem oraz implementacją dźwięku oraz muzyki do gier komputerowych.</p><p style=\"text-align: justify;\">Również, od ponad roku, należę do <b>Koła Muzyki Filmowej </b>funkcjonującego na Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie, gdzie zajmuję się realizacją nagrań koncertów muzyki filmowej oraz organizacją studyjnych sesji nagraniowych oraz realizacją nagrań muzyki skomponowanej przez kompozytorów będących również członkami koła.</p>"
     ],
-    "zdjecia": []
+    "zdjecia": [],
+    "oMnieWlasneJustowanie": true
   },
   "podpisy": {
     "portfolio": "Moje dotychczasowe projekty!",

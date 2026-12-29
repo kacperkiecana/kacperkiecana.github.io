@@ -19,6 +19,9 @@
   let loginMode = "login";
   let panelReady = false;
   let stopPhotoDrag = null;
+  // Do pierwszego użycia „Wyjustuj” w „O mnie” strona justuje ten tekst po staremu.
+  let aboutOwnAlign = false;
+  const JUSTIFIED = 'style="text-align: justify;"';
 
   const titles = {
     start: ["Strona główna", "Teksty na starcie"],
@@ -101,6 +104,7 @@
   document.querySelectorAll(".editor").forEach((editor) => {
     Format.bindEditor(editor.querySelector("[data-editor-bar]"), editor.querySelector(".editor-area"));
   });
+  document.getElementById("o-mnie").addEventListener("input", noteAboutAlign);
   loginForm.addEventListener("submit", submitLogin);
   document.getElementById("login-cancel").addEventListener("click", () => enterPanel());
   document.getElementById("logout").addEventListener("click", logout);
@@ -285,8 +289,20 @@
     document.getElementById("miasto").value = data.profil.miasto || "";
     document.getElementById("rola").value = data.profil.rola || "";
     document.getElementById("lead").innerHTML = Format.toEditorHtml(data.profil.lead || "");
-    document.getElementById("o-mnie").innerHTML = Format.toEditorHtml(data.profil.oMnie || []);
+    const about = Format.toEditorHtml(data.profil.oMnie || []);
+    document.getElementById("o-mnie").innerHTML = about;
+    aboutOwnAlign = data.profil.oMnieWlasneJustowanie === true || about.includes(JUSTIFIED);
+    const hint = document.getElementById("o-mnie-hint");
+    hint.hidden = aboutOwnAlign || !about;
+    hint.textContent = "Teraz strona sama justuje ten tekst na komputerach, a na telefonach wyrównuje go do lewej. Gdy użyjesz przycisku „Wyjustuj” i zapiszesz zmiany, wyjustowane będą tylko wybrane przez Ciebie akapity, także na telefonach. Pozostałe będą wyrównane do lewej.";
     renderStartPhotos();
+  }
+
+  function noteAboutAlign() {
+    if (aboutOwnAlign) return;
+    if (!Format.sanitize(document.getElementById("o-mnie").innerHTML).includes(JUSTIFIED)) return;
+    aboutOwnAlign = true;
+    document.getElementById("o-mnie-hint").textContent = "Po zapisaniu wyjustowane będą tylko wybrane przez Ciebie akapity, na komputerach i na telefonach. Pozostałe będą wyrównane do lewej.";
   }
 
   function fillLeads() {
@@ -422,6 +438,8 @@
     data.profil.rola = document.getElementById("rola").value.trim();
     data.profil.lead = Format.sanitize(document.getElementById("lead").innerHTML);
     data.profil.oMnie = [Format.sanitize(document.getElementById("o-mnie").innerHTML)].filter(Boolean);
+    noteAboutAlign();
+    if (aboutOwnAlign) data.profil.oMnieWlasneJustowanie = true;
     data.podpisy = {
       portfolio: document.getElementById("portfolio-podpis").value.trim(),
       sprzet: document.getElementById("sprzet-podpis").value.trim(),
@@ -1382,7 +1400,8 @@
     const result = await response.json();
     setStatus(response.ok ? "Zapisane." : result.blad || "Nie udało się zapisać.");
     // Serwer uruchomiony przed dodaniem justowania usuwa je przy zapisie.
-    if (response.ok && !result.justowanie && data.projekty.some((project) => String(project.opis || "").includes('style="text-align: justify;"'))) {
+    const texts = [data.profil.lead, ...(data.profil.oMnie || []), ...data.projekty.map((project) => project.opis)];
+    if (response.ok && !result.justowanie && texts.some((text) => String(text || "").includes(JUSTIFIED))) {
       setStatus("Zapisane bez justowania. Uruchom ponownie serwer panelu, zaloguj się i wyjustuj tekst jeszcze raz.");
     }
     return response.ok;

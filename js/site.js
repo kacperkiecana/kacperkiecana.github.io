@@ -75,6 +75,7 @@
       if (Array.isArray(profil.oMnie) && profil.oMnie.length) {
         const html = await translateHtml(profil.oMnie);
         if (id !== renderId) return;
+        about.toggleAttribute("data-own-align", profil.oMnieWlasneJustowanie === true);
         about.innerHTML = html;
       } else {
         about.replaceChildren();

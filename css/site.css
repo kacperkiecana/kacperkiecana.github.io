@@ -610,6 +610,19 @@ h3 {
   hyphenate-limit-chars: 6 3 3;
 }
 
+/* Powyższe justowanie dotyczy tylko tekstu sprzed opcji „Wyjustuj”. Gdy wyrównanie
+   ustawiono w panelu, wyjustowane są wyłącznie wybrane akapity. */
+.band .rich-text:is([data-own-align], :has([style*="text-align: justify"])),
+.band .rich-text:is([data-own-align], :has([style*="text-align: justify"])) :is(p, li):not([style*="text-align: justify"]) {
+  text-align: left;
+  hyphens: manual;
+}
+
+.band .rich-text [style*="text-align: justify"] {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 .band p,
 .band .rich-text p {
   margin: 0 0 16px;
