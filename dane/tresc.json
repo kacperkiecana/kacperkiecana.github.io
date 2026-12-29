@@ -1082,8 +1082,8 @@
     {
       "id": "projekt-1798078289892",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Muzyka do filmu krótkometrażowego \"Romeo Cracks\"",
-      "opis": "<p>Muzyka do filmu krótkometrażowego \"Romeo Cracks\" kompozycji Jeremiego Goraja.</p>",
+      "tytul": "\"Romeo Cracks\" EP",
+      "opis": "<p style=\"text-align: justify;\">EP-ka <i>Romeo Cracks</i> to wydawnictwo z pogranicza jazzu i muzyki filmowej, nagrane przez Jeremi Goraj Trio na potrzeby krótkometrażowego filmu w reżyserii Julii Klijer. Na minialbumie znalazły się dwa utwory skomponowane przez Jeremiego Goraja i zrealizowane w klasycznym składzie tria: fortepian, kontrabas oraz perkusja. Całość stanowi zarówno oryginalną ścieżkę dźwiękową obrazu, jak i samodzielną formę muzyczną, zarejestrowaną podczas sesji w Studio A12 AMKP.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix (Miron Gomułka), Mastering (Miron Gomułka)",
       "role": [
         {
@@ -1128,9 +1128,15 @@
         "https://open.spotify.com/intl-pl/album/4CaqNLq4OcMu6Sma1tKkgT?si=ms6wqnpXSn2e-8PYauUWDQ"
       ],
       "zdjecia": [
-        "projekty/projekt-1798078289892/ROMEO-CRACKS.png"
+        "projekty/projekt-1798078289892/Romeo-Cracks.png"
       ],
-      "przypiety": true
+      "przypiety": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798078289892/Romeo-Cracks.png": {
+          "opis": "Okładka EP",
+          "autor": "Jeremi Goraj"
+        }
+      }
     },
     {
       "id": "projekt-1798075401562",
@@ -1225,7 +1231,7 @@
     {
       "id": "projekt-1798071486082",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Muzyka do filmu krótkometrażowego \"Stupor\"",
+      "tytul": "\"Stupor\" - muzyka do filmu krótkometrażowego",
       "opis": "<p>Muzyka do filmu krótkometrażowego \"Stupor\" kompozycji Wojciecha Szarego oraz Bartosza Sowy.</p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix, Mastering",
       "data": "marzec/kwiecień 2026",
@@ -1274,7 +1280,14 @@
       "linki": [
         "https://on.soundcloud.com/GSNdPHVBJULZrFaNpV",
         "https://www.youtube.com/watch?v=YKIF4TuGcUw&list=RDYKIF4TuGcUw&start_radio=1"
-      ]
+      ],
+      "podpisyZdjec": {
+        "projekty/projekt-1798071486082/stupor.png": {
+          "opis": "Plakat filmu",
+          "autor": "Wojciech Szary",
+          "rodzaj": "plakat"
+        }
+      }
     },
     {
       "id": "projekt-1798070879163",

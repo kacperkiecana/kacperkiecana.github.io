@@ -14,6 +14,8 @@
   let heroTimer = null;
   const soundcloudResolved = new Map();
   const soundcloudPending = new Map();
+  /* Proporcje (szerokość / wysokość) zdjęć i filmów, żeby ramka miała dobry rozmiar przed wczytaniem. */
+  const mediaRatios = new Map([["img/brak-zdjecia.svg?v=analog", 800 / 500]]);
 
   try {
     const response = await fetch("dane/tresc.json", { cache: "no-store" });
@@ -722,6 +724,7 @@
     const projectId = root.getAttribute("data-project-id") || new URLSearchParams(location.search).get("id");
     const project = projekty.find((item) => item.id === projectId);
     rememberResolvedSoundcloud(root);
+    rememberMediaRatios(root);
     root.replaceChildren();
     if (!project) {
       const missing = document.createElement("p");
@@ -782,10 +785,10 @@
       const kind = String((entry && entry.rodzaj) || "").trim();
       if (!text && !author && !kind) continue;
       captions.set(src, {
-        kind: kind ? await i18n.translate(kind) : "",
+        kind: kind && !author ? await i18n.translate(kind) : "",
         text: text ? await i18n.translate(text) : "",
         author,
-        label: i18n.ui("gallery.author"),
+        label: author ? await i18n.creditLabel(kind, isVideoSrc(src)) : "",
       });
     }
     return captions;
@@ -811,12 +814,12 @@
     if (caption.text) box.append(span("caption-text", caption.text));
     if (!caption.kind && !caption.author) return;
     const meta = span("caption-meta", "");
-    if (caption.kind) meta.append(span("caption-kind", caption.kind));
-    if (caption.kind && caption.author) meta.append(" · ");
     if (caption.author) {
       const author = span("caption-author", "");
       author.append(span("caption-label", caption.label), " " + caption.author);
       meta.append(author);
+    } else {
+      meta.append(span("caption-kind", caption.kind));
     }
     if (caption.text) box.append(" ");
     box.append(meta);
@@ -827,6 +830,30 @@
     return (caption && caption.text) || fallback;
   }
 
+  function mediaRatio(node) {
+    const width = node.tagName === "VIDEO" ? node.videoWidth : node.naturalWidth;
+    const height = node.tagName === "VIDEO" ? node.videoHeight : node.naturalHeight;
+    return width > 0 && height > 0 ? width / height : 0;
+  }
+
+  function rememberMediaRatio(node) {
+    const src = node.getAttribute("src");
+    const ratio = mediaRatio(node);
+    if (src && ratio) mediaRatios.set(src, ratio);
+    return ratio;
+  }
+
+  function rememberMediaRatios(root) {
+    const gallery = root.querySelector(".detail-gallery");
+    if (!gallery) return;
+    gallery.querySelectorAll("img, video").forEach(rememberMediaRatio);
+    // Proporcje zapisane przez generuj_html.py, gdy zdjęcie jeszcze się wczytuje.
+    const first = gallery.querySelector(".gallery-stage img, .gallery-stage video");
+    const src = first && first.getAttribute("src");
+    const ratio = parseFloat(gallery.style.getPropertyValue("--gallery-ratio"));
+    if (src && ratio > 0 && !mediaRatios.has(src)) mediaRatios.set(src, ratio);
+  }
+
   function projectGallery(images, title, captions = new Map()) {
     const gallery = document.createElement("div");
     gallery.className = "detail-gallery";
@@ -835,6 +862,30 @@
     stage.className = "gallery-stage";
     let current = 0;
     let featured = mediaPreview(images[0], captionAlt(captions, images[0], title), false);
+
+    function setRatio(ratio) {
+      gallery.style.setProperty("--gallery-ratio", String(ratio));
+      gallery.classList.add("has-ratio");
+    }
+
+    /* Nieznane proporcje: do czasu wczytania zostaje poprzednia ramka albo 16:9. */
+    function fitGallery(node, src) {
+      const known = rememberMediaRatio(node) || mediaRatios.get(src);
+      if (known) setRatio(known);
+      else if (!gallery.classList.contains("has-ratio")) setRatio(16 / 9);
+      const update = () => {
+        const ratio = rememberMediaRatio(node);
+        if (ratio && node === featured) setRatio(ratio);
+      };
+      if (node.tagName === "VIDEO") {
+        node.addEventListener("loadedmetadata", update);
+        node.addEventListener("resize", update);
+      } else if (!node.complete) {
+        node.addEventListener("load", update, { once: true });
+      }
+    }
+
+    fitGallery(featured, images[0]);
     stage.append(featured);
     stage.addEventListener("click", () => openLightbox(images, current, title, captions));
     gallery.append(stage);
@@ -852,11 +903,14 @@
         const thumb = document.createElement("button");
         thumb.type = "button";
         thumb.className = "gallery-thumb";
-        thumb.append(mediaPreview(src, captionAlt(captions, src, ""), true));
+        const preview = mediaPreview(src, captionAlt(captions, src, ""), true);
+        thumb.append(preview);
         thumb.addEventListener("click", () => {
           const next = mediaPreview(src, captionAlt(captions, src, title), false);
           featured.replaceWith(next);
           featured = next;
+          rememberMediaRatio(preview);
+          fitGallery(next, src);
           if (caption) {
             current = index;
             fillCaption(caption, captions.get(src));

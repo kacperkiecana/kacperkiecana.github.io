@@ -887,9 +887,18 @@ html.js-motion .project-preview:not(.is-in) p {
 }
 
 .detail-gallery {
+  /* Największa szerokość jak w dawnym kadrze 16:9 o wysokości 420px. */
+  --gallery-max-width: calc(420px * 16 / 9);
+  --gallery-max-height: 80vh;
+  --gallery-width: var(--gallery-max-width);
   margin: 8px 0 28px;
   display: grid;
   gap: 10px;
+}
+
+/* --gallery-ratio to szerokość / wysokość zdjęcia; ramka i podpis mają tę samą szerokość. */
+.detail-gallery.has-ratio {
+  --gallery-width: min(var(--gallery-max-width), calc(var(--gallery-max-height) * var(--gallery-ratio)));
 }
 
 .gallery-stage,
@@ -913,8 +922,11 @@ html.js-motion .project-preview:not(.is-in) p {
 
 .gallery-stage img,
 .gallery-stage video {
-  max-height: 420px;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  max-width: var(--gallery-width);
+  max-height: var(--gallery-max-height);
+  aspect-ratio: auto;
+  object-fit: contain;
   clip-path: inset(12% 8%);
   transform: scale(1.08);
   filter: brightness(0.84);
@@ -922,6 +934,12 @@ html.js-motion .project-preview:not(.is-in) p {
     clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.45s ease;
+}
+
+/* Miejsce na zdjęcie, zanim się wczyta; po wczytaniu liczą się jego własne proporcje. */
+.detail-gallery.has-ratio .gallery-stage img,
+.detail-gallery.has-ratio .gallery-stage video {
+  aspect-ratio: auto var(--gallery-ratio);
 }
 
 .detail-gallery.is-in .gallery-stage img,
@@ -935,6 +953,16 @@ html.js-motion .project-preview:not(.is-in) p {
 .detail-gallery.is-in .gallery-stage:hover video {
   transform: scale(1.035);
   filter: brightness(1.05);
+}
+
+/* Bez JavaScriptu nic nie odsłania zdjęcia, więc od razu pokazujemy całe. */
+@media (scripting: none) {
+  .gallery-stage img,
+  .gallery-stage video {
+    clip-path: none;
+    transform: none;
+    filter: none;
+  }
 }
 
 .gallery-thumbs {
@@ -1050,8 +1078,8 @@ body.lightbox-open {
 }
 
 .gallery-caption {
-  /* szerokość zdjęcia nad podpisem: 420px wysokości w proporcji 16:9 */
-  max-width: calc(420px * 16 / 9);
+  /* szerokość zdjęcia nad podpisem */
+  max-width: var(--gallery-width);
   padding: 2px 0 2px 12px;
   border-left: 2px solid var(--accent);
 }

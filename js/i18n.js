@@ -43,7 +43,8 @@ window.I18N = (function () {
       "gallery.prev": "Poprzednie zdjęcie",
       "gallery.next": "Następne zdjęcie",
       "gallery.close": "Zamknij podgląd",
-      "gallery.author": "Autor:",
+      "gallery.credit": "Autor {kind}:",
+      "gallery.creditOther": "Autor ({kind}):",
       "ui.top": "Wróć na górę",
     },
     en: {
@@ -86,7 +87,8 @@ window.I18N = (function () {
       "gallery.prev": "Previous photo",
       "gallery.next": "Next photo",
       "gallery.close": "Close preview",
-      "gallery.author": "Author:",
+      "gallery.credit": "{kind} by",
+      "gallery.creditOther": "Author ({kind}):",
       "ui.top": "Back to top",
     },
   };
@@ -115,6 +117,41 @@ window.I18N = (function () {
     "Grafika": "Graphic",
     "grafika": "Graphic",
   };
+
+  // Rodzaj materiału: [dopełniacz, angielska nazwa]. Nieznany rodzaj: "Autor (…):" / "Author (…):".
+  // Ten sam słownik jest w generuj_html.py (KIND_GENITIVE).
+  const KINDS = new Map([
+    ["zdjęcie", ["zdjęcia", "Photo"]],
+    ["grafika", ["grafiki", "Graphic"]],
+    ["obraz", ["obrazu", "Image"]],
+    ["zrzut ekranu", ["zrzutu ekranu", "Screenshot"]],
+    ["film", ["filmu", "Film"]],
+    ["rysunek", ["rysunku", "Drawing"]],
+    ["ilustracja", ["ilustracji", "Illustration"]],
+    ["fotografia", ["fotografii", "Photograph"]],
+    ["plakat", ["plakatu", "Poster"]],
+    ["animacja", ["animacji", "Animation"]],
+    ["okładka", ["okładki", "Cover"]],
+    ["szkic", ["szkicu", "Sketch"]],
+    ["kadr", ["kadru", "Still"]],
+    ["fotos", ["fotosu", "Production still"]],
+    ["portret", ["portretu", "Portrait"]],
+    ["projekt", ["projektu", "Design"]],
+    ["wizualizacja", ["wizualizacji", "Visualization"]],
+    ["render", ["renderu", "Render"]],
+    ["kolaż", ["kolażu", "Collage"]],
+    ["infografika", ["infografiki", "Infographic"]],
+    ["komiks", ["komiksu", "Comic"]],
+    ["logo", ["logo", "Logo"]],
+    ["schemat", ["schematu", "Diagram"]],
+    ["mapa", ["mapy", "Map"]],
+    ["skan", ["skanu", "Scan"]],
+    ["partytura", ["partytury", "Score"]],
+    ["nagranie", ["nagrania", "Recording"]],
+    ["wideo", ["wideo", "Video"]],
+    ["teledysk", ["teledysku", "Music video"]],
+    ["zwiastun", ["zwiastuna", "Trailer"]],
+  ]);
 
   const KEEP = new Set([
     "Kacper Kiecana",
@@ -185,6 +222,17 @@ window.I18N = (function () {
     return source;
   }
 
+  /* Początek linii z autorem, np. "Autor zdjęcia:" albo "Photo by". */
+  async function creditLabel(kind, isVideo) {
+    const source = String(kind || "").trim() || (isVideo ? "film" : "zdjęcie");
+    const key = source.toLowerCase().split(/\s+/).join(" ");
+    const known = KINDS.get(key);
+    const word = known ? known[lang() === "en" ? 1 : 0] : "";
+    const template = ui(word ? "gallery.credit" : "gallery.creditOther");
+    const shown = word || String(await translate(source)).toLowerCase();
+    return template.replace("{kind}", () => shown);
+  }
+
   function applyChrome() {
     const current = lang();
     document.documentElement.lang = current;
@@ -208,5 +256,5 @@ window.I18N = (function () {
   }
 
   document.documentElement.lang = lang();
-  return { lang, setLang, ui, translate, applyChrome, bind };
+  return { lang, setLang, ui, translate, creditLabel, applyChrome, bind };
 })();
