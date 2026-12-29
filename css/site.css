@@ -1221,6 +1221,67 @@ body.lightbox-open {
   flex: none;
 }
 
+/* Odtwarzacze w wierszu "Sprawdź". */
+.project-facts .project-embeds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.project-embed {
+  margin: 0;
+  width: 100%;
+  /* ta sama szerokość co podpis pod galerią */
+  max-width: calc(420px * 16 / 9);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  background: var(--card);
+}
+
+.project-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--bg-2);
+}
+
+.project-embed-video iframe {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.project-embed figcaption {
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.project-facts .project-embed-link {
+  display: inline-block;
+  padding: 2px 0;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.project-facts .project-embed-link:hover,
+.project-facts .project-embed-link:focus-visible {
+  color: var(--accent);
+}
+
+@media (max-width: 740px) {
+  .project-facts .project-embeds {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .project-facts .project-embed-link {
+    padding: 6px 0;
+  }
+}
+
 .project h2 {
   margin: 0 0 8px;
   font-size: 2rem;

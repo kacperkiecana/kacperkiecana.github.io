@@ -6,7 +6,11 @@ from __future__ import annotations
 import html
 import json
 import re
+import ssl
+import urllib.error
+import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dane" / "tresc.json"
@@ -260,6 +264,282 @@ def gear_html(data: dict, preview: bool = False) -> str:
     return "\n".join(blocks)
 
 
+# Odtwarzacze z linków "Sprawdź". Te same reguły są w js/site.js (parseEmbed).
+# Adres iframe powstaje wyłącznie ze sprawdzonych identyfikatorów.
+EMBED_URL = re.compile(r"[Hh][Tt][Tt][Pp][Ss]?://([A-Za-z0-9.-]+)(/[^?#]*)?(?:\?([^#]*))?(?:#.*)?", re.S)
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
+YOUTUBE_EMBED_HOSTS = {"youtube-nocookie.com", "www.youtube-nocookie.com"}
+YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+SPOTIFY_TYPES = {"track": "compact", "episode": "compact", "album": "tall", "playlist": "tall", "show": "tall"}
+SC_SLUG = re.compile(r"[A-Za-z0-9_-]{1,255}")
+SC_TOKEN = re.compile(r"s-[A-Za-z0-9]{1,64}")
+SC_SHORT = re.compile(r"[A-Za-z0-9]{1,64}")
+SC_SITE_PATHS = {
+    "discover", "stream", "you", "search", "upload", "charts", "pages", "settings", "messages",
+    "notifications", "people", "tags", "stations", "feed", "popular", "terms-of-use", "imprint",
+    "mobile", "jobs", "pro", "artists", "creators", "signin", "logout", "connect", "oembed",
+    "player", "store", "getstarted", "n",
+}
+SC_PROFILE_TABS = {
+    "tracks", "albums", "sets", "reposts", "likes", "spotlight", "comments", "popular-tracks",
+    "toptracks", "followers", "following", "stats", "insights",
+}
+VIMEO_ID = re.compile(r"[0-9]{1,15}")
+VIMEO_HASH = re.compile(r"[0-9a-f]{6,20}")
+EMBED_PLATFORMS = {
+    "youtube": ("YouTube", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"),
+    "vimeo": ("Vimeo", "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"),
+    "spotify": ("Spotify", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"),
+    "soundcloud": ("SoundCloud", "autoplay; encrypted-media"),
+}
+EMBED_HEIGHTS = {
+    ("spotify", "compact"): 152,
+    ("spotify", "tall"): 352,
+    ("soundcloud", "compact"): 166,
+    ("soundcloud", "tall"): 400,
+}
+SC_PLAYER = "https://w.soundcloud.com/player/?url="
+# Rozwiązane krótkie linki on.soundcloud.com: kod -> (rodzaj, id, token) albo None.
+SC_RESOLVED: dict = {}
+SC_STATE = {"offline": False, "loaded": False}
+
+
+def split_embed_url(url: str):
+    match = EMBED_URL.fullmatch(url)
+    if not match:
+        return None
+    host = match.group(1).lower()
+    path = match.group(2) or "/"
+    if path.endswith("/"):
+        path = path[:-1]
+    parts = path[1:].split("/") if path else []
+    query = {}
+    for pair in (match.group(3) or "").split("&"):
+        key, _, value = pair.partition("=")
+        if key and key not in query:
+            query[key] = value
+    return host, parts, query
+
+
+def youtube_start(value: str) -> int:
+    if re.fullmatch(r"[0-9]{1,6}s?", value):
+        return int(value.rstrip("s"))
+    match = re.fullmatch(r"(?:([0-9]{1,2})h)?(?:([0-9]{1,3})m)?(?:([0-9]{1,3})s)?", value)
+    if not value or not match:
+        return 0
+    hours, minutes, seconds = (int(item or 0) for item in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def soundcloud_src(target: str, token: str = "") -> str:
+    src = SC_PLAYER + quote(target, safe="")
+    return src + ("&secret_token=" + token if token else "")
+
+
+def soundcloud_api_embed(kind: str, ident: str, token: str, code: str) -> dict:
+    return {
+        "kind": "soundcloud",
+        "size": "compact" if kind == "tracks" else "tall",
+        "src": soundcloud_src(f"https://api.soundcloud.com/{kind}/{ident}", token),
+        "short": code,
+    }
+
+
+def parse_soundcloud_oembed(markup: str):
+    match = re.search(r'\ssrc="(https://w\.soundcloud\.com/player/\?[^"]*)"', markup)
+    if not match:
+        return None
+    query = {}
+    for pair in html.unescape(match.group(1)).split("?", 1)[1].split("&"):
+        key, _, value = pair.partition("=")
+        query.setdefault(key, value)
+    target = re.fullmatch(r"https%3A%2F%2Fapi\.soundcloud\.com%2F(tracks|playlists)%2F([0-9]{1,20})", query.get("url", ""))
+    if not target:
+        return None
+    token = query.get("secret_token", "")
+    if token and not SC_TOKEN.fullmatch(token):
+        return None
+    return target.group(1), target.group(2), token
+
+
+def load_resolved_soundcloud() -> None:
+    # Wcześniej rozwiązane linki zostają w wygenerowanych stronach, więc zapis działa też bez sieci.
+    SC_STATE["loaded"] = True
+    pattern = re.compile(
+        r'data-soundcloud-short="([A-Za-z0-9]{1,64})"><iframe src="https://w\.soundcloud\.com/player/\?url='
+        r'https%3A%2F%2Fapi\.soundcloud\.com%2F(tracks|playlists)%2F([0-9]{1,20})(?:&amp;secret_token=(s-[A-Za-z0-9]{1,64}))?"'
+    )
+    for path in PAGES.glob("*.html"):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            continue
+        start = text.rfind('<dl class="project-facts">')
+        if start < 0:
+            continue
+        for code, kind, ident, token in pattern.findall(text[start:]):
+            SC_RESOLVED[code] = (kind, ident, token)
+
+
+def fetch_soundcloud_oembed(code: str):
+    endpoint = "https://soundcloud.com/oembed?format=json&url=" + quote("https://on.soundcloud.com/" + code, safe="")
+    context = ssl.create_default_context()
+    # Python z python.org na macOS bywa bez certyfikatów; wtedy bierzemy systemowe.
+    if not context.cert_store_stats().get("x509_ca") and Path("/etc/ssl/cert.pem").exists():
+        context.load_verify_locations("/etc/ssl/cert.pem")
+    request = urllib.request.Request(endpoint, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=5, context=context) as response:
+        return json.loads(response.read(200000).decode("utf-8"))
+
+
+def resolve_soundcloud_short(code: str):
+    if not SC_STATE["loaded"]:
+        load_resolved_soundcloud()
+    if code in SC_RESOLVED:
+        return SC_RESOLVED[code]
+    if SC_STATE["offline"]:
+        return None
+    try:
+        payload = fetch_soundcloud_oembed(code)
+        found = parse_soundcloud_oembed(str(payload.get("html") or "")) if isinstance(payload, dict) else None
+    except urllib.error.HTTPError as error:
+        if error.code not in (403, 404):
+            SC_STATE["offline"] = True
+            return None
+        found = None
+    except Exception:
+        # Bez sieci link zostaje zwykłym odnośnikiem; przeglądarka spróbuje jeszcze raz.
+        SC_STATE["offline"] = True
+        return None
+    SC_RESOLVED[code] = found
+    return found
+
+
+def parse_embed(url: str):
+    parsed = split_embed_url(url)
+    if not parsed:
+        return None
+    host, parts, query = parsed
+    count = len(parts)
+
+    if host in YOUTUBE_HOSTS or host in YOUTUBE_EMBED_HOSTS or host in {"youtu.be", "www.youtu.be"}:
+        ident = ""
+        if host.endswith("youtu.be"):
+            ident = parts[0] if count == 1 else ""
+        elif count == 2 and parts[0] == "embed":
+            ident = parts[1] if parts[1] != "videoseries" else ""
+        elif host in YOUTUBE_HOSTS:
+            if parts == ["watch"]:
+                ident = query.get("v", "")
+            elif count == 2 and parts[0] in {"shorts", "live"}:
+                ident = parts[1]
+        if not YOUTUBE_ID.fullmatch(ident):
+            return None
+        start = youtube_start(query.get("t") or query.get("start") or "")
+        src = "https://www.youtube-nocookie.com/embed/" + ident + (f"?start={start}" if start else "")
+        return {"kind": "youtube", "size": "video", "src": src}
+
+    if host == "open.spotify.com":
+        if parts and re.fullmatch(r"intl-[a-z]{2}(?:-[a-z]{2,4})?", parts[0]):
+            parts = parts[1:]
+        if parts and parts[0] == "embed":
+            parts = parts[1:]
+        if len(parts) != 2 or parts[0] not in SPOTIFY_TYPES or not re.fullmatch(r"[A-Za-z0-9]{22}", parts[1]):
+            return None
+        return {
+            "kind": "spotify",
+            "size": SPOTIFY_TYPES[parts[0]],
+            "src": f"https://open.spotify.com/embed/{parts[0]}/{parts[1]}",
+        }
+
+    if host == "on.soundcloud.com":
+        if count != 1 or not SC_SHORT.fullmatch(parts[0]):
+            return None
+        found = resolve_soundcloud_short(parts[0])
+        return soundcloud_api_embed(*found, parts[0]) if found else None
+
+    if host in {"soundcloud.com", "www.soundcloud.com", "m.soundcloud.com"}:
+        if count < 2 or not SC_SLUG.fullmatch(parts[0]) or parts[0].lower() in SC_SITE_PATHS:
+            return None
+        is_set = parts[1] == "sets"
+        base = 3 if is_set else 2
+        if count not in (base, base + 1) or not SC_SLUG.fullmatch(parts[base - 1]):
+            return None
+        if not is_set and parts[1].lower() in SC_PROFILE_TABS:
+            return None
+        token = parts[base] if count > base else query.get("secret_token", "")
+        if (count > base or token) and not SC_TOKEN.fullmatch(token):
+            return None
+        # Widget przyjmuje prywatny token tylko jako osobny parametr secret_token.
+        target = "https://soundcloud.com/" + "/".join(parts[:base])
+        return {"kind": "soundcloud", "size": "tall" if is_set else "compact", "src": soundcloud_src(target, token)}
+
+    if host in {"vimeo.com", "www.vimeo.com", "player.vimeo.com"}:
+        ident, secret = "", query.get("h", "")
+        if host == "player.vimeo.com":
+            if count == 2 and parts[0] == "video":
+                ident = parts[1]
+        elif count in (1, 2) and VIMEO_ID.fullmatch(parts[0]):
+            ident = parts[0]
+            if count == 2:
+                secret = parts[1]
+                if not secret:
+                    return None
+        elif count == 3 and parts[0] == "channels":
+            ident = parts[2]
+        elif count == 4 and (
+            (parts[0] == "groups" and parts[2] == "videos")
+            or (parts[0] in {"showcase", "album"} and parts[2] == "video")
+        ):
+            ident = parts[3]
+        if not VIMEO_ID.fullmatch(ident) or (secret and not VIMEO_HASH.fullmatch(secret)):
+            return None
+        src = "https://player.vimeo.com/video/" + ident + (f"?h={secret}" if secret else "")
+        return {"kind": "vimeo", "size": "video", "src": src}
+
+    return None
+
+
+def embed_html(embed: dict, url: str, title: str) -> str:
+    kind, size = embed["kind"], embed["size"]
+    name, allow = EMBED_PLATFORMS[kind]
+    short = f' data-soundcloud-short="{embed["short"]}"' if embed.get("short") else ""
+    frame_title = f"Odtwarzacz {name}: {title}" if title else f"Odtwarzacz {name}"
+    sizing = " allowfullscreen" if size == "video" else f' height="{EMBED_HEIGHTS[(kind, size)]}"'
+    return (
+        f'<figure class="project-embed project-embed-{kind} project-embed-{size}"{short}>'
+        f'<iframe src="{esc(embed["src"])}" title="{esc(frame_title)}" loading="lazy" allow="{allow}" '
+        f'referrerpolicy="strict-origin-when-cross-origin"{sizing}></iframe>'
+        f'<figcaption><a class="project-embed-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+        f"Otwórz na {name}</a></figcaption></figure>"
+    )
+
+
+def links_row(links: list[str], title: str) -> str:
+    def plain_links(urls):
+        anchors = "".join(
+            f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(url)}</a>'
+            for url in urls
+        )
+        return f'<div class="project-links">{anchors}</div>'
+
+    embeds = [parse_embed(url) for url in links]
+    if not any(embeds):
+        return f"<div><dt>Sprawdź:</dt><dd>{plain_links(links)}</dd></div>"
+    blocks, pending = [], []
+    for url, embed in zip(links, embeds):
+        if not embed:
+            pending.append(url)
+            continue
+        if pending:
+            blocks.append(plain_links(pending))
+            pending = []
+        blocks.append(embed_html(embed, url, title))
+    if pending:
+        blocks.append(plain_links(pending))
+    return '<div><dt>Sprawdź:</dt><dd class="project-embeds">' + "".join(blocks) + "</dd></div>"
+
+
 def facts_html(project: dict) -> str:
     rows = []
     roles = project.get("role") if isinstance(project.get("role"), list) else []
@@ -306,11 +586,7 @@ def facts_html(project: dict) -> str:
         rows.append(f'<div><dt>Miejsce projektu:</dt><dd>{esc(project.get("miejsce"))}</dd></div>')
     links = project_links(project)
     if links:
-        anchors = "".join(
-            f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(url)}</a>'
-            for url in links
-        )
-        rows.append(f'<div><dt>Sprawdź:</dt><dd><div class="project-links">{anchors}</div></dd></div>')
+        rows.append(links_row(links, str(project.get("tytul") or "").strip()))
     if not rows:
         return ""
     return '<dl class="project-facts">' + "".join(rows) + "</dl>"
@@ -533,6 +809,7 @@ def write_sitemap(projekty: list) -> None:
 
 def generate(data: dict | None = None) -> None:
     payload = data if isinstance(data, dict) else read_data()
+    SC_STATE["offline"] = False
     ensure_markers()
     for name in ("index.html", "portfolio.html", "sprzet.html", "kontakt.html"):
         update_page(ROOT / name, payload)

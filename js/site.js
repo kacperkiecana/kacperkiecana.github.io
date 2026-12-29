@@ -12,6 +12,8 @@
   let widok = "kafelki";
   let renderId = 0;
   let heroTimer = null;
+  const soundcloudResolved = new Map();
+  const soundcloudPending = new Map();
 
   try {
     const response = await fetch("dane/tresc.json", { cache: "no-store" });
@@ -719,6 +721,7 @@
   async function renderProjectPage(root, id) {
     const projectId = root.getAttribute("data-project-id") || new URLSearchParams(location.search).get("id");
     const project = projekty.find((item) => item.id === projectId);
+    rememberResolvedSoundcloud(root);
     root.replaceChildren();
     if (!project) {
       const missing = document.createElement("p");
@@ -764,7 +767,7 @@
     addFactCreators(facts, i18n.ui("project.creators"), creators);
     addFact(facts, i18n.ui("project.date"), project.data || "");
     addFact(facts, i18n.ui("project.place"), place);
-    addFactLinks(facts, i18n.ui("project.link"), projectLinks(project));
+    addFactLinks(facts, i18n.ui("project.link"), projectLinks(project), title);
     if (facts.childElementCount) root.append(facts);
   }
 
@@ -1085,15 +1088,253 @@
     return source.map((item) => String(item || "").trim()).filter(Boolean);
   }
 
-  function addFactLinks(list, label, urls) {
+  // Odtwarzacze z linków "Sprawdź". Te same reguły są w generuj_html.py (parse_embed).
+  // Adres iframe powstaje wyłącznie ze sprawdzonych identyfikatorów.
+  function splitEmbedUrl(url) {
+    const match = /^[Hh][Tt][Tt][Pp][Ss]?:\/\/([A-Za-z0-9.-]+)(\/[^?#]*)?(?:\?([^#]*))?(?:#[\s\S]*)?$/.exec(url);
+    if (!match) return null;
+    let path = match[2] || "/";
+    if (path.endsWith("/")) path = path.slice(0, -1);
+    return {
+      host: match[1].toLowerCase(),
+      parts: path ? path.slice(1).split("/") : [],
+      query: embedQuery(match[3] || ""),
+    };
+  }
+
+  function embedQuery(text) {
+    const query = new Map();
+    for (const pair of text.split("&")) {
+      const cut = pair.indexOf("=");
+      const key = cut < 0 ? pair : pair.slice(0, cut);
+      if (key && !query.has(key)) query.set(key, cut < 0 ? "" : pair.slice(cut + 1));
+    }
+    return (key) => query.get(key) || "";
+  }
+
+  function youtubeStart(value) {
+    if (/^[0-9]{1,6}s?$/.test(value)) return parseInt(value, 10);
+    const match = /^(?:([0-9]{1,2})h)?(?:([0-9]{1,3})m)?(?:([0-9]{1,3})s)?$/.exec(value);
+    if (!value || !match) return 0;
+    return Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0);
+  }
+
+  function soundcloudSrc(target, token) {
+    return "https://w.soundcloud.com/player/?url=" + encodeURIComponent(target) + (token ? "&secret_token=" + token : "");
+  }
+
+  function soundcloudApiEmbed(found, code) {
+    return {
+      kind: "soundcloud",
+      size: found.kind === "tracks" ? "compact" : "tall",
+      src: soundcloudSrc("https://api.soundcloud.com/" + found.kind + "/" + found.id, found.token),
+      short: code,
+    };
+  }
+
+  // Z cudzego adresu odtwarzacza bierzemy tylko identyfikator i token.
+  function soundcloudApiTarget(src) {
+    const prefix = "https://w.soundcloud.com/player/?";
+    if (!src.startsWith(prefix)) return null;
+    const query = embedQuery(src.slice(prefix.length));
+    const target = /^https%3A%2F%2Fapi\.soundcloud\.com%2F(tracks|playlists)%2F([0-9]{1,20})$/.exec(query("url"));
+    const token = query("secret_token");
+    if (!target || (token && !/^s-[A-Za-z0-9]{1,64}$/.test(token))) return null;
+    return { kind: target[1], id: target[2], token };
+  }
+
+  function rememberResolvedSoundcloud(root) {
+    root.querySelectorAll(":scope > .project-facts > div > .project-embeds > [data-soundcloud-short]").forEach((box) => {
+      const code = box.getAttribute("data-soundcloud-short");
+      const frame = box.querySelector(":scope > iframe");
+      const found = frame && soundcloudApiTarget(frame.getAttribute("src") || "");
+      if (found && /^[A-Za-z0-9]{1,64}$/.test(code)) soundcloudResolved.set(code, found);
+    });
+  }
+
+  function resolveSoundcloudShort(code) {
+    if (soundcloudPending.has(code)) return soundcloudPending.get(code);
+    const endpoint = "https://soundcloud.com/oembed?format=json&url=" + encodeURIComponent("https://on.soundcloud.com/" + code);
+    const request = fetch(endpoint, { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        const match = /\ssrc="(https:\/\/w\.soundcloud\.com\/player\/\?[^"]*)"/.exec(String((data && data.html) || ""));
+        const found = match ? soundcloudApiTarget(match[1].replace(/&amp;/g, "&")) : null;
+        if (found) soundcloudResolved.set(code, found);
+        return found;
+      })
+      .catch(() => null);
+    soundcloudPending.set(code, request);
+    return request;
+  }
+
+  function parseEmbed(url) {
+    const parsed = splitEmbedUrl(url);
+    if (!parsed) return null;
+    const { host, query } = parsed;
+    let parts = parsed.parts;
+    const count = parts.length;
+
+    const youtube = ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"].includes(host);
+    const youtubeShort = host === "youtu.be" || host === "www.youtu.be";
+    if (youtube || youtubeShort || host === "youtube-nocookie.com" || host === "www.youtube-nocookie.com") {
+      let id = "";
+      if (youtubeShort) id = count === 1 ? parts[0] : "";
+      else if (count === 2 && parts[0] === "embed") id = parts[1] !== "videoseries" ? parts[1] : "";
+      else if (youtube) {
+        if (count === 1 && parts[0] === "watch") id = query("v");
+        else if (count === 2 && (parts[0] === "shorts" || parts[0] === "live")) id = parts[1];
+      }
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+      const start = youtubeStart(query("t") || query("start"));
+      return { kind: "youtube", size: "video", src: "https://www.youtube-nocookie.com/embed/" + id + (start ? "?start=" + start : "") };
+    }
+
+    if (host === "open.spotify.com") {
+      if (parts.length && /^intl-[a-z]{2}(?:-[a-z]{2,4})?$/.test(parts[0])) parts = parts.slice(1);
+      if (parts[0] === "embed") parts = parts.slice(1);
+      const sizes = new Map([["track", "compact"], ["episode", "compact"], ["album", "tall"], ["playlist", "tall"], ["show", "tall"]]);
+      if (parts.length !== 2 || !sizes.has(parts[0]) || !/^[A-Za-z0-9]{22}$/.test(parts[1])) return null;
+      return { kind: "spotify", size: sizes.get(parts[0]), src: "https://open.spotify.com/embed/" + parts[0] + "/" + parts[1] };
+    }
+
+    if (host === "on.soundcloud.com") {
+      if (count !== 1 || !/^[A-Za-z0-9]{1,64}$/.test(parts[0])) return null;
+      const found = soundcloudResolved.get(parts[0]);
+      return found ? soundcloudApiEmbed(found, parts[0]) : { pending: parts[0] };
+    }
+
+    if (["soundcloud.com", "www.soundcloud.com", "m.soundcloud.com"].includes(host)) {
+      const slug = /^[A-Za-z0-9_-]{1,255}$/;
+      const sitePaths = [
+        "discover", "stream", "you", "search", "upload", "charts", "pages", "settings", "messages",
+        "notifications", "people", "tags", "stations", "feed", "popular", "terms-of-use", "imprint",
+        "mobile", "jobs", "pro", "artists", "creators", "signin", "logout", "connect", "oembed",
+        "player", "store", "getstarted", "n",
+      ];
+      const profileTabs = [
+        "tracks", "albums", "sets", "reposts", "likes", "spotlight", "comments", "popular-tracks",
+        "toptracks", "followers", "following", "stats", "insights",
+      ];
+      if (count < 2 || !slug.test(parts[0]) || sitePaths.includes(parts[0].toLowerCase())) return null;
+      const isSet = parts[1] === "sets";
+      const base = isSet ? 3 : 2;
+      if ((count !== base && count !== base + 1) || !slug.test(parts[base - 1])) return null;
+      if (!isSet && profileTabs.includes(parts[1].toLowerCase())) return null;
+      const token = count > base ? parts[base] : query("secret_token");
+      if ((count > base || token) && !/^s-[A-Za-z0-9]{1,64}$/.test(token)) return null;
+      // Widget przyjmuje prywatny token tylko jako osobny parametr secret_token.
+      const path = parts.slice(0, base).join("/");
+      return { kind: "soundcloud", size: isSet ? "tall" : "compact", src: soundcloudSrc("https://soundcloud.com/" + path, token) };
+    }
+
+    if (["vimeo.com", "www.vimeo.com", "player.vimeo.com"].includes(host)) {
+      const numeric = /^[0-9]{1,15}$/;
+      let id = "";
+      let secret = query("h");
+      if (host === "player.vimeo.com") {
+        if (count === 2 && parts[0] === "video") id = parts[1];
+      } else if ((count === 1 || count === 2) && numeric.test(parts[0])) {
+        id = parts[0];
+        if (count === 2) {
+          secret = parts[1];
+          if (!secret) return null;
+        }
+      } else if (count === 3 && parts[0] === "channels") {
+        id = parts[2];
+      } else if (count === 4 && (
+        (parts[0] === "groups" && parts[2] === "videos") ||
+        ((parts[0] === "showcase" || parts[0] === "album") && parts[2] === "video")
+      )) {
+        id = parts[3];
+      }
+      if (!numeric.test(id) || (secret && !/^[0-9a-f]{6,20}$/.test(secret))) return null;
+      return { kind: "vimeo", size: "video", src: "https://player.vimeo.com/video/" + id + (secret ? "?h=" + secret : "") };
+    }
+
+    return null;
+  }
+
+  function embedBox(embed, url, title) {
+    const platforms = {
+      youtube: { name: "YouTube", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" },
+      vimeo: { name: "Vimeo", allow: "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" },
+      spotify: { name: "Spotify", allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture", compact: 152, tall: 352 },
+      soundcloud: { name: "SoundCloud", allow: "autoplay; encrypted-media", compact: 166, tall: 400 },
+    };
+    const platform = platforms[embed.kind];
+    const english = i18n.lang() === "en";
+    const box = document.createElement("figure");
+    box.className = "project-embed project-embed-" + embed.kind + " project-embed-" + embed.size;
+    if (embed.short) box.setAttribute("data-soundcloud-short", embed.short);
+
+    const frame = document.createElement("iframe");
+    const label = english ? platform.name + " player" : "Odtwarzacz " + platform.name;
+    frame.title = title ? label + ": " + title : label;
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute("allow", platform.allow);
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    if (embed.size === "video") frame.setAttribute("allowfullscreen", "");
+    else frame.setAttribute("height", String(platform[embed.size]));
+    frame.src = embed.src;
+
+    const caption = document.createElement("figcaption");
+    const link = document.createElement("a");
+    link.className = "project-embed-link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = (english ? "Open on " : "Otwórz na ") + platform.name;
+    caption.append(link);
+    box.append(frame, caption);
+    return box;
+  }
+
+  function linksGroup() {
+    const wrap = document.createElement("div");
+    wrap.className = "project-links";
+    return wrap;
+  }
+
+  // Wstawia odtwarzacz w miejsce odnośnika, nie ruszając pozostałych odtwarzaczy.
+  function swapInEmbed(detail, anchor, box) {
+    const wrap = anchor.parentElement;
+    if (!wrap) return;
+    const after = [];
+    while (anchor.nextElementSibling) {
+      after.push(anchor.nextElementSibling);
+      anchor.nextElementSibling.remove();
+    }
+    anchor.remove();
+    detail.classList.add("project-embeds");
+    wrap.after(box);
+    if (!wrap.childElementCount) wrap.remove();
+    if (after.length) {
+      const rest = linksGroup();
+      rest.append(...after);
+      box.after(rest);
+    }
+  }
+
+  function addFactLinks(list, label, urls, title) {
     if (!urls.length) return;
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
-    const wrap = document.createElement("div");
+    let wrap = null;
     term.textContent = label;
-    wrap.className = "project-links";
     urls.forEach((url) => {
+      const embed = parseEmbed(url);
+      if (embed && !embed.pending) {
+        detail.classList.add("project-embeds");
+        detail.append(embedBox(embed, url, title));
+        wrap = null;
+        return;
+      }
+      if (!wrap) {
+        wrap = linksGroup();
+        detail.append(wrap);
+      }
       const kind = linkKind(url);
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -1104,8 +1345,12 @@
       label.textContent = linkLabel(url);
       anchor.append(linkIcon(kind), label);
       wrap.append(anchor);
+      if (embed && embed.pending) {
+        resolveSoundcloudShort(embed.pending).then((found) => {
+          if (found) swapInEmbed(detail, anchor, embedBox(soundcloudApiEmbed(found, embed.pending), url, title));
+        });
+      }
     });
-    detail.append(wrap);
     row.append(term, detail);
     list.append(row);
   }
