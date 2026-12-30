@@ -165,6 +165,17 @@ def clean_links(value, fallback="") -> list:
     return rows
 
 
+def clean_hidden_links(value, links: list) -> list:
+    rows = []
+    source = value if isinstance(value, list) else []
+    allowed = set(links)
+    for item in source:
+        link = clean_text(item)
+        if link and link in allowed and link not in rows:
+            rows.append(link)
+    return rows
+
+
 def format_udzial(rows: list) -> str:
     parts = []
     for item in rows:
@@ -829,7 +840,13 @@ class Handler(SimpleHTTPRequestHandler):
             if project["role"]:
                 project["udzial"] = format_udzial(project["role"])
             project["linki"] = clean_links(project.get("linki"), project.get("link"))
-            project["link"] = project["linki"][0] if project["linki"] else ""
+            hidden_links = clean_hidden_links(project.get("linkiUkryte"), project["linki"])
+            if hidden_links:
+                project["linkiUkryte"] = hidden_links
+            else:
+                project.pop("linkiUkryte", None)
+            visible_links = [link for link in project["linki"] if link not in hidden_links]
+            project["link"] = visible_links[0] if visible_links else ""
             if is_private(project):
                 project["prywatny"] = True
                 project["przypiety"] = False

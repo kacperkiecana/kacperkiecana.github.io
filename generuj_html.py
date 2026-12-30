@@ -117,11 +117,17 @@ def role_names(project: dict) -> str:
     return str(project.get("udzial") or "").strip()
 
 
+def hidden_project_links(project: dict) -> set[str]:
+    source = project.get("linkiUkryte") if isinstance(project.get("linkiUkryte"), list) else []
+    return {str(item).strip() for item in source if str(item or "").strip()}
+
+
 def project_links(project: dict) -> list[str]:
+    hidden = hidden_project_links(project)
     source = project.get("linki") if isinstance(project.get("linki"), list) else []
     if not source and project.get("link"):
         source = [project.get("link")]
-    return [str(item).strip() for item in source if str(item or "").strip()]
+    return [str(item).strip() for item in source if str(item or "").strip() and str(item).strip() not in hidden]
 
 
 def project_images(project: dict) -> list[str]:

@@ -115,6 +115,213 @@
   ],
   "projekty": [
     {
+      "id": "projekt-1798153793204",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Zabierz mnie do morza (reż. Damian Orłów) - muzyka do filmu",
+      "opis": "<p style=\"text-align: justify;\">Sesja nagraniowa muzyki do filmu <i>Zabierz mnie do morza</i> (reż. Damian Orłów), utrzymanej w estetyce ambientowej. Podczas rejestracji fortepianu połączono układy LCR i ORTF, a monitoring w trakcie gry oparto na przetwarzaniu na żywo (pogłosy oraz pitch shifter), co wspierało kształtowanie przestrzennej barwy już na etapie wykonawczym. Muzykę przygotowali Maciej Komosa i Karolina Kaczówka, a postprodukcję zrealizował Maciej Komosa.</p><p style=\"text-align: justify;\"><i>(Zrealizowano w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku, Realizacja nagrania",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": ""
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Kompozytor",
+          "osoba": "Maciej Komosa, Karolina Kaczówka"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Karolina Kaczówka"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Maciej Komosa"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Maciej Komosa"
+        }
+      ],
+      "data": "grudzień 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "https://on.soundcloud.com/uiHSjcpUMIQIZM99Gw",
+      "linki": [
+        "https://on.soundcloud.com/uiHSjcpUMIQIZM99Gw"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798153793204/IMG_7322.jpg",
+        "projekty/projekt-1798153793204/IMG_7324.jpg",
+        "projekty/projekt-1798153793204/IMG_7325.jpg",
+        "projekty/projekt-1798153793204/IMG_7327.jpg",
+        "projekty/projekt-1798153793204/IMG_7328.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798153793204/IMG_7322.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798153793204/IMG_7324.jpg": {
+          "opis": "Technika ORTF",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798153793204/IMG_7325.jpg": {
+          "opis": "Technika LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798153793204/IMG_7327.jpg": {
+          "opis": "Technika LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798153793204/IMG_7328.jpg": {
+          "opis": "Technika LCR",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798130921769",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Nie jest źle — sesja analogowa",
+      "opis": "<p style=\"text-align: justify;\">Analogowa sesja nagraniowa z overdubbingiem utworu „Nie jest źle” (muz. Krzysztof Komeda, sł. Agnieszka Osiecka) w wykonaniu zespołu (fortepian, perkusja, trąbka, wokal), zrealizowana w lutym 2026 roku. Rejestrację i miks przeprowadzono w pełni analogowo na rejestratorze Tascam Studio Bridge oraz konsoletach SSL BiG SiX i Mackie PRO FX22, łącząc podwójne omikrofonowanie fortepianu (XY i AB oraz room) z rozbudowanym zestawem na perkusji - obejmującym stopę, werbel, hi-hat, tomy, overheady i mikrofon room. Podczas miksu wykorzystano wbudowane korektory i filtry dolnozaporowe konsolet, kompresję kanałową oraz zewnętrzny kompresor na perkusji (dbx 166XL) i pogłos sprzętowy na wokalu (Lexicon MX400XL).</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": ""
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        },
+        {
+          "rola": "Mix",
+          "inni": ""
+        },
+        {
+          "rola": "Mastering",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Kompozytor",
+          "osoba": "Krzysztof Komeda"
+        },
+        {
+          "rola": "Tekst",
+          "osoba": "Agnieszka Osiecka"
+        },
+        {
+          "rola": "Asystent realizatora nagrania",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Magdalena Gierek"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Beniamin Gleń"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jan Pałdyna"
+        },
+        {
+          "rola": "Trąbka",
+          "osoba": "Jakub Soczek"
+        }
+      ],
+      "data": "Styczeń 2025",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b",
+      "linki": [
+        "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg",
+        "projekty/projekt-1798130921769/DRUMS-REC---SSL-2.jpeg",
+        "projekty/projekt-1798130921769/IMG_5506-2-2-2.jpg",
+        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg",
+        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg",
+        "projekty/projekt-1798130921769/MIX---Reverb.jpeg",
+        "projekty/projekt-1798130921769/PIANIST.jpeg",
+        "projekty/projekt-1798130921769/DRUMS-2.jpeg",
+        "projekty/projekt-1798130921769/TRUMPETER-2.jpeg",
+        "projekty/projekt-1798130921769/VOCALIST.jpeg"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130921769/DRUMS-REC---PATCH-BAY.jpeg": {
+          "opis": "Krosownica podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-REC---SSL-2.jpeg": {
+          "opis": "Konsoleta SSL BIG SIX podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/IMG_5506-2-2-2.jpg": {
+          "opis": "Konsoleta Mackie PRO FX22 podczas nagrań",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-REC---TSB.jpeg": {
+          "opis": "Tascam Studio Bridge podczas nagrywania zestawu perkusyjnego",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/MIX---Kompresor.jpeg": {
+          "opis": "Ustawienia parametrów kompresora DBX 166XL",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/MIX---Reverb.jpeg": {
+          "opis": "Ustawienia parametrów efektu pogłosowego Lexicon MX400XL",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/PIANIST.jpeg": {
+          "opis": "Nagranie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/DRUMS-2.jpeg": {
+          "opis": "Zestaw perkusyjny podczas nagrywania",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/TRUMPETER-2.jpeg": {
+          "opis": "Nagranie trąbki",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130921769/VOCALIST.jpeg": {
+          "opis": "Nagranie wokalu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "linkiUkryte": [
+        "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b"
+      ]
+    },
+    {
       "id": "projekt-1798130796077",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Kompozycje z przestrzenną projekcją dźwięku (koncert Koła Naukowego Studentów Kompozycji) — nagranie live",
@@ -218,7 +425,10 @@
         "x": 75.4,
         "y": 50
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "linkiUkryte": [
+        "https://www.youtube.com/watch?v=Wmo2u2bcf8Y"
+      ]
     },
     {
       "id": "projekt-1798130535788",
@@ -271,8 +481,8 @@
     {
       "id": "projekt-1798130476542",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Recital dyplomowy Tomasza Tabora - nagranie live",
-      "opis": "",
+      "tytul": "Sacrum przez wieki (recital dyplomowy Tomasza Tabora) - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja live koncertu dyplomowego <i>Sacrum przez wieki</i> (chór projektowy, kwiecień 2026) w krakowskim Kościele Zmartwychwstania Pańskiego. Program obejmował muzykę chóralną od renesansu po współczesność (m.in. utwory Gomółki, Zieleńskiego, Stanforda, Rachmaninowa czy Gjeilo). Do omikrofonowania zespołu wykorzystano techniki stereofoniczne Blumlein i AB oraz mikrofony podporowe z osobnym podziałem na głosy wysokie i niskie. Zakres prac obejmował reżyserię dźwięku oraz realizację nagrania; miks i mastering wykonała Olga Król.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Reżyseria dźwięku (Olga Król), Realizacja nagrania (Olga Król)",
       "role": [
         {
@@ -303,25 +513,27 @@
         }
       ],
       "data": "kwiecień 2026",
-      "miejsce": "Kraków",
-      "link": "",
-      "linki": [],
+      "miejsce": "Kraków, Kościół Zmartwychwstania Pańskiego (xx. Zmartwychwstańców)",
+      "link": "https://on.soundcloud.com/Y0PKAN3NylK3NFWMEe",
+      "linki": [
+        "https://on.soundcloud.com/Y0PKAN3NylK3NFWMEe"
+      ],
       "zdjecia": [
-        "projekty/projekt-1798130476542/IMG_5842.jpg",
-        "projekty/projekt-1798130476542/IMG_5829.jpg",
+        "projekty/projekt-1798130476542/IMG_5842-2.jpg",
+        "projekty/projekt-1798130476542/IMG_5829-2.jpg",
         "projekty/projekt-1798130476542/IMG_5844.jpg",
         "projekty/projekt-1798130476542/9b56093c-5a2b-48b3-beee-027f0218c529.webp",
         "projekty/projekt-1798130476542/13d0dbc7-545c-4e54-8bcb-9fd162fa28db.webp"
       ],
       "przypiety": false,
-      "zdjecieGlowne": "projekty/projekt-1798130476542/IMG_5842.jpg",
+      "zdjecieGlowne": "projekty/projekt-1798130476542/IMG_5842-2.jpg",
       "podpisyZdjec": {
-        "projekty/projekt-1798130476542/IMG_5842.jpg": {
+        "projekty/projekt-1798130476542/IMG_5842-2.jpg": {
           "opis": "Technika stereofoniczna Blumlein - zdjęcie z próby",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         },
-        "projekty/projekt-1798130476542/IMG_5829.jpg": {
+        "projekty/projekt-1798130476542/IMG_5829-2.jpg": {
           "opis": "Technika stereofoniczna Blumlein - zdjęcie z próby",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
@@ -343,7 +555,7 @@
         }
       },
       "kadrPodgladu": {
-        "zdjecie": "projekty/projekt-1798130476542/IMG_5842.jpg",
+        "zdjecie": "projekty/projekt-1798130476542/IMG_5842-2.jpg",
         "x": 50,
         "y": 50.1
       },
@@ -725,7 +937,7 @@
         "projekty/projekt-1798125974081/IMG_6487.jpg",
         "projekty/projekt-1798125974081/IMG_6488.jpg",
         "projekty/projekt-1798125974081/IMG_6492.jpg",
-        "projekty/projekt-1798125974081/IMG_6497.jpg",
+        "projekty/projekt-1798125974081/IMG_6497-2.jpg",
         "projekty/projekt-1798125974081/IMG_6500.jpg"
       ],
       "przypiety": false,
@@ -785,7 +997,7 @@
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         },
-        "projekty/projekt-1798125974081/IMG_6497.jpg": {
+        "projekty/projekt-1798125974081/IMG_6497-2.jpg": {
           "opis": "Ustawienie wokalistki względem mikrofonu",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
@@ -856,6 +1068,64 @@
         }
       },
       "ukonczony": true
+    },
+    {
+      "id": "projekt-1798125233835",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "O Agnieszcze, dla Agnieszki (koncert muzyki rozrywkowej) - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Postprodukcja dźwiękowa koncertu muzyki rozrywkowej <i>O Agnieszcze, dla Agnieszki</i> w Piwnicy pod Baranami w Krakowie. Zakres prac obejmował miks oraz mastering przekazanego materiału live, z zachowaniem kameralnego, scenicznego charakteru wykonania.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Mix, Mastering",
+      "role": [
+        {
+          "rola": "Mix",
+          "inni": ""
+        },
+        {
+          "rola": "Mastering",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Maciej Komosa, Olga Król"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Beniamin Gleń"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jan Pałdyna"
+        },
+        {
+          "rola": "Kontrabas",
+          "osoba": "Bartłomiej Dudzik"
+        },
+        {
+          "rola": "Trąbka",
+          "osoba": "Jakub Soczek"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Magdalena Gierek, Arkadiusz Obrzut"
+        }
+      ],
+      "data": "marzec 2026",
+      "miejsce": "Kraków, Piwnica Pod Baranami",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki-2.png"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki-2.png": {
+          "opis": "Kadr z nagrania wideo",
+          "autor": ""
+        }
+      }
     },
     {
       "id": "projekt-1798078289892",
@@ -1024,7 +1294,7 @@
     {
       "id": "projekt-1798071486082",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Stupor - muzyka filmowa",
+      "tytul": "Stupor (reż. Julia Klijer) - muzyka filmowa",
       "opis": "<p style=\"text-align: justify;\">Muzyka do filmu krótkometrażowego <i>Stupor</i> w reżyserii Julii Klijer (kompozycja: Wojciech Szary, Bartosz Sowa), nagrana w obsadzie fortepianu i dwóch fletów, z realizacją nagrania, miksem oraz masteringiem. Fortepian zarejestrowano techniką LCR z cofniętym mikrofonem centralnym, całość uzupełniono o stereofoniczne ujęcie ORTF z pomieszczenia oraz mikrofony podpórkowe dla fletów,</p><p style=\"text-align: justify;\"><i>(Zrealizowano w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka), Mix, Mastering",
       "data": "marzec/kwiecień 2026",
@@ -1033,8 +1303,8 @@
       "zdjecia": [
         "projekty/projekt-1798071486082/stupor.png",
         "projekty/projekt-1798071486082/IMG_5722.jpg",
-        "projekty/projekt-1798071486082/IMG_5723.jpg",
-        "projekty/projekt-1798071486082/IMG_5725.jpg"
+        "projekty/projekt-1798071486082/IMG_5723-2.jpg",
+        "projekty/projekt-1798071486082/IMG_5725-2-2-2.jpg"
       ],
       "przypiety": true,
       "role": [
@@ -1088,12 +1358,12 @@
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         },
-        "projekty/projekt-1798071486082/IMG_5723.jpg": {
+        "projekty/projekt-1798071486082/IMG_5723-2.jpg": {
           "opis": "Mikrofony podpórkowe dla fletów",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         },
-        "projekty/projekt-1798071486082/IMG_5725.jpg": {
+        "projekty/projekt-1798071486082/IMG_5725-2-2-2.jpg": {
           "opis": "Technika stereofoniczna ORTF",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"

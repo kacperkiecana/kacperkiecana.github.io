@@ -28,12 +28,25 @@
   let photoPreviewIndex = 0;
   let photoPreviewOpener = null;
   let photoPreviewSkipClick = false;
+  let photoEditBusy = false;
+  let photoBlurState = null;
   const photoPreview = document.getElementById("photo-preview");
   const photoPreviewStage = document.getElementById("photo-preview-stage");
   const photoPreviewCaption = document.getElementById("photo-preview-caption");
   const photoPreviewPrev = document.getElementById("photo-preview-prev");
   const photoPreviewNext = document.getElementById("photo-preview-next");
   const photoPreviewClose = document.getElementById("photo-preview-close");
+  const photoBlur = document.getElementById("photo-blur");
+  const photoBlurCanvas = document.getElementById("photo-blur-canvas");
+  const photoBlurUndo = document.getElementById("photo-blur-undo");
+  const photoBlurApply = document.getElementById("photo-blur-apply");
+  const photoBlurCancel = document.getElementById("photo-blur-cancel");
+  const photoBlurRect = document.getElementById("photo-blur-rect");
+  const photoBlurPaint = document.getElementById("photo-blur-paint");
+  const photoBlurSize = document.getElementById("photo-blur-size");
+  const photoBlurSizeValue = document.getElementById("photo-blur-size-value");
+  const photoBlurIntensity = document.getElementById("photo-blur-intensity");
+  const photoBlurIntensityValue = document.getElementById("photo-blur-intensity-value");
   // Do pierwszego użycia „Wyjustuj” w „O mnie” strona justuje ten tekst po staremu.
   let aboutOwnAlign = false;
   const JUSTIFIED = 'style="text-align: justify;"';
@@ -86,8 +99,7 @@
   document.getElementById("add-link").addEventListener("click", () => {
     const project = currentProject();
     if (!project) return;
-    project.linki = [...document.querySelectorAll("#link-list [data-link]")].map((input) => input.value.trim());
-    project.linki.push("");
+    writeLinkRows(project, [...readLinkRows(), { url: "", hidden: false }]);
     renderLinks(project);
   });
   document.getElementById("add-tab").addEventListener("click", addTab);
@@ -146,6 +158,14 @@
   photoPreview.addEventListener("click", (event) => {
     if (event.target === photoPreview) closePhotoPreview();
   });
+  photoBlurCancel.addEventListener("click", closePhotoBlur);
+  photoBlurApply.addEventListener("click", applyPhotoBlur);
+  photoBlurUndo.addEventListener("click", undoPhotoBlur);
+  photoBlurRect.addEventListener("click", () => setPhotoBlurMode("rect"));
+  photoBlurPaint.addEventListener("click", () => setPhotoBlurMode("paint"));
+  photoBlurSize.addEventListener("input", syncPhotoBlurControls);
+  photoBlurIntensity.addEventListener("input", syncPhotoBlurControls);
+  photoBlurCanvas.addEventListener("pointerdown", onPhotoBlurPointerDown);
   document.addEventListener("keydown", onPhotoPreviewKey);
 
   boot();
@@ -269,6 +289,7 @@
     csrf = "";
     data = null;
     closePhotoPreview();
+    closePhotoBlur();
     showLogin("login");
   }
 
@@ -341,6 +362,7 @@
 
   function show(view) {
     closePhotoPreview();
+    closePhotoBlur();
     currentView = view;
     rememberLocation();
     document.querySelectorAll("[data-view]").forEach((button) => {
@@ -1154,6 +1176,7 @@
       miejsce: source.miejsce || "",
       link: source.link || "",
       linki: [...(source.linki || [])],
+      linkiUkryte: [...(source.linkiUkryte || [])],
       zdjecia: [],
       przypiety: false,
     };
@@ -1161,6 +1184,7 @@
     if (isPrivate(source)) copy.prywatny = true;
     if (!copy.role.length) copy.role = [{ rola: "", inni: "" }];
     if (!copy.linki.length) copy.linki = [""];
+    if (!copy.linkiUkryte.length) delete copy.linkiUkryte;
     data.projekty.unshift(copy);
     currentTab = copy.zakladka || currentTab;
     openProject(id);
@@ -1690,6 +1714,7 @@
     const root = document.getElementById("photo-list");
     if (stopPhotoDrag) stopPhotoDrag(false);
     closePhotoPreview();
+    closePhotoBlur();
     root.replaceChildren();
     root.dataset.project = project.id;
     const sortable = (project.zdjecia || []).length > 1;
@@ -1715,6 +1740,7 @@
       remove.textContent = "Usuń";
       remove.addEventListener("click", () => removePhoto(src));
       box.append(media, remove);
+      if (!isVideoSrc(src)) box.append(photoEditTools(project, src, index));
 
       const video = isVideoSrc(src);
       const row = document.createElement("div");
@@ -1832,6 +1858,13 @@
   }
 
   function onPhotoPreviewKey(event) {
+    if (!photoBlur.hidden) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePhotoBlur();
+      }
+      return;
+    }
     if (photoPreview.hidden) return;
     if (event.key === "Escape") {
       event.preventDefault();
@@ -1842,6 +1875,421 @@
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
       showPhotoPreview(photoPreviewIndex + 1);
+    }
+  }
+
+  function photoEditTools(project, src, index) {
+    const tools = document.createElement("div");
+    tools.className = "photo-tools";
+    const left = document.createElement("button");
+    left.type = "button";
+    left.dataset.photoRotate = "-1";
+    left.title = "Obróć w lewo";
+    left.setAttribute("aria-label", "Obróć w lewo zdjęcie " + (index + 1));
+    left.textContent = "↺";
+    const right = document.createElement("button");
+    right.type = "button";
+    right.dataset.photoRotate = "1";
+    right.title = "Obróć w prawo";
+    right.setAttribute("aria-label", "Obróć w prawo zdjęcie " + (index + 1));
+    right.textContent = "↻";
+    const blur = document.createElement("button");
+    blur.type = "button";
+    blur.dataset.photoBlur = "1";
+    blur.title = "Rozmyj twarz";
+    blur.setAttribute("aria-label", "Rozmyj twarz na zdjęciu " + (index + 1));
+    blur.textContent = "Rozmyj";
+    left.addEventListener("click", () => rotateProjectPhoto(src, -1));
+    right.addEventListener("click", () => rotateProjectPhoto(src, 1));
+    blur.addEventListener("click", () => openPhotoBlur(src));
+    tools.append(left, right, blur);
+    return tools;
+  }
+
+  function photoFileName(src) {
+    return String(src || "").split("/").pop() || "zdjecie.jpg";
+  }
+
+  function photoExportType(src) {
+    const ext = photoFileName(src).split(".").pop().toLowerCase();
+    if (ext === "png") return "image/png";
+    if (ext === "webp") return "image/webp";
+    return "image/jpeg";
+  }
+
+  function loadPhotoImage(src) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("load"));
+      image.src = src;
+    });
+  }
+
+  function canvasToBlob(canvas, src) {
+    const type = photoExportType(src);
+    const quality = type === "image/jpeg" ? 0.92 : undefined;
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("blob"));
+          return;
+        }
+        if (type === "image/webp" && blob.type && blob.type !== "image/webp") {
+          canvas.toBlob((fallback) => {
+            if (!fallback) reject(new Error("blob"));
+            else resolve({ blob: fallback, name: photoFileName(src).replace(/\.webp$/i, ".png") });
+          }, "image/png");
+          return;
+        }
+        resolve({ blob, name: photoFileName(src) });
+      }, type, quality);
+    });
+  }
+
+  function remapPhotoPath(project, oldSrc, newSrc) {
+    project.zdjecia = (project.zdjecia || []).map((path) => (path === oldSrc ? newSrc : path));
+    if (project.zdjecieGlowne === oldSrc) project.zdjecieGlowne = newSrc;
+    if (project.kadrPodgladu && project.kadrPodgladu.zdjecie === oldSrc) {
+      project.kadrPodgladu = {
+        zdjecie: newSrc,
+        x: project.kadrPodgladu.x,
+        y: project.kadrPodgladu.y,
+      };
+    }
+    if (project.podpisyZdjec && typeof project.podpisyZdjec === "object"
+      && Object.prototype.hasOwnProperty.call(project.podpisyZdjec, oldSrc)) {
+      project.podpisyZdjec[newSrc] = project.podpisyZdjec[oldSrc];
+      delete project.podpisyZdjec[oldSrc];
+    }
+  }
+
+  async function uploadEditedPhoto(project, oldSrc, blob, filename) {
+    const response = await api("/api/zdjecie?projekt=" + encodeURIComponent(project.id), {
+      method: "POST",
+      headers: {
+        "Content-Type": blob.type || "application/octet-stream",
+        "X-Filename": encodeURIComponent(filename),
+      },
+      body: blob,
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.blad || "upload");
+    remapPhotoPath(project, oldSrc, result.sciezka);
+    return result.sciezka;
+  }
+
+  function setPhotoRowBusy(src, busy) {
+    photoRows().forEach((row) => {
+      if (row._src === src) row.classList.toggle("is-busy", busy);
+    });
+  }
+
+  async function rotateProjectPhoto(src, direction) {
+    const project = currentProject();
+    if (!project || photoEditBusy || isVideoSrc(src)) return;
+    photoEditBusy = true;
+    setPhotoRowBusy(src, true);
+    setStatus("Obracanie zdjęcia…");
+    try {
+      readProjectForm(project);
+      const image = await loadPhotoImage(src);
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalHeight;
+      canvas.height = image.naturalWidth;
+      const ctx = canvas.getContext("2d");
+      if (direction < 0) {
+        ctx.translate(0, canvas.height);
+        ctx.rotate(-Math.PI / 2);
+      } else {
+        ctx.translate(canvas.width, 0);
+        ctx.rotate(Math.PI / 2);
+      }
+      ctx.drawImage(image, 0, 0);
+      const exported = await canvasToBlob(canvas, src);
+      await uploadEditedPhoto(project, src, exported.blob, exported.name);
+      renderPhotos(project);
+      renderProjects();
+      const saved = await saveAll();
+      if (saved) setStatus("Obrócono zdjęcie i zapisano projekt. Poprzedni plik został na dysku.");
+    } catch (error) {
+      setStatus("Nie udało się obrócić zdjęcia.");
+      setPhotoRowBusy(src, false);
+    } finally {
+      photoEditBusy = false;
+    }
+  }
+
+  function blurRadiusFor(width, height, intensity) {
+    const base = Math.max(10, Math.round(Math.min(width, height) / 28));
+    const strength = Number(intensity);
+    const scale = Number.isFinite(strength) ? Math.max(10, Math.min(100, strength)) / 50 : 1;
+    return Math.max(2, Math.round(base * scale));
+  }
+
+  function brushRadiusFor(width, height, size) {
+    const base = Math.max(16, Math.round(Math.min(width, height) / 18));
+    const value = Number(size);
+    const scale = Number.isFinite(value) ? Math.max(10, Math.min(100, value)) / 50 : 1;
+    return Math.max(4, Math.round(base * scale));
+  }
+
+  function syncPhotoBlurControls() {
+    photoBlurSizeValue.textContent = photoBlurSize.value;
+    photoBlurIntensityValue.textContent = photoBlurIntensity.value;
+  }
+
+  function resetPhotoBlurControls() {
+    photoBlurSize.value = "50";
+    photoBlurIntensity.value = "50";
+    syncPhotoBlurControls();
+  }
+
+  function applyBlurPatch(target, source, clip, intensity) {
+    const ctx = target.getContext("2d");
+    const patch = document.createElement("canvas");
+    patch.width = target.width;
+    patch.height = target.height;
+    const patchCtx = patch.getContext("2d");
+    patchCtx.filter = "blur(" + blurRadiusFor(target.width, target.height, intensity) + "px)";
+    patchCtx.drawImage(source, 0, 0);
+    ctx.save();
+    clip(ctx);
+    ctx.drawImage(patch, 0, 0);
+    ctx.restore();
+  }
+
+  function redrawPhotoBlur() {
+    const state = photoBlurState;
+    if (!state) return;
+    const ctx = photoBlurCanvas.getContext("2d");
+    ctx.clearRect(0, 0, photoBlurCanvas.width, photoBlurCanvas.height);
+    ctx.drawImage(state.base, 0, 0);
+    state.ops.forEach((op) => {
+      applyBlurPatch(photoBlurCanvas, state.baseAfter(op, state), (clipCtx) => {
+        clipCtx.beginPath();
+        if (op.type === "rect") {
+          clipCtx.rect(op.x, op.y, op.w, op.h);
+        } else {
+          op.points.forEach((point) => {
+            clipCtx.moveTo(point.x + op.radius, point.y);
+            clipCtx.arc(point.x, point.y, op.radius, 0, Math.PI * 2);
+          });
+        }
+        clipCtx.clip();
+      }, op.intensity);
+    });
+    if (state.draft) drawPhotoBlurDraft(ctx, state.draft);
+    photoBlurUndo.disabled = !state.ops.length;
+  }
+
+  function drawPhotoBlurDraft(ctx, draft) {
+    ctx.save();
+    ctx.strokeStyle = "#d97724";
+    ctx.lineWidth = Math.max(2, Math.round(Math.min(photoBlurCanvas.width, photoBlurCanvas.height) / 220));
+    if (draft.type === "rect") {
+      ctx.strokeRect(draft.x + 0.5, draft.y + 0.5, draft.w, draft.h);
+    } else if (draft.points.length) {
+      ctx.fillStyle = "rgba(217, 119, 36, 0.28)";
+      draft.points.forEach((point) => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, draft.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    ctx.restore();
+  }
+
+  function photoBlurPoint(event) {
+    const box = photoBlurCanvas.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * photoBlurCanvas.width;
+    const y = ((event.clientY - box.top) / box.height) * photoBlurCanvas.height;
+    return {
+      x: Math.min(photoBlurCanvas.width, Math.max(0, x)),
+      y: Math.min(photoBlurCanvas.height, Math.max(0, y)),
+    };
+  }
+
+  function setPhotoBlurMode(mode) {
+    if (!photoBlurState) return;
+    photoBlurState.mode = mode === "paint" ? "paint" : "rect";
+    photoBlur.classList.toggle("is-paint", photoBlurState.mode === "paint");
+    photoBlurRect.setAttribute("aria-pressed", String(photoBlurState.mode === "rect"));
+    photoBlurPaint.setAttribute("aria-pressed", String(photoBlurState.mode === "paint"));
+    photoBlurRect.classList.toggle("is-on", photoBlurState.mode === "rect");
+    photoBlurPaint.classList.toggle("is-on", photoBlurState.mode === "paint");
+  }
+
+  async function openPhotoBlur(src) {
+    const project = currentProject();
+    if (!project || photoEditBusy || isVideoSrc(src)) return;
+    closePhotoPreview();
+    setStatus("Wczytywanie zdjęcia do rozmycia…");
+    try {
+      const image = await loadPhotoImage(src);
+      photoBlurCanvas.width = image.naturalWidth;
+      photoBlurCanvas.height = image.naturalHeight;
+      const base = document.createElement("canvas");
+      base.width = image.naturalWidth;
+      base.height = image.naturalHeight;
+      base.getContext("2d").drawImage(image, 0, 0);
+      photoBlurState = {
+        src,
+        projectId: project.id,
+        base,
+        ops: [],
+        mode: "rect",
+        draft: null,
+        pointerId: null,
+        start: null,
+        baseAfter: (op, state) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = state.base.width;
+          canvas.height = state.base.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(state.base, 0, 0);
+          const index = state.ops.indexOf(op);
+          state.ops.slice(0, index).forEach((earlier) => {
+            applyBlurPatch(canvas, canvas, (clipCtx) => {
+              clipCtx.beginPath();
+              if (earlier.type === "rect") clipCtx.rect(earlier.x, earlier.y, earlier.w, earlier.h);
+              else earlier.points.forEach((point) => {
+                clipCtx.moveTo(point.x + earlier.radius, point.y);
+                clipCtx.arc(point.x, point.y, earlier.radius, 0, Math.PI * 2);
+              });
+              clipCtx.clip();
+            }, earlier.intensity);
+          });
+          return canvas;
+        },
+      };
+      photoBlur.hidden = false;
+      document.body.classList.add("photo-blur-open");
+      setPhotoBlurMode("rect");
+      resetPhotoBlurControls();
+      redrawPhotoBlur();
+      photoBlurCancel.focus();
+      setStatus("");
+    } catch (error) {
+      setStatus("Nie udało się otworzyć zdjęcia do rozmycia.");
+    }
+  }
+
+  function closePhotoBlur() {
+    if (!photoBlur || photoBlur.hidden) {
+      photoBlurState = null;
+      return;
+    }
+    if (photoBlurState && photoBlurState.pointerId != null) {
+      window.removeEventListener("pointermove", onPhotoBlurPointerMove);
+      window.removeEventListener("pointerup", onPhotoBlurPointerUp);
+      window.removeEventListener("pointercancel", onPhotoBlurPointerUp);
+    }
+    photoBlur.hidden = true;
+    document.body.classList.remove("photo-blur-open");
+    photoBlur.classList.remove("is-paint");
+    photoBlurState = null;
+    photoBlurUndo.disabled = true;
+  }
+
+  function undoPhotoBlur() {
+    if (!photoBlurState || !photoBlurState.ops.length) return;
+    photoBlurState.ops.pop();
+    photoBlurState.draft = null;
+    redrawPhotoBlur();
+  }
+
+  function onPhotoBlurPointerDown(event) {
+    if (!photoBlurState || event.button !== 0 || !event.isPrimary) return;
+    event.preventDefault();
+    const point = photoBlurPoint(event);
+    photoBlurState.pointerId = event.pointerId;
+    photoBlurState.start = point;
+    if (photoBlurState.mode === "paint") {
+      photoBlurState.draft = {
+        type: "paint",
+        radius: brushRadiusFor(photoBlurCanvas.width, photoBlurCanvas.height, photoBlurSize.value),
+        intensity: Number(photoBlurIntensity.value),
+        points: [point],
+      };
+    } else {
+      photoBlurState.draft = {
+        type: "rect",
+        x: point.x,
+        y: point.y,
+        w: 0,
+        h: 0,
+        intensity: Number(photoBlurIntensity.value),
+      };
+    }
+    window.addEventListener("pointermove", onPhotoBlurPointerMove);
+    window.addEventListener("pointerup", onPhotoBlurPointerUp);
+    window.addEventListener("pointercancel", onPhotoBlurPointerUp);
+    redrawPhotoBlur();
+  }
+
+  function onPhotoBlurPointerMove(event) {
+    if (!photoBlurState || event.pointerId !== photoBlurState.pointerId || !photoBlurState.draft) return;
+    const point = photoBlurPoint(event);
+    if (photoBlurState.draft.type === "paint") {
+      const last = photoBlurState.draft.points[photoBlurState.draft.points.length - 1];
+      if (!last || Math.hypot(point.x - last.x, point.y - last.y) >= 3) {
+        photoBlurState.draft.points.push(point);
+      }
+    } else {
+      const start = photoBlurState.start;
+      photoBlurState.draft.x = Math.min(start.x, point.x);
+      photoBlurState.draft.y = Math.min(start.y, point.y);
+      photoBlurState.draft.w = Math.abs(point.x - start.x);
+      photoBlurState.draft.h = Math.abs(point.y - start.y);
+    }
+    redrawPhotoBlur();
+  }
+
+  function onPhotoBlurPointerUp(event) {
+    if (!photoBlurState || event.pointerId !== photoBlurState.pointerId) return;
+    window.removeEventListener("pointermove", onPhotoBlurPointerMove);
+    window.removeEventListener("pointerup", onPhotoBlurPointerUp);
+    window.removeEventListener("pointercancel", onPhotoBlurPointerUp);
+    const draft = photoBlurState.draft;
+    photoBlurState.pointerId = null;
+    photoBlurState.start = null;
+    photoBlurState.draft = null;
+    if (draft && draft.type === "rect" && draft.w >= 4 && draft.h >= 4) {
+      photoBlurState.ops.push(draft);
+    } else if (draft && draft.type === "paint" && draft.points.length) {
+      photoBlurState.ops.push(draft);
+    }
+    redrawPhotoBlur();
+  }
+
+  async function applyPhotoBlur() {
+    const project = currentProject();
+    const state = photoBlurState;
+    if (!project || !state || photoEditBusy) return;
+    if (!state.ops.length) {
+      setStatus("Najpierw zaznacz obszar do rozmycia.");
+      return;
+    }
+    photoEditBusy = true;
+    photoBlurApply.disabled = true;
+    setStatus("Zapisywanie rozmycia…");
+    try {
+      readProjectForm(project);
+      photoBlurState.draft = null;
+      redrawPhotoBlur();
+      const exported = await canvasToBlob(photoBlurCanvas, state.src);
+      await uploadEditedPhoto(project, state.src, exported.blob, exported.name);
+      closePhotoBlur();
+      renderPhotos(project);
+      renderProjects();
+      const saved = await saveAll();
+      if (saved) setStatus("Rozmyto zdjęcie i zapisano projekt. Poprzedni plik został na dysku.");
+    } catch (error) {
+      setStatus("Nie udało się zapisać rozmycia.");
+    } finally {
+      photoEditBusy = false;
+      photoBlurApply.disabled = false;
     }
   }
 
@@ -1863,10 +2311,7 @@
     project.udzial = formatUdzial(project.role);
     project.data = document.getElementById("data").value.trim();
     project.miejsce = document.getElementById("miejsce").value.trim();
-    project.linki = [...document.querySelectorAll("#link-list [data-link]")]
-      .map((input) => input.value.trim())
-      .filter(Boolean);
-    project.link = project.linki[0] || "";
+    writeLinkRows(project, readLinkRows().filter((row) => row.url));
     project.zakladka = document.getElementById("zakladka").value || currentTab;
     project.przypiety = document.getElementById("przypiety").checked;
     if (document.getElementById("ukonczony").checked) project.ukonczony = true;
@@ -2022,6 +2467,16 @@
     if (!Array.isArray(project.linki) || !project.linki.length) {
       project.linki = project.link ? [project.link] : [""];
     }
+    const links = new Set(project.linki.map((item) => String(item || "").trim()).filter(Boolean));
+    const hidden = [];
+    if (Array.isArray(project.linkiUkryte)) {
+      for (const item of project.linkiUkryte) {
+        const url = String(item || "").trim();
+        if (url && links.has(url) && !hidden.includes(url)) hidden.push(url);
+      }
+    }
+    if (hidden.length) project.linkiUkryte = hidden;
+    else delete project.linkiUkryte;
   }
 
   function splitUdzial(value) {
@@ -2292,23 +2747,56 @@
     bindListOrder(root, project, "Osoba");
   }
 
+  function hiddenLinks(project) {
+    return new Set((Array.isArray(project.linkiUkryte) ? project.linkiUkryte : [])
+      .map((item) => String(item || "").trim())
+      .filter(Boolean));
+  }
+
+  function readLinkRows() {
+    return [...document.querySelectorAll("#link-list .link-item")].map((box) => ({
+      url: box.querySelector("[data-link]").value.trim(),
+      hidden: Boolean(box.querySelector("[data-link-hidden]") && box.querySelector("[data-link-hidden]").checked),
+    }));
+  }
+
+  function writeLinkRows(project, rows) {
+    project.linki = rows.map((row) => row.url);
+    const hidden = [];
+    for (const row of rows) {
+      if (row.url && row.hidden && !hidden.includes(row.url)) hidden.push(row.url);
+    }
+    if (hidden.length) project.linkiUkryte = hidden;
+    else delete project.linkiUkryte;
+    project.link = project.linki.find((url) => url && !hidden.includes(url)) || "";
+  }
+
   function renderLinks(project) {
     const root = document.getElementById("link-list");
     root.replaceChildren();
     const rows = project.linki && project.linki.length ? project.linki : [""];
+    const hidden = hiddenLinks(project);
     rows.forEach((value, index) => {
+      const url = String(value || "");
+      const isHidden = Boolean(url.trim() && hidden.has(url.trim()));
       const box = document.createElement("div");
-      box.className = "link-item";
+      box.className = isHidden ? "link-item is-hidden" : "link-item";
       box.innerHTML = `
         <label>Link <input data-link placeholder="https://" /></label>
+        <label class="check link-hide"><input type="checkbox" data-link-hidden /> Ukryj na stronie</label>
         <button type="button" class="danger">Usuń</button>
       `;
-      box.querySelector("[data-link]").value = value || "";
+      box.querySelector("[data-link]").value = url;
+      const hide = box.querySelector("[data-link-hidden]");
+      hide.checked = isHidden;
+      hide.addEventListener("change", () => {
+        box.classList.toggle("is-hidden", hide.checked);
+      });
       box.querySelector("button").addEventListener("click", () => {
-        project.linki = [...document.querySelectorAll("#link-list [data-link]")].map((input) => input.value.trim());
-        project.linki.splice(index, 1);
-        if (!project.linki.length) project.linki = [""];
-        project.link = project.linki.find(Boolean) || "";
+        const next = readLinkRows();
+        next.splice(index, 1);
+        if (!next.length) next.push({ url: "", hidden: false });
+        writeLinkRows(project, next);
         renderLinks(project);
       });
       root.append(box);

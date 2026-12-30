@@ -237,7 +237,7 @@
             <label>Miejsce projektu <input id="miejsce" placeholder="np. Kraków" /></label>
             <div class="editor-field">
               <p class="field-label">Sprawdź</p>
-              <p class="hint">Dodaj linki do SoundCloud, Spotify, YouTube albo innych miejsc. Możesz dodać kilka. Linki do utworów, albumów i filmów z YouTube, Spotify, SoundCloud i Vimeo pokażą odtwarzacz na stronie projektu.</p>
+              <p class="hint">Dodaj linki do SoundCloud, Spotify, YouTube albo innych miejsc. Możesz dodać kilka. Linki do utworów, albumów i filmów z YouTube, Spotify, SoundCloud i Vimeo pokażą odtwarzacz na stronie projektu. Zaznacz „Ukryj na stronie”, żeby link zniknął ze strony projektu i został tutaj. Odznacz, żeby znów go pokazać.</p>
               <div id="link-list" class="stack-list"></div>
               <button type="button" class="ghost" id="add-link">Dodaj link</button>
             </div>
@@ -245,6 +245,7 @@
               <p class="field-label">Zdjęcia i filmy</p>
               <p class="hint">Przy każdym zdjęciu możesz dopisać, co na nim widać, jaki to rodzaj materiału i kto je zrobił. Rodzaj wybierz z podpowiedzi albo wpisz własny. Gdy podasz też autora, podpis sam się dopasuje, np. „Grafika” da „Autor grafiki: Anna Nowak”. Bez rodzaju będzie to „Autor zdjęcia” albo „Autor filmu”. Wszystkie pola są nieobowiązkowe. Podpisy zapiszesz przyciskiem „Zapisz projekt”.</p>
               <p class="hint">Kliknij miniaturę, żeby zobaczyć zdjęcie albo film w powiększeniu. Zamkniesz podgląd przyciskiem, klawiszem Escape albo kliknięciem w ciemne tło.</p>
+              <p class="hint">Przy zdjęciu są przyciski obrotu i rozmycia. Każdy obrót przekręca zdjęcie o 90 stopni. „Rozmyj” otwiera zdjęcie w powiększeniu: przeciągnij prostokąt albo zamaluj twarz, a potem zastosuj zmianę. Przed zastosowaniem możesz cofnąć ostatnie rozmycie albo anulować bez zmiany pliku. Obrót i rozmycie zapisują się od razu. Poprzednia wersja pliku zostaje na dysku.</p>
               <p class="hint" id="photo-order-hint" hidden>Żeby zmienić kolejność, złap uchwyt ⋮⋮ i przeciągnij zdjęcie wyżej albo niżej, lub użyj strzałek. „Zdjęcie główne” pokaże się na podglądzie projektu; bez wyboru jest nim pierwsze z listy. Te zmiany też zapiszesz przyciskiem „Zapisz projekt”.</p>
               <div id="photo-list" class="photo-list photo-rows"></div>
               <p class="sr-only" id="photo-order-status" aria-live="polite"></p>
@@ -281,6 +282,31 @@
       <div class="photo-preview-stage" id="photo-preview-stage"></div>
       <p class="photo-preview-caption" id="photo-preview-caption" hidden></p>
       <button type="button" class="photo-preview-nav next" id="photo-preview-next" aria-label="Następne zdjęcie albo film">›</button>
+    </div>
+
+    <div class="photo-blur" id="photo-blur" hidden role="dialog" aria-modal="true" aria-labelledby="photo-blur-title">
+      <div class="photo-blur-bar">
+        <div>
+          <p class="field-label" id="photo-blur-title">Rozmywanie twarzy</p>
+          <p class="hint" id="photo-blur-hint">Przeciągnij prostokąt na twarz albo przełącz na pędzel i zamaluj obszar. Rozmiar pędzla i siła rozmycia dotyczą następnego zaznaczenia. Zmiana trafi do pliku dopiero po „Zastosuj”.</p>
+        </div>
+        <div class="photo-blur-actions">
+          <button type="button" class="ghost" id="photo-blur-rect" aria-pressed="true">Prostokąt</button>
+          <button type="button" class="ghost" id="photo-blur-paint" aria-pressed="false">Pędzel</button>
+          <label class="photo-blur-control">Rozmiar pędzla <span id="photo-blur-size-value">50</span>
+            <input id="photo-blur-size" type="range" min="10" max="100" value="50" />
+          </label>
+          <label class="photo-blur-control">Siła rozmycia <span id="photo-blur-intensity-value">50</span>
+            <input id="photo-blur-intensity" type="range" min="10" max="100" value="50" />
+          </label>
+          <button type="button" class="ghost" id="photo-blur-undo" disabled>Cofnij ostatnie rozmycie</button>
+          <button type="button" class="save" id="photo-blur-apply">Zastosuj</button>
+          <button type="button" class="ghost" id="photo-blur-cancel">Anuluj</button>
+        </div>
+      </div>
+      <div class="photo-blur-stage" id="photo-blur-stage">
+        <canvas id="photo-blur-canvas"></canvas>
+      </div>
     </div>
 
     <script src="js/format.js"></script>

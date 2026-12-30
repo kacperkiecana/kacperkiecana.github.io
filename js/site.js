@@ -1129,13 +1129,24 @@
     list.append(row);
   }
 
+  function hiddenProjectLinks(project) {
+    const hidden = new Set();
+    if (!Array.isArray(project.linkiUkryte)) return hidden;
+    for (const item of project.linkiUkryte) {
+      const url = String(item || "").trim();
+      if (url) hidden.add(url);
+    }
+    return hidden;
+  }
+
   function projectLinks(project) {
+    const hidden = hiddenProjectLinks(project);
     const source = Array.isArray(project.linki) && project.linki.length
       ? project.linki
       : project.link
         ? [project.link]
         : [];
-    return source.map((item) => String(item || "").trim()).filter(Boolean);
+    return source.map((item) => String(item || "").trim()).filter((url) => url && !hidden.has(url));
   }
 
   // Odtwarzacze z linków "Sprawdź". Te same reguły są w generuj_html.py (parse_embed).
