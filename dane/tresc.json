@@ -192,6 +192,92 @@
       "ukonczony": true
     },
     {
+      "id": "projekt-1798131057626",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Zespół Duende - sesja analogowa",
+      "opis": "<i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Miron Gomułka, Olga Król"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Miron Gomułka, Olga Król"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Miron Gomułka, Olga Król"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Miron Gomułka, Olga Król"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Michelle Marten"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Szymon Kamela"
+        },
+        {
+          "rola": "Gitara elektryczna",
+          "osoba": "Adam Litwa"
+        },
+        {
+          "rola": "Gitara basowa",
+          "osoba": "Kira Stelmaszczuk"
+        }
+      ],
+      "data": "Styczeń 2025",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798131057626/IMG_7351-2.jpg",
+        "projekty/projekt-1798131057626/IMG_7357.jpg",
+        "projekty/projekt-1798131057626/IMG_7377-2.jpg",
+        "projekty/projekt-1798131057626/IMG_7382.jpg"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798131057626/IMG_7351-2.jpg": {
+          "opis": "Nagrywanie perkusji",
+          "autor": "Olga Król",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131057626/IMG_7357.jpg": {
+          "opis": "Omikrofonowanie werbla",
+          "autor": "Olga Król",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131057626/IMG_7377-2.jpg": {
+          "opis": "Stanowisko nagrywania gitarzysty",
+          "autor": "Olga Król",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131057626/IMG_7382.jpg": {
+          "opis": "Krosownica podczas nagrywania",
+          "autor": "",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798131057626/IMG_7351-2.jpg",
+        "x": 50,
+        "y": 61.9
+      }
+    },
+    {
       "id": "projekt-1798130921769",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Nie jest źle — sesja analogowa",
