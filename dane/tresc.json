@@ -217,7 +217,8 @@
         "zdjecie": "projekty/projekt-1798130615068/Pies-CC-81ni-20wiary.png",
         "x": 75.4,
         "y": 50
-      }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798130535788",
@@ -264,7 +265,212 @@
           "autor": "Kacper Kiecana",
           "rodzaj": "kadr z nagrania wideo"
         }
-      }
+      },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798130476542",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Recital dyplomowy Tomasza Tabora - nagranie live",
+      "opis": "",
+      "udzial": "Reżyseria dźwięku (Olga Król), Realizacja nagrania (Olga Król)",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Olga Król"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Olga Król"
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Mix",
+          "osoba": "Olga Król"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Olga Król"
+        },
+        {
+          "rola": "Dyrygent",
+          "osoba": "Tomasz Tabor"
+        },
+        {
+          "rola": "Chór",
+          "osoba": "Chór projektowy"
+        }
+      ],
+      "data": "kwiecień 2026",
+      "miejsce": "Kraków",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798130476542/IMG_5842.jpg",
+        "projekty/projekt-1798130476542/IMG_5829.jpg",
+        "projekty/projekt-1798130476542/IMG_5844.jpg",
+        "projekty/projekt-1798130476542/9b56093c-5a2b-48b3-beee-027f0218c529.webp",
+        "projekty/projekt-1798130476542/13d0dbc7-545c-4e54-8bcb-9fd162fa28db.webp"
+      ],
+      "przypiety": false,
+      "zdjecieGlowne": "projekty/projekt-1798130476542/IMG_5842.jpg",
+      "podpisyZdjec": {
+        "projekty/projekt-1798130476542/IMG_5842.jpg": {
+          "opis": "Technika stereofoniczna Blumlein - zdjęcie z próby",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130476542/IMG_5829.jpg": {
+          "opis": "Technika stereofoniczna Blumlein - zdjęcie z próby",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130476542/IMG_5844.jpg": {
+          "opis": "Ustawienie mikrofonów - widok od strony ołtarza",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130476542/9b56093c-5a2b-48b3-beee-027f0218c529.webp": {
+          "opis": "Ustawienie mikrofonów - widok od strony nawy",
+          "autor": "Olga Król",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130476542/13d0dbc7-545c-4e54-8bcb-9fd162fa28db.webp": {
+          "opis": "Ustawienie mikrofonów - widok od strony nawy",
+          "autor": "Olga Król",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130476542/IMG_5842.jpg",
+        "x": 50,
+        "y": 50.1
+      },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798130007395",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Halo, ziemia - nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Autorski utwór <i>Halo, ziemia</i>, zarejestrowany w studiu na 13 ścieżkach (fortepian, zestaw perkusyjny, gitara basowa, flet oraz wokal). Realizacja opierała się na kontrolowanej separacji źródeł — z osobnym pomieszczeniem dla wokalu, ekranami z pleksi na sali nagraniowej, podwójnym ujęciem AB na fortepianie oraz pięciomikrofonowym omikrofonowaniem perkusji (stopa, werbel, hi-hat i para overheadów). Zakres prac obejmował reżyserię dźwięku, dobór i ustawienie mikrofonów oraz wsparcie przy realizacji nagrania.</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku (Magdalena Signus), Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Magdalena Signus"
+        },
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Magdalena Signus"
+        },
+        {
+          "rola": "Asystent realizatora nagrania",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Magdalena Signus"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Julia Dobrowolska"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Aleksander Łachacz"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Natalia Drozdowska"
+        },
+        {
+          "rola": "Gitara basowa",
+          "osoba": "Szymon Węglarz"
+        },
+        {
+          "rola": "Flet",
+          "osoba": "Hanna Krakowiak"
+        }
+      ],
+      "data": "lipiec 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "https://on.soundcloud.com/wMuz8VKv8a1k0tA0UV",
+      "linki": [
+        "https://on.soundcloud.com/wMuz8VKv8a1k0tA0UV"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130007395/20260703_143527.jpg",
+        "projekty/projekt-1798130007395/20260703_143541.jpg",
+        "projekty/projekt-1798130007395/Perkusja.jpeg",
+        "projekty/projekt-1798130007395/20260703_143608.jpg",
+        "projekty/projekt-1798130007395/20260703_143612.jpg",
+        "projekty/projekt-1798130007395/20260703_143615.jpg",
+        "projekty/projekt-1798130007395/20260703_143618.jpg",
+        "projekty/projekt-1798130007395/20260703_143635.jpg",
+        "projekty/projekt-1798130007395/20260703_143512.jpg"
+      ],
+      "przypiety": false,
+      "zdjecieGlowne": "projekty/projekt-1798130007395/20260703_143612.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130007395/20260703_143612.jpg",
+        "x": 50,
+        "y": 42
+      },
+      "podpisyZdjec": {
+        "projekty/projekt-1798130007395/20260703_143527.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143541.jpg": {
+          "opis": "Pozycja mikrofonów Piano In AB",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/Perkusja.jpeg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143608.jpg": {
+          "opis": "Ustawienie mikrofonu względem bębna basowego",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143612.jpg": {
+          "opis": "Werbel oraz skierowany na niego mikrofon pojemnościowy",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143615.jpg": {
+          "opis": "Talerz HiHat oraz skierowany na niego mikrofon pojemnościowy",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143618.jpg": {
+          "opis": "Pozycje mikrofonów overhead",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143635.jpg": {
+          "opis": "Stanowisko flecistki oraz ustawienie pieca gitarowego wraz z mikrofonami",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130007395/20260703_143512.jpg": {
+          "opis": "Stanowisko nagrywania wokalistki",
+          "autor": "Magdalena Signus",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798126451746",
@@ -597,6 +803,59 @@
         "x": 50,
         "y": 72.4
       }
+    },
+    {
+      "id": "projekt-1798125655952",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Koncert studencki Katedry Perkusji i Muzyki Współczesnej - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja live koncertu studenckiego Katedry Perkusji i Muzyki Współczesnej Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie (styczeń 2026, Sala Koncertowa). W programie znalazła się literatura solowa i kameralna XX i XXI wieku — m.in. utwory Bogusława Schaeffera, Philipa Glassa, Witolda Lutosławskiego, Anny Ignatowicz-Glińskiej oraz Thierry’ego De Meya. Zakres prac obejmował reżyserię dźwięku, realizację nagrania, miks, mastering oraz rejestrację wideo.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku, Realizacja nagrania, Mix, Mastering, Wideo",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": ""
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        },
+        {
+          "rola": "Mix",
+          "inni": ""
+        },
+        {
+          "rola": "Mastering",
+          "inni": ""
+        },
+        {
+          "rola": "Wideo",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Wykonawcy",
+          "osoba": "Studenci AMKP"
+        }
+      ],
+      "data": "styczeń 2026",
+      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
+      "link": "https://on.soundcloud.com/NVO8khfk9BNq8jI0gO",
+      "linki": [
+        "https://on.soundcloud.com/NVO8khfk9BNq8jI0gO"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798125655952/Beniamin-Glen.png"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798125655952/Beniamin-Glen.png": {
+          "opis": "Perkusista Beniamin Gleń w trakcie wykonywania utworu The Sunset Bell",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Kadr z nagrania wideo"
+        }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798078289892",

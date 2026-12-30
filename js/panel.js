@@ -25,6 +25,15 @@
   let stopPhotoDrag = null;
   let stopListDrag = null;
   let coverCropEditor = null;
+  let photoPreviewIndex = 0;
+  let photoPreviewOpener = null;
+  let photoPreviewSkipClick = false;
+  const photoPreview = document.getElementById("photo-preview");
+  const photoPreviewStage = document.getElementById("photo-preview-stage");
+  const photoPreviewCaption = document.getElementById("photo-preview-caption");
+  const photoPreviewPrev = document.getElementById("photo-preview-prev");
+  const photoPreviewNext = document.getElementById("photo-preview-next");
+  const photoPreviewClose = document.getElementById("photo-preview-close");
   // Do pierwszego użycia „Wyjustuj” w „O mnie” strona justuje ten tekst po staremu.
   let aboutOwnAlign = false;
   const JUSTIFIED = 'style="text-align: justify;"';
@@ -131,6 +140,13 @@
   document.getElementById("login-cancel").addEventListener("click", () => enterPanel());
   document.getElementById("logout").addEventListener("click", logout);
   document.getElementById("show-password").addEventListener("click", () => showLogin("change"));
+  photoPreviewClose.addEventListener("click", closePhotoPreview);
+  photoPreviewPrev.addEventListener("click", () => showPhotoPreview(photoPreviewIndex - 1));
+  photoPreviewNext.addEventListener("click", () => showPhotoPreview(photoPreviewIndex + 1));
+  photoPreview.addEventListener("click", (event) => {
+    if (event.target === photoPreview) closePhotoPreview();
+  });
+  document.addEventListener("keydown", onPhotoPreviewKey);
 
   boot();
 
@@ -252,6 +268,7 @@
     }
     csrf = "";
     data = null;
+    closePhotoPreview();
     showLogin("login");
   }
 
@@ -323,6 +340,7 @@
   }
 
   function show(view) {
+    closePhotoPreview();
     currentView = view;
     rememberLocation();
     document.querySelectorAll("[data-view]").forEach((button) => {
@@ -1619,16 +1637,26 @@
       if (!active) activate();
       place();
     };
-    const stop = (cancel) => {
+    const stop = (cancel, fromPointerUp) => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("pointercancel", onCancel);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("blur", onBlur);
       row.classList.remove("is-dragging");
       root.classList.remove("is-sorting");
       stopPhotoDrag = null;
+      /* kliknięcie miniatury bez przesunięcia otwiera podgląd; preventDefault na pointerdown często blokuje click */
+      if (fromPointerUp && !cancel && !moved && !active && event.pointerType === "mouse") {
+        photoPreviewSkipClick = true;
+        openPhotoPreview(photoRows().indexOf(row), row.querySelector(".photo img, .photo video"));
+        window.setTimeout(() => { photoPreviewSkipClick = false; }, 0);
+      }
+      if (moved) {
+        photoPreviewSkipClick = true;
+        window.setTimeout(() => { photoPreviewSkipClick = false; }, 0);
+      }
       if (!active || row.parentNode !== root) return;
       if (cancel) {
         movePhotoRow(row, startIndex);
@@ -1638,7 +1666,10 @@
       }
     };
     const onUp = (up) => {
-      if (up.pointerId === pointerId) stop(false);
+      if (up.pointerId === pointerId) stop(false, true);
+    };
+    const onCancel = (cancel) => {
+      if (cancel.pointerId === pointerId) stop(true);
     };
     const onKey = (key) => {
       if (key.key === "Escape") stop(true);
@@ -1647,7 +1678,7 @@
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
+    window.addEventListener("pointercancel", onCancel);
     window.addEventListener("keydown", onKey);
     window.addEventListener("blur", onBlur);
     stopPhotoDrag = stop;
@@ -1658,6 +1689,7 @@
   function renderPhotos(project) {
     const root = document.getElementById("photo-list");
     if (stopPhotoDrag) stopPhotoDrag(false);
+    closePhotoPreview();
     root.replaceChildren();
     root.dataset.project = project.id;
     const sortable = (project.zdjecia || []).length > 1;
@@ -1668,6 +1700,9 @@
       box.className = "photo";
       const media = isVideoSrc(src) ? document.createElement("video") : document.createElement("img");
       media.src = src;
+      media.tabIndex = 0;
+      media.setAttribute("role", "button");
+      media.setAttribute("aria-label", (isVideoSrc(src) ? "Otwórz film " : "Otwórz zdjęcie ") + (index + 1) + " w powiększeniu");
       if (media.tagName === "VIDEO") {
         media.muted = true;
         media.playsInline = true;
@@ -1711,9 +1746,103 @@
       row._src = src;
       row.append(box, fields);
       if (sortable) row.prepend(photoOrderBar(project, row, src, video));
+      bindPhotoPreview(row, media);
       root.append(row);
     });
     refreshPhotoRows(project);
+  }
+
+  function bindPhotoPreview(row, media) {
+    media.addEventListener("click", () => {
+      if (photoPreviewSkipClick) return;
+      openPhotoPreview(photoRows().indexOf(row), media);
+    });
+    media.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openPhotoPreview(photoRows().indexOf(row), media);
+    });
+  }
+
+  function photoPreviewCaptionText(row) {
+    const caption = row.querySelector("[data-photo-caption]");
+    const kind = row.querySelector("[data-photo-kind]");
+    const author = row.querySelector("[data-photo-author]");
+    const parts = [
+      caption && caption.value.trim(),
+      kind && kind.value.trim(),
+      author && author.value.trim(),
+    ].filter(Boolean);
+    return parts.join(" · ");
+  }
+
+  function openPhotoPreview(index, opener) {
+    const rows = photoRows();
+    if (index < 0 || index >= rows.length) return;
+    photoPreviewOpener = opener || rows[index].querySelector(".photo img, .photo video");
+    photoPreview.hidden = false;
+    document.body.classList.add("photo-preview-open");
+    showPhotoPreview(index);
+    photoPreviewClose.focus();
+  }
+
+  function showPhotoPreview(nextIndex) {
+    const rows = photoRows();
+    if (!rows.length) {
+      closePhotoPreview();
+      return;
+    }
+    photoPreviewIndex = (nextIndex + rows.length) % rows.length;
+    const row = rows[photoPreviewIndex];
+    const src = row._src;
+    const video = isVideoSrc(src);
+    const caption = photoPreviewCaptionText(row);
+    photoPreviewStage.replaceChildren();
+    const media = document.createElement(video ? "video" : "img");
+    media.src = src;
+    if (video) {
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = caption || "Zdjęcie " + (photoPreviewIndex + 1);
+    }
+    photoPreviewStage.append(media);
+    photoPreviewCaption.textContent = caption;
+    photoPreviewCaption.hidden = !caption;
+    photoPreview.classList.toggle("has-caption", Boolean(caption));
+    const many = rows.length > 1;
+    photoPreviewPrev.hidden = !many;
+    photoPreviewNext.hidden = !many;
+    photoPreview.setAttribute("aria-label", (video ? "Film " : "Zdjęcie ") + (photoPreviewIndex + 1) + " z " + rows.length);
+  }
+
+  function closePhotoPreview() {
+    if (!photoPreview || photoPreview.hidden) return;
+    const playing = photoPreviewStage.querySelector("video");
+    if (playing) playing.pause();
+    photoPreviewStage.replaceChildren();
+    photoPreviewCaption.textContent = "";
+    photoPreviewCaption.hidden = true;
+    photoPreview.classList.remove("has-caption");
+    photoPreview.hidden = true;
+    document.body.classList.remove("photo-preview-open");
+    if (photoPreviewOpener && document.contains(photoPreviewOpener)) photoPreviewOpener.focus();
+    photoPreviewOpener = null;
+  }
+
+  function onPhotoPreviewKey(event) {
+    if (photoPreview.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePhotoPreview();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPhotoPreview(photoPreviewIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showPhotoPreview(photoPreviewIndex + 1);
+    }
   }
 
   function currentProject() {

@@ -244,6 +244,7 @@
             <div class="editor-field">
               <p class="field-label">Zdjęcia i filmy</p>
               <p class="hint">Przy każdym zdjęciu możesz dopisać, co na nim widać, jaki to rodzaj materiału i kto je zrobił. Rodzaj wybierz z podpowiedzi albo wpisz własny. Gdy podasz też autora, podpis sam się dopasuje, np. „Grafika” da „Autor grafiki: Anna Nowak”. Bez rodzaju będzie to „Autor zdjęcia” albo „Autor filmu”. Wszystkie pola są nieobowiązkowe. Podpisy zapiszesz przyciskiem „Zapisz projekt”.</p>
+              <p class="hint">Kliknij miniaturę, żeby zobaczyć zdjęcie albo film w powiększeniu. Zamkniesz podgląd przyciskiem, klawiszem Escape albo kliknięciem w ciemne tło.</p>
               <p class="hint" id="photo-order-hint" hidden>Żeby zmienić kolejność, złap uchwyt ⋮⋮ i przeciągnij zdjęcie wyżej albo niżej, lub użyj strzałek. „Zdjęcie główne” pokaże się na podglądzie projektu; bez wyboru jest nim pierwsze z listy. Te zmiany też zapiszesz przyciskiem „Zapisz projekt”.</p>
               <div id="photo-list" class="photo-list photo-rows"></div>
               <p class="sr-only" id="photo-order-status" aria-live="polite"></p>
@@ -271,6 +272,15 @@
         </div>
       </section>
     </main>
+    </div>
+
+    <div class="photo-preview" id="photo-preview" hidden role="dialog" aria-modal="true" aria-labelledby="photo-preview-label">
+      <p class="sr-only" id="photo-preview-label">Podgląd zdjęcia albo filmu</p>
+      <button type="button" class="photo-preview-close" id="photo-preview-close" aria-label="Zamknij podgląd">×</button>
+      <button type="button" class="photo-preview-nav prev" id="photo-preview-prev" aria-label="Poprzednie zdjęcie albo film">‹</button>
+      <div class="photo-preview-stage" id="photo-preview-stage"></div>
+      <p class="photo-preview-caption" id="photo-preview-caption" hidden></p>
+      <button type="button" class="photo-preview-nav next" id="photo-preview-next" aria-label="Następne zdjęcie albo film">›</button>
     </div>
 
     <script src="js/format.js"></script>

@@ -651,8 +651,116 @@ select {
   color: var(--ink);
 }
 
-.photo-order ~ .photo img,
-.photo-order ~ .photo video { cursor: grab; }
+.photo-rows .photo img,
+.photo-rows .photo video { cursor: pointer; }
+
+.photo-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 80px 28px;
+  background: rgba(16, 16, 15, 0.94);
+}
+
+.photo-preview[hidden] { display: none; }
+
+.photo-preview-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: calc(100vh - 148px);
+  min-width: 0;
+  min-height: 0;
+}
+
+.photo-preview-stage img,
+.photo-preview-stage video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 148px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #0c0c0b;
+}
+
+.photo-preview.has-caption .photo-preview-stage,
+.photo-preview.has-caption .photo-preview-stage img,
+.photo-preview.has-caption .photo-preview-stage video {
+  max-height: calc(100vh - 196px);
+}
+
+.photo-preview-caption {
+  margin: 0;
+  max-width: min(46rem, 100%);
+  max-height: 22vh;
+  overflow-y: auto;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.photo-preview-caption[hidden] { display: none; }
+
+.photo-preview-nav,
+.photo-preview-close {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.photo-preview-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 72px;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.photo-preview-nav.prev { left: 12px; }
+.photo-preview-nav.next { right: 12px; }
+
+.photo-preview-close {
+  top: 12px;
+  right: 16px;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.photo-preview-nav[hidden] { display: none; }
+
+body.photo-preview-open { overflow: hidden; }
+
+@media (max-width: 560px) {
+  .photo-preview { padding: 52px 10px 20px; }
+  .photo-preview-stage,
+  .photo-preview-stage img,
+  .photo-preview-stage video {
+    max-height: calc(100vh - 128px);
+  }
+  .photo-preview.has-caption .photo-preview-stage,
+  .photo-preview.has-caption .photo-preview-stage img,
+  .photo-preview.has-caption .photo-preview-stage video {
+    max-height: calc(100vh - 176px);
+  }
+  .photo-preview-nav {
+    width: 42px;
+    height: 56px;
+    font-size: 2.2rem;
+  }
+  .photo-preview-nav.prev { left: 2px; }
+  .photo-preview-nav.next { right: 2px; }
+}
 
 .sr-only {
   position: absolute;
