@@ -612,7 +612,10 @@
     const media = document.createElement("span");
     media.className = "project-media";
     if (cover) {
-      media.append(mediaPreview(cover, coverAlt || title));
+      const preview = mediaPreview(cover, coverAlt || title);
+      const position = coverPosition(project, cover);
+      if (position) preview.style.objectPosition = position;
+      media.append(preview);
     } else {
       const placeholder = document.createElement("img");
       placeholder.className = "preview-empty";
@@ -916,6 +919,14 @@
   function projectCover(project) {
     const images = projectMedia(project);
     return images.includes(project.zdjecieGlowne) ? project.zdjecieGlowne : images[0] || "";
+  }
+
+  /* Kadr podglądu obowiązuje tylko dla zdjęcia, dla którego go ustawiono. Te same reguły są w generuj_html.py. */
+  function coverPosition(project, cover) {
+    const crop = project.kadrPodgladu;
+    if (!crop || typeof crop !== "object" || crop.zdjecie !== cover) return "";
+    const valid = (value) => typeof value === "number" && value >= 0 && value <= 100;
+    return valid(crop.x) && valid(crop.y) ? crop.x + "% " + crop.y + "%" : "";
   }
 
   function coverCaptionText(project, src) {

@@ -207,6 +207,21 @@ def project_href(project: dict) -> str:
     return "prace/" + esc(project.get("id") or "") + ".html"
 
 
+def crop_style(project: dict, cover: str) -> str:
+    # kadrPodgladu = {"zdjecie": ścieżka, "x": 0–100, "y": 0–100}, czyli object-position w procentach.
+    # Kadr obowiązuje tylko dla zdjęcia, dla którego go ustawiono. Te same reguły są w js/site.js.
+    crop = project.get("kadrPodgladu")
+    if not isinstance(crop, dict) or str(crop.get("zdjecie") or "").strip() != cover:
+        return ""
+    values = []
+    for key in ("x", "y"):
+        value = crop.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
+            return ""
+        values.append(f"{value:.1f}".rstrip("0").rstrip(".") + "%")
+    return f' style="object-position: {values[0]} {values[1]};"'
+
+
 def preview_card(project: dict) -> str:
     title = esc(project.get("tytul") or "Projekt")
     images = project_images(project)
@@ -215,10 +230,11 @@ def preview_card(project: dict) -> str:
         chosen = str(project.get("zdjecieGlowne") or "").strip()
         cover = chosen if chosen in images else images[0]
         alt = esc(photo_caption(project, cover)[0]) or title
+        style = crop_style(project, cover)
         if re.search(r"\.(mp4|webm|mov)$", cover, re.I):
-            media = f'<video src="{esc(cover)}" muted playsinline preload="metadata" aria-label="{alt}"></video>'
+            media = f'<video src="{esc(cover)}" muted playsinline preload="metadata" aria-label="{alt}"{style}></video>'
         else:
-            media = f'<img src="{esc(cover)}" alt="{alt}" />'
+            media = f'<img src="{esc(cover)}" alt="{alt}"{style} />'
     else:
         media = '<img class="preview-empty" src="img/brak-zdjecia.svg?v=analog" alt="" />'
     role = role_names(project)

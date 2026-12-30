@@ -24,6 +24,7 @@
   let panelReady = false;
   let stopPhotoDrag = null;
   let stopListDrag = null;
+  let coverCropEditor = null;
   // Do pierwszego użycia „Wyjustuj” w „O mnie” strona justuje ten tekst po staremu.
   let aboutOwnAlign = false;
   const JUSTIFIED = 'style="text-align: justify;"';
@@ -1165,6 +1166,8 @@
         copy.zdjecia.push(result.sciezka);
         setPhotoCaption(copy, result.sciezka, photoCaption(source, src));
         if (source.zdjecieGlowne === src) copy.zdjecieGlowne = result.sciezka;
+        const crop = coverCrop(source, src);
+        if (crop) copy.kadrPodgladu = { zdjecie: result.sciezka, x: crop.x, y: crop.y };
       } catch (error) {
         photosOk = false;
       }
@@ -1268,6 +1271,187 @@
     if ("zdjecieGlowne" in project && !(project.zdjecia || []).includes(project.zdjecieGlowne)) {
       delete project.zdjecieGlowne;
     }
+    if ("kadrPodgladu" in project && !coverCrop(project, projectCover(project))) delete project.kadrPodgladu;
+  }
+
+  function projectCover(project) {
+    const images = project.zdjecia || [];
+    return images.includes(project.zdjecieGlowne) ? project.zdjecieGlowne : images[0] || "";
+  }
+
+  /* kadrPodgladu = { zdjecie, x, y }: object-position w procentach, tylko dla tego jednego pliku.
+     Bez tego pola podgląd jest wyśrodkowany. */
+  function coverCrop(project, src) {
+    const crop = project.kadrPodgladu;
+    if (!src || !crop || typeof crop !== "object" || crop.zdjecie !== src) return null;
+    const valid = (value) => typeof value === "number" && value >= 0 && value <= 100;
+    return valid(crop.x) && valid(crop.y) ? crop : null;
+  }
+
+  function setCoverCrop(project, src, x, y) {
+    const round = (value) => Math.round(Math.min(100, Math.max(0, value)) * 10) / 10;
+    const crop = { zdjecie: src, x: round(x), y: round(y) };
+    if (crop.x === 50 && crop.y === 50) delete project.kadrPodgladu;
+    else project.kadrPodgladu = crop;
+  }
+
+  /* Całe zdjęcie z prostokątem 16:10, takim samym jak podgląd na stronie. */
+  function renderCoverCrop(project, src) {
+    if (coverCropEditor && coverCropEditor.project === project && coverCropEditor.src === src) return;
+    if (coverCropEditor) coverCropEditor.stop();
+    coverCropEditor = null;
+    const root = document.getElementById("cover-crop");
+    const hint = document.getElementById("cover-crop-hint");
+    const body = document.getElementById("cover-crop-body");
+    const reset = document.getElementById("cover-crop-reset");
+    body.replaceChildren();
+    reset.hidden = true;
+    reset.onclick = null;
+    root.hidden = !src;
+    if (!src) return;
+
+    const video = isVideoSrc(src);
+    const noun = video ? "filmu" : "zdjęcia";
+    const editor = { project, src, stop: () => {} };
+    coverCropEditor = editor;
+    hint.textContent = "Wczytywanie " + noun + "…";
+
+    const media = document.createElement(video ? "video" : "img");
+    media.draggable = false;
+    if (video) {
+      media.muted = true;
+      media.playsInline = true;
+      media.preload = "auto";
+    } else {
+      media.alt = "";
+    }
+    const fail = () => {
+      if (coverCropEditor !== editor) return;
+      hint.textContent = "Nie udało się wczytać " + noun + ", więc nie można teraz zmienić kadru podglądu.";
+    };
+    media.addEventListener("error", fail, { once: true });
+    media.addEventListener(video ? "loadedmetadata" : "load", () => {
+      if (coverCropEditor !== editor) return;
+      const width = video ? media.videoWidth : media.naturalWidth;
+      const height = video ? media.videoHeight : media.naturalHeight;
+      if (!width || !height) {
+        fail();
+        return;
+      }
+      build(width / height);
+    }, { once: true });
+    media.src = src;
+
+    function build(ratio) {
+      const tile = 16 / 10;
+      // Ułamek szerokości i wysokości, który mieści się w prostokącie.
+      let shareX = Math.min(1, tile / ratio);
+      let shareY = Math.min(1, ratio / tile);
+      const axis = shareX < 0.995 ? "x" : shareY < 0.995 ? "y" : "";
+      if (!axis) shareX = shareY = 1;
+      const share = axis === "x" ? shareX : shareY;
+
+      const stage = document.createElement("div");
+      stage.className = "cover-crop-stage";
+      stage.style.aspectRatio = String(ratio);
+      stage.style.width = "min(100%, " + Math.round(Math.min(520, 420 * ratio)) + "px)";
+      const frame = document.createElement("div");
+      frame.className = "cover-crop-frame";
+      frame.style.width = shareX * 100 + "%";
+      frame.style.height = shareY * 100 + "%";
+      stage.append(media, frame);
+      body.replaceChildren(stage);
+
+      const current = () => {
+        const crop = coverCrop(project, src);
+        return crop && axis ? crop[axis] : 50;
+      };
+      const draw = () => {
+        const value = current();
+        frame.style.left = (1 - shareX) * value + "%";
+        frame.style.top = (1 - shareY) * value + "%";
+        if (!axis) return;
+        frame.setAttribute("aria-valuenow", String(Math.round(value)));
+        reset.disabled = value === 50;
+      };
+      const moveTo = (value) => {
+        if (axis === "x") setCoverCrop(project, src, value, 50);
+        else setCoverCrop(project, src, 50, value);
+        draw();
+      };
+      const announce = () => setStatus("Zmieniono kadr podglądu. Zapisz projekt, żeby go zachować.");
+
+      if (!axis) {
+        stage.classList.add("is-fixed");
+        hint.textContent = (video ? "Ten film ma" : "To zdjęcie ma") + " proporcje 16:10, więc na podglądzie widać całość.";
+        draw();
+        return;
+      }
+
+      hint.textContent = "Przeciągnij ramkę " + (axis === "x" ? "w lewo albo w prawo" : "w górę albo w dół")
+        + ", żeby wybrać fragment " + noun + " widoczny na podglądzie projektu. Na stronie projektu "
+        + (video ? "film" : "zdjęcie") + " nadal będzie w całości. Kadr zapiszesz przyciskiem „Zapisz projekt”.";
+      frame.tabIndex = 0;
+      frame.setAttribute("role", "slider");
+      frame.setAttribute("aria-label", "Położenie kadru podglądu");
+      frame.setAttribute("aria-describedby", "cover-crop-hint");
+      frame.setAttribute("aria-orientation", axis === "x" ? "horizontal" : "vertical");
+      frame.setAttribute("aria-valuemin", "0");
+      frame.setAttribute("aria-valuemax", "100");
+      frame.dataset.axis = axis;
+
+      frame.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        editor.stop();
+        event.preventDefault();
+        const box = stage.getBoundingClientRect();
+        const travel = (axis === "x" ? box.width : box.height) * (1 - share);
+        if (travel <= 0) return;
+        const pointerId = event.pointerId;
+        const at = (point) => (axis === "x" ? point.clientX + window.scrollX : point.clientY + window.scrollY);
+        const start = at(event);
+        const from = current();
+        const onMove = (move) => {
+          if (move.pointerId === pointerId) moveTo(from + ((at(move) - start) / travel) * 100);
+        };
+        const onUp = (up) => {
+          if (up.pointerId === pointerId) editor.stop();
+        };
+        editor.stop = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+          frame.classList.remove("is-dragging");
+          editor.stop = () => {};
+          if (current() !== from) announce();
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+        frame.setPointerCapture(pointerId);
+        frame.classList.add("is-dragging");
+      });
+
+      frame.addEventListener("keydown", (event) => {
+        const step = event.shiftKey ? 20 : 5;
+        const keys = axis === "x" ? { ArrowLeft: -step, ArrowRight: step } : { ArrowUp: -step, ArrowDown: step };
+        let next;
+        if (event.key in keys) next = current() + keys[event.key];
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 100;
+        else return;
+        event.preventDefault();
+        moveTo(next);
+        announce();
+      });
+
+      reset.hidden = false;
+      reset.onclick = () => {
+        moveTo(50);
+        announce();
+      };
+      draw();
+    }
   }
 
   function refreshPhotoRows(project) {
@@ -1289,6 +1473,8 @@
       down.setAttribute("aria-label", "Przesuń niżej: " + name);
       row.querySelector("[data-photo-cover]").checked = main;
     });
+    // W trakcie przeciągania wiersza kadr czeka, żeby układ strony się nie przesuwał.
+    if (!stopPhotoDrag) renderCoverCrop(project, cover || "");
   }
 
   /* Przestawiamy sąsiednie wiersze, żeby przeciągany wiersz nie tracił wskaźnika ani fokusu. */
@@ -1337,6 +1523,7 @@
     });
     bar.querySelector("[data-photo-cover]").addEventListener("change", () => {
       project.zdjecieGlowne = src;
+      clearMissingCover(project);
       refreshPhotoRows(project);
       setStatus("Wybrano zdjęcie główne. Zapisz projekt, żeby je zachować.");
     });

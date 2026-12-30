@@ -255,6 +255,12 @@
               </datalist>
               <label class="upload">Dodaj zdjęcia albo filmy <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif,video/mp4,video/webm,video/quicktime" multiple /></label>
             </div>
+            <div class="editor-field cover-crop" id="cover-crop" role="group" aria-labelledby="cover-crop-label" hidden>
+              <p class="field-label" id="cover-crop-label">Kadr podglądu</p>
+              <p class="hint" id="cover-crop-hint"></p>
+              <div class="cover-crop-body" id="cover-crop-body"></div>
+              <button type="button" class="ghost" id="cover-crop-reset" hidden>Wyśrodkuj</button>
+            </div>
             <div class="form-actions">
               <button type="submit" class="save">Zapisz projekt</button>
               <button type="button" class="ghost" id="copy-project">Kopiuj projekt</button>

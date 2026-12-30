@@ -121,6 +121,55 @@
   ],
   "projekty": [
     {
+      "id": "projekt-1798130796077",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Kompozycje z przestrzenną projekcją dźwięku (koncert Koła Naukowego Studentów Kompozycji) — nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania koncertu <i>Kompozycje z przestrzenną projekcją dźwięku</i> w Sali Kameralnej im. Profesora Marka Stachowskiego w Krakowie. W programie znalazły się utwory instrumentalne i elektroakustyczne z wielokanałową projekcją dźwięku, a rejestracja utworu <i>Ten Sefirot – second version</i> Szymona Golca weszła w skład autorskiego albumu kompozytora.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Realizacja nagrania",
+      "role": [
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Józef Bobula, Magdalena Signus"
+        }
+      ],
+      "data": "kwiecień 2026",
+      "miejsce": "Kraków, Sala Kameralna im. Profesora Marka Stachowskiego, AMKP",
+      "link": "https://www.youtube.com/watch?v=pTzTpOp-Q28&list=RDpTzTpOp-Q28&start_radio=1",
+      "linki": [
+        "https://www.youtube.com/watch?v=pTzTpOp-Q28&list=RDpTzTpOp-Q28&start_radio=1",
+        "https://szymongolec.bandcamp.com/album/drone-theater-music"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130796077/Koncert-PLAKAT-scaled.png",
+        "projekty/projekt-1798130796077/a3576915626_10.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130796077/Koncert-PLAKAT-scaled.png": {
+          "opis": "Plakat koncertu",
+          "autor": "AMKP",
+          "rodzaj": "plakat"
+        },
+        "projekty/projekt-1798130796077/a3576915626_10.jpg": {
+          "opis": "Okładka albumu Drone & Theatre Music",
+          "autor": "Bartłomiej Kwarciński",
+          "rodzaj": "okładka albumu"
+        }
+      },
+      "ukonczony": true,
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130796077/Koncert-PLAKAT-scaled.png",
+        "x": 50,
+        "y": 15.9
+      }
+    },
+    {
       "id": "projekt-1798130615068",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Pieśni wiary (koncert dyplomowy) - nagranie live",
@@ -169,6 +218,11 @@
           "opis": "Kadr z nagrania wideo",
           "autor": "Maciej Bernaś"
         }
+      },
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130615068/Pies-CC-81ni-20wiary.png",
+        "x": 75.4,
+        "y": 50
       }
     },
     {
@@ -344,7 +398,12 @@
         }
       },
       "zdjecieGlowne": "projekty/projekt-1798126242354/IMG_6371.jpg",
-      "ukonczony": true
+      "ukonczony": true,
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798126242354/IMG_6371.jpg",
+        "x": 50,
+        "y": 72.4
+      }
     },
     {
       "id": "projekt-1798125974081",
@@ -411,9 +470,9 @@
         "https://on.soundcloud.com/YwpDIUeW7OlMuDIsxq"
       ],
       "zdjecia": [
+        "projekty/projekt-1798125974081/IMG_6469.jpg",
         "projekty/projekt-1798125974081/IMG_6466.jpg",
         "projekty/projekt-1798125974081/IMG_6465.jpg",
-        "projekty/projekt-1798125974081/IMG_6469.jpg",
         "projekty/projekt-1798125974081/IMG_6471.jpg",
         "projekty/projekt-1798125974081/IMG_6473.jpg",
         "projekty/projekt-1798125974081/IMG_6474.jpg",
@@ -427,6 +486,11 @@
       ],
       "przypiety": false,
       "podpisyZdjec": {
+        "projekty/projekt-1798125974081/IMG_6469.jpg": {
+          "opis": "Pozycja mikrofonów Piano Out AB",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
         "projekty/projekt-1798125974081/IMG_6466.jpg": {
           "opis": "Pozycja mikrofonów Piano In AB",
           "autor": "Kacper Kiecana",
@@ -434,11 +498,6 @@
         },
         "projekty/projekt-1798125974081/IMG_6465.jpg": {
           "opis": "Pozycja mikrofonów Piano In AB",
-          "autor": "Kacper Kiecana",
-          "rodzaj": "Zdjęcie"
-        },
-        "projekty/projekt-1798125974081/IMG_6469.jpg": {
-          "opis": "Pozycja mikrofonów Piano Out AB",
           "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         },
@@ -493,7 +552,71 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "zdjecieGlowne": "projekty/projekt-1798125974081/IMG_6469.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798125974081/IMG_6469.jpg",
+        "x": 50,
+        "y": 72.4
+      }
+    },
+    {
+      "id": "projekt-1798125233835",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "O Agnieszcze, dla Agnieszki (koncert muzyki rozrywkowej) - nagranie live",
+      "opis": "",
+      "udzial": "Mix, Mastering",
+      "role": [
+        {
+          "rola": "Mix",
+          "inni": ""
+        },
+        {
+          "rola": "Mastering",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Maciej Komosa, Olga Król"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Beniamin Gleń"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jan Pałdyna"
+        },
+        {
+          "rola": "Kontrabas",
+          "osoba": "Bartłomiej Dudzik"
+        },
+        {
+          "rola": "Trąbka",
+          "osoba": "Jakub Soczek"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Magdalena Gierek, Arkadiusz Obrzut"
+        }
+      ],
+      "data": "marzec 2026",
+      "miejsce": "Kraków, Piwnica Pod Baranami",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki.png"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki.png": {
+          "opis": "Kadr z nagrania wideo",
+          "autor": ""
+        }
+      }
     },
     {
       "id": "projekt-1798078289892",
@@ -552,7 +675,7 @@
       "podpisyZdjec": {
         "projekty/projekt-1798078289892/Romeo-Cracks.png": {
           "opis": "Okładka EP",
-          "autor": ""
+          "autor": "Jeremi Goraj"
         },
         "projekty/projekt-1798078289892/IMG_5913.jpg": {
           "opis": "Ustawienie instrumentów oraz mikrofonów",
@@ -560,7 +683,12 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798078289892/Romeo-Cracks.png",
+        "x": 50,
+        "y": 100
+      }
     },
     {
       "id": "projekt-1798075401562",
@@ -712,8 +840,9 @@
       ],
       "podpisyZdjec": {
         "projekty/projekt-1798071486082/stupor.png": {
-          "opis": "Logo filmu",
-          "autor": ""
+          "opis": "Plakat filmowy",
+          "autor": "Maja Markowska, Julia Klijer",
+          "rodzaj": "plakat"
         },
         "projekty/projekt-1798071486082/IMG_5722.jpg": {
           "opis": "Omikrofonowanie fortepianu",
@@ -731,7 +860,12 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798071486082/stupor.png",
+        "x": 50,
+        "y": 40.5
+      }
     },
     {
       "id": "projekt-1798070879163",
