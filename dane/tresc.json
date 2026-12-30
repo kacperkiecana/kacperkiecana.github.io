@@ -1100,7 +1100,7 @@
       "zakladka": "zakladka-1798071447777",
       "tytul": "Koncert Kompozytorów Koła Muzyki Filmowej - nagranie live",
       "opis": "<p style=\"text-align: justify;\">Rejestracja live koncertu Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP, prezentującego autorskie kompozycje dziesięciu członków koła (w tym liczne prawykonania) w wykonaniu orkiestry kameralnej. Nagranie oparto na 16-kanałowej realizacji (Yamaha Tio / DM3) łączącej główne ujęcie ambisoniczne (TetraMic), system OCCO oraz mikrofony podpórkowe na sekcję smyczkową i fortepian. Całość uzupełniono o rejestrację ambientu w formacie FOA. Zakres prac obejmował reżyserię dźwięku, realizację nagrania, obsługę sceniczną oraz postprodukcję (mix i mastering).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
-      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz), Mix (Jakub Kacysz), Mastering (Jakub Kacysz), Obsługa sceniczna (Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec), Dyrygent (Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Piotr Karola), Wykonawcy (Orkiestra Kameralna Koła Muzyki Filmowej)",
+      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz), Mix (Jakub Kacysz), Mastering (Jakub Kacysz), Obsługa sceniczna (Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec)",
       "role": [
         {
           "rola": "Reżyseria dźwięku",
@@ -1121,17 +1121,18 @@
         {
           "rola": "Obsługa sceniczna",
           "inni": "Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec"
-        },
+        }
+      ],
+      "tworcy": [
         {
           "rola": "Dyrygent",
-          "inni": "Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Piotr Karola"
+          "osoba": "Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Piotr Karola"
         },
         {
           "rola": "Wykonawcy",
-          "inni": "Orkiestra Kameralna Koła Muzyki Filmowej"
+          "osoba": "Orkiestra Kameralna Koła Muzyki Filmowej"
         }
       ],
-      "tworcy": [],
       "data": "listopad 2026",
       "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
       "link": "",
