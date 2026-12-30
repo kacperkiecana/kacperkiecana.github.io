@@ -196,6 +196,205 @@
       ]
     },
     {
+      "id": "projekt-1798131219067",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Kwartet jazzowy - nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania studyjnego autorskich utworów <i>Fala</i> oraz <i>Aftermath</i> w składzie kwartetu jazzowego. Fortepian zarejestrowano za pomocą par stereofonicznych NOS i AB, a perkusję w układzie LCR uzupełnionym o mikrofony na werbel, hi-hat i stopę. Na wokalu użyto jednego mikrofonu, natomiast kontrabas nagrano równolegle z mikrofonu oraz z linii.<i></i></p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Weronika Pajor"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Alek Łach"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Julian Ziętkiewicz"
+        }
+      ],
+      "data": "grudzień 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798131219067/att.AujjeeRjk8utafqO4XxoTO5o9ZWIjUYP2CHEdPYq8GE.jpg",
+        "projekty/projekt-1798131219067/att.fTt-Qyr5vRS8GFnOEfDyGKv2NE8B7Rk_BQUag4asDfE-2.jpg",
+        "projekty/projekt-1798131219067/att.vyKPmZvKSYY8rRbj7YREiJ0p1cikMnFQS6zH1L3aZ1I.jpg",
+        "projekty/projekt-1798131219067/att.3WAFl8ML5dhvULvzUjohT_1iZRSkOTvV8jZXmxYW_5c.jpg",
+        "projekty/projekt-1798131219067/att.tqU5_K06IpDRWGwriOdcwSQcF7TUyOKU1agqOKlRXjM.jpg",
+        "projekty/projekt-1798131219067/IMG_6877.jpg",
+        "projekty/projekt-1798131219067/att.945cYcpQFiWGlXassF-qKdKPWkHefsxbGMeqtSUqq5k.jpg",
+        "projekty/projekt-1798131219067/att.XvR9uueWhCmQJALsm4SeiSXgy8nwaIkxDPMFIQDuhxo.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798131219067/att.AujjeeRjk8utafqO4XxoTO5o9ZWIjUYP2CHEdPYq8GE.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.fTt-Qyr5vRS8GFnOEfDyGKv2NE8B7Rk_BQUag4asDfE-2.jpg": {
+          "opis": "Technika stereofoniczna NOS na fortepianie",
+          "autor": "Piotr Wietrzyk",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.vyKPmZvKSYY8rRbj7YREiJ0p1cikMnFQS6zH1L3aZ1I.jpg": {
+          "opis": "Technika stereofoniczna AB na fortepianie",
+          "autor": "Piotr Wietrzyk",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.3WAFl8ML5dhvULvzUjohT_1iZRSkOTvV8jZXmxYW_5c.jpg": {
+          "opis": "Omikrofonowanie kontrabasu",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.tqU5_K06IpDRWGwriOdcwSQcF7TUyOKU1agqOKlRXjM.jpg": {
+          "opis": "Pozycja mikrofonu stopy perkusji",
+          "autor": "Piotr Wietrzyk",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/IMG_6877.jpg": {
+          "opis": "Stanowisko nagrywania wokalistki",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.945cYcpQFiWGlXassF-qKdKPWkHefsxbGMeqtSUqq5k.jpg": {
+          "opis": "Omikrofonowana perkusja",
+          "autor": "Piotr Wietrzyk",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131219067/att.XvR9uueWhCmQJALsm4SeiSXgy8nwaIkxDPMFIQDuhxo.jpg": {
+          "opis": "Widok z mikrofonu centralnego nad perkusją",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zakladki": [
+        "zakladka-1798071447777"
+      ],
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798131219067/att.AujjeeRjk8utafqO4XxoTO5o9ZWIjUYP2CHEdPYq8GE.jpg",
+        "x": 50,
+        "y": 100
+      },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798131109884",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Kwartet jazzowy - nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania studyjnego trzech coverów: <i>Everybody Wants to Rule the World</i>, <i>Moon River</i> oraz <i>W dziką jabłoń cię zaklnęłam</i>. Fortepian zarejestrowano za pomocą par stereofonicznych NOS i AB, a perkusję na overheadach uzupełnionych o mikrofony na stopę, werbel i hi-hat. Na wokalu użyto jednego mikrofonu, natomiast kontrabas nagrano równolegle z mikrofonu oraz z linii.</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Weronika Pajor"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jakub Stojak"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Roch Curyło"
+        },
+        {
+          "rola": "Kontrabas",
+          "osoba": "Alicja Kopeć"
+        }
+      ],
+      "data": "wrzesień 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798131109884/att.HY_r87sYvPk0FHmKIwOvXFs_Guh1dcKVHH-TvAk5KDg.jpg",
+        "projekty/projekt-1798131109884/att.6n3s1Q3lHoMkg0CqQm4VAluXYJlXcGPEkbnmBXZVVDI.jpg",
+        "projekty/projekt-1798131109884/IMG_5516.jpg",
+        "projekty/projekt-1798131109884/IMG_5520-2.jpg"
+      ],
+      "przypiety": false,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ],
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798131109884/att.HY_r87sYvPk0FHmKIwOvXFs_Guh1dcKVHH-TvAk5KDg.jpg": {
+          "opis": "Technika stereofoniczna AB na fortepianie",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131109884/att.6n3s1Q3lHoMkg0CqQm4VAluXYJlXcGPEkbnmBXZVVDI.jpg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131109884/IMG_5516.jpg": {
+          "opis": "Mikrofon na kontrabasie",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798131109884/IMG_5520-2.jpg": {
+          "opis": "Mikrofon wokalistki",
+          "autor": "Jakub Kacysz",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798131109884/att.HY_r87sYvPk0FHmKIwOvXFs_Guh1dcKVHH-TvAk5KDg.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798131109884/att.HY_r87sYvPk0FHmKIwOvXFs_Guh1dcKVHH-TvAk5KDg.jpg",
+        "x": 50,
+        "y": 77.8
+      }
+    },
+    {
       "id": "projekt-1798131057626",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Zespół Duende - sesja analogowa",
@@ -1178,6 +1377,77 @@
       }
     },
     {
+      "id": "projekt-1798126549462",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Muzyka z ekranu: między światami (koncert symfoniczny) - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania koncertowego V edycji <i>„Muzyki z ekranu: między światami”</i> w technikach surround (Decca Tree Surround, Double ORTF) oraz stereo AB, z użyciem mikrofonów podpórkowych dla pojedynczych instrumentów. Rejestracja objęła skład symfoniczny Orkiestry Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP, Akademicki Chór Politechniki Krakowskiej „Cantata” oraz solistów w programie obejmującym aranżacje muzyki filmowej, serialowej i z gier wideo (m.in. <i>Dracula</i>, <i>Spider-Man</i>, <i>Jak wytresować smoka</i>, <i>Incepcja</i>, <i>Opowieści z Narnii</i>, <i>West Side Story</i>).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano w ramach zajęć dydaktycznych z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Obsługa sceniczna (Studenci Reżyserii dźwięku AMKP)",
+      "role": [
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Mix",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Mastering",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Obsługa sceniczna",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Dyrygenci",
+          "osoba": "Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Jan Sułkowski"
+        },
+        {
+          "rola": "Soliści",
+          "osoba": "Julia Biłko (mezzosopran), Paweł Żurawski (tenor), Ewa Jurkowska (sopran), Julia Chmiel (sopran), Julia Zarzecka (sopran)"
+        },
+        {
+          "rola": "Orkiestra",
+          "osoba": "Orkiestra Symfoniczna Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP"
+        },
+        {
+          "rola": "Chór",
+          "osoba": "Chór Akademicki Politechniki Krakowskiej „Cantata”"
+        },
+        {
+          "rola": "Aranżerzy",
+          "osoba": "Kompozytorzy Międzywydziałowego Koła Muzyki Filmowej"
+        }
+      ],
+      "data": "marzec 2026",
+      "miejsce": "Kraków, Sala koncertowa Filharmonii Krakowskiej",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg"
+      ],
+      "przypiety": false,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ],
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg": {
+          "opis": "Orkiestra Symfoniczna Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP w trakcie występu",
+          "autor": "Małgorzata Okarmus",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg",
+        "x": 50,
+        "y": 100
+      }
+    },
+    {
       "id": "projekt-1798126451746",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Muzyka z ekranu. Między światami (koncert symfoniczny) - nagranie live",
@@ -1201,7 +1471,28 @@
           "inni": "Studenci Reżyserii dźwięku AMKP"
         }
       ],
-      "tworcy": [],
+      "tworcy": [
+        {
+          "rola": "Dyrygenci",
+          "osoba": "Stanisław Widłak, Hanna Derej, Jan Sułkowski"
+        },
+        {
+          "rola": "Orkiestra",
+          "osoba": "Orkiestra Symfoniczna Międzywydziałowego Koła Muzyki Filmowej"
+        },
+        {
+          "rola": "Chór",
+          "osoba": "Chór Akademicki Politechniki Krakowskiej „Cantata”"
+        },
+        {
+          "rola": "Aranżerzy",
+          "osoba": "Kompozytorzy Międzywydziałowego Koła Muzyki Filmowej"
+        },
+        {
+          "rola": "Soliści",
+          "osoba": "Gabriela Sołtys, Zosia Bandyk, Weronika Cieślik"
+        }
+      ],
       "data": "marzec 2025",
       "miejsce": "Kraków, Sala koncertowa Filharmonii Krakowskiej",
       "link": "https://www.youtube.com/watch?v=0pyMUIjoN0A&list=RD0pyMUIjoN0A&start_radio=1",
@@ -1219,7 +1510,10 @@
           "autor": "Studenci Reżyserii dźwięku AMKP"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ]
     },
     {
       "id": "projekt-1798126242354",
@@ -1635,6 +1929,43 @@
           "rodzaj": "Kadr z nagrania wideo"
         }
       },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798125379892",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Recital dyplomowy Mirona Gomułki - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja live recitalu fortepianowego za pomocą dwóch par stereofonicznych ustawionych na sali: XY bliżej sceny oraz ORTF dalej w głębi. Program obejmował <i>Mazurki op. 17</i> (nr 1, 2, 3, 4) Fryderyka Chopina, <i>Sonatę fortepianową nr 2</i> Aleksandra Skriabina oraz <i>Sonatę fortepianową nr 4</i> Siergieja Prokofiewa.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz)",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Jakub Kacysz"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Jakub Kacysz"
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Mix",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Miron Gomułka"
+        }
+      ],
+      "data": "Czerwiec 2026",
+      "miejsce": "Kraków, Aula Florianka AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [],
+      "przypiety": false,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ],
       "ukonczony": true
     },
     {

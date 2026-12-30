@@ -1688,6 +1688,11 @@ html.js-motion .page > h1.reveal:not(.is-in) {
   clip-path: inset(0);
 }
 
+/* Kursywa pochyla litery poza pudełko akapitu, więc przycięcie opisu jest trochę szersze. */
+.project-copy.reveal.is-in {
+  clip-path: inset(-0.2em -0.4em);
+}
+
 .project-preview.reveal.is-in:hover {
   transform: translateY(-4px);
 }
