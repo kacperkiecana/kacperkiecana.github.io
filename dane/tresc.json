@@ -562,6 +562,107 @@
       "ukonczony": true
     },
     {
+      "id": "projekt-1798130107054",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "A Gentle Disturbance - nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Studyjna rejestracja autorskiego utworu <i>A Gentle Disturbance</i> skomponowanego przez Jeremiego Goraja. Konfiguracja mikrofonowa objęła układy AB i LCR na fortepianie, wielomikrofonowe ujęcie zestawu perkusyjnego (para overheadów oraz mikrofony kierunkowe dla stopy, werbla, hi-hatu i talerza typu stack) oraz odrębny mikrofon dla kontrabasu. W kolejnym etapie sesji materiał uzupełniono o dogrywkę partii marimby granej smyczkiem, zarejestrowaną w konfiguracji stereofonicznej. Projekt realizowano w roli asystenta realizatora nagrania; reżyserię dźwięku, realizację nagrania, miks i mastering wykonał Miron Gomułka.</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyser dźwięku",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Kompozytor",
+          "osoba": "Jeremi Goraj"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Jeremi Goraj"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Jakub Olma"
+        },
+        {
+          "rola": "Kontrabas",
+          "osoba": "Bartłomiej Dudzik"
+        }
+      ],
+      "data": "czerwiec 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "https://on.soundcloud.com/dJE5caIbFOGiJDZ4Ai",
+      "linki": [
+        "https://on.soundcloud.com/dJE5caIbFOGiJDZ4Ai"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130107054/IMG_1029.jpg",
+        "projekty/projekt-1798130107054/IMG_1019.jpg",
+        "projekty/projekt-1798130107054/IMG_1021.jpg",
+        "projekty/projekt-1798130107054/IMG_1023-2.jpg",
+        "projekty/projekt-1798130107054/IMG_1026.jpg",
+        "projekty/projekt-1798130107054/IMG_1016.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130107054/IMG_1029.jpg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130107054/IMG_1019.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130107054/IMG_1021.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130107054/IMG_1023-2.jpg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130107054/IMG_1026.jpg": {
+          "opis": "Omikrofonowanie talerz hihat i stack",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130107054/IMG_1016.jpg": {
+          "opis": "Stanowisko nagraniowe kontrabasisty",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798130107054/IMG_1029.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130107054/IMG_1029.jpg",
+        "x": 50,
+        "y": 100
+      },
+      "ukonczony": true
+    },
+    {
       "id": "projekt-1798130007395",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Halo, ziemia - nagranie studyjne",
@@ -681,6 +782,101 @@
           "autor": "Magdalena Signus",
           "rodzaj": "Zdjęcie"
         }
+      },
+      "ukonczony": true
+    },
+    {
+      "id": "projekt-1798127328576",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Mazurek op. 59 nr 1 (Yehuda Prokopowicz) — nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Studyjne nagranie klasyczne <i>Mazurka op. 59 nr 1</i> Fryderyka Chopina w wykonaniu pianisty Yehudy Prokopowicza (półfinalisty XIX Konkursu Chopinowskiego) na fortepianie Yamaha C5. Rejestrację oparto na 13-kanałowej konfiguracji mikrofonowej łączącej układy stereofoniczne LCR (DPA 2015, RØDE NT2000), Decca Tree (Shure KSM137), ORTF oraz szerokie AB (Audio-Technica AT2031), a także trzy mikrofony wewnętrzne (DPA 4099). Zakres prac obejmował asystę przy realizacji nagrania (6 ujęć); za reżyserię dźwięku, realizację, montaż oraz miks i mastering odpowiadał Miron Gomułka.</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Yehuda Prokopowicz"
+        }
+      ],
+      "data": "czerwiec 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "https://on.soundcloud.com/sg36vVsHXij6NWkAmb",
+      "linki": [
+        "https://on.soundcloud.com/sg36vVsHXij6NWkAmb"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798127328576/IMG_0928.jpg",
+        "projekty/projekt-1798127328576/IMG_0935.jpg",
+        "projekty/projekt-1798127328576/IMG_0939.jpg",
+        "projekty/projekt-1798127328576/IMG_0940.jpg",
+        "projekty/projekt-1798127328576/Zrzut-ekranu-2026-12-30-o-19.38.39.png",
+        "projekty/projekt-1798127328576/Zrzut-ekranu-2026-12-30-o-19.38.48.png",
+        "projekty/projekt-1798127328576/IMG_0941-2.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798127328576/IMG_0928.jpg": {
+          "opis": "Mikrofony wewnątrz instrumentu",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/IMG_0935.jpg": {
+          "opis": "Set mikrofonowy podczas sesji nagraniowej",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/IMG_0939.jpg": {
+          "opis": "Set mikrofonowy podczas sesji nagraniowej",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/IMG_0940.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/Zrzut-ekranu-2026-12-30-o-19.38.39.png": {
+          "opis": "Technika stereofoniczna ORTF",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/Zrzut-ekranu-2026-12-30-o-19.38.48.png": {
+          "opis": "Technika stereofoniczna Decca",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798127328576/IMG_0941-2.jpg": {
+          "opis": "Pianista przy omikrofonowanym fortepianie",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798127328576/IMG_0928.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798127328576/IMG_0928.jpg",
+        "x": 50,
+        "y": 42.3
       },
       "ukonczony": true
     },
@@ -1014,6 +1210,81 @@
         "zdjecie": "projekty/projekt-1798125974081/IMG_6469.jpg",
         "x": 50,
         "y": 72.4
+      }
+    },
+    {
+      "id": "projekt-1798125815945",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Sonata e-moll KV 304 (W. A. Mozart) — nagranie studyjne",
+      "opis": "<p style=\"text-align: justify;\">Studyjna rejestracja Sonaty e-moll na skrzypce i fortepian KV 304 Wolfganga Amadeusza Mozarta w wykonaniu Julii Błachuty (skrzypce) oraz Julii Kukuczki (fortepian). Do omikrofonowania wykorzystano układy AB na fortepianie, na skrzypcach oraz w planie pomieszczenia, uzupełnione o mikrofon centralny umieszczony pomiędzy parą AB na skrzypcach. Zakres prac obejmował współudział w reżyserii dźwięku oraz realizacji nagrania; miks i mastering zrealizował Miron Gomułka.</p><p style=\"text-align: justify;\"><i>(Zrealizowano w Studiu A12 AMKP z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku (Miron Gomułka), Realizacja nagrania (Miron Gomułka)",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Miron Gomułka"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Miron Gomułka"
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Mix",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Miron Gomułka"
+        },
+        {
+          "rola": "Skrzypce",
+          "osoba": "Julia Błachuta"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Julia Kukuczka"
+        }
+      ],
+      "data": "listopad 2026",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798125815945/IMG_5642-2.jpg",
+        "projekty/projekt-1798125815945/IMG_5629.jpg",
+        "projekty/projekt-1798125815945/IMG_5630.jpg",
+        "projekty/projekt-1798125815945/IMG_5636-2.jpg"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798125815945/IMG_5642-2.jpg": {
+          "opis": "Omikrofonowanie skrzypaczki",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125815945/IMG_5629.jpg": {
+          "opis": "Technika stereofoniczna AB",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125815945/IMG_5630.jpg": {
+          "opis": "Technika stereofoniczna AB",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798125815945/IMG_5636-2.jpg": {
+          "opis": "Sesja nagraniowa",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798125815945/IMG_5642-2.jpg",
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798125815945/IMG_5642-2.jpg",
+        "x": 50,
+        "y": 58.8
       }
     },
     {
