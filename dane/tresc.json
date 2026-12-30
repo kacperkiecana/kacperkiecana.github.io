@@ -557,64 +557,6 @@
       }
     },
     {
-      "id": "projekt-1798125233835",
-      "zakladka": "zakladka-1798071447777",
-      "tytul": "O Agnieszcze, dla Agnieszki (koncert muzyki rozrywkowej) - nagranie live",
-      "opis": "<p style=\"text-align: justify;\">Postprodukcja dźwiękowa koncertu muzyki rozrywkowej <i>O Agnieszcze, dla Agnieszki</i> w Piwnicy pod Baranami w Krakowie. Zakres prac obejmował miks oraz mastering przekazanego materiału live, z zachowaniem kameralnego, scenicznego charakteru wykonania.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
-      "udzial": "Mix, Mastering",
-      "role": [
-        {
-          "rola": "Mix",
-          "inni": ""
-        },
-        {
-          "rola": "Mastering",
-          "inni": ""
-        }
-      ],
-      "tworcy": [
-        {
-          "rola": "Realizacja nagrania",
-          "osoba": "Maciej Komosa, Olga Król"
-        },
-        {
-          "rola": "Perkusja",
-          "osoba": "Beniamin Gleń"
-        },
-        {
-          "rola": "Fortepian",
-          "osoba": "Jan Pałdyna"
-        },
-        {
-          "rola": "Kontrabas",
-          "osoba": "Bartłomiej Dudzik"
-        },
-        {
-          "rola": "Trąbka",
-          "osoba": "Jakub Soczek"
-        },
-        {
-          "rola": "Wokal",
-          "osoba": "Magdalena Gierek, Arkadiusz Obrzut"
-        }
-      ],
-      "data": "marzec 2026",
-      "miejsce": "Kraków, Piwnica Pod Baranami",
-      "link": "",
-      "linki": [],
-      "zdjecia": [
-        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki.png"
-      ],
-      "przypiety": false,
-      "ukonczony": true,
-      "podpisyZdjec": {
-        "projekty/projekt-1798125233835/O-Agnieszcze-dla-Agnieszki.png": {
-          "opis": "Kadr z nagrania wideo",
-          "autor": ""
-        }
-      }
-    },
-    {
       "id": "projekt-1798078289892",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Romeo Cracks - EP",
