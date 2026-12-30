@@ -24,12 +24,6 @@
         "wartosc": "kiekacper@gmail.com"
       },
       {
-        "id": "kontakt-telefon",
-        "typ": "telefon",
-        "etykieta": "Telefon",
-        "wartosc": "+48794141157"
-      },
-      {
         "id": "kontakt-linkedin",
         "typ": "linkedin",
         "etykieta": "LinkedIn",
@@ -226,6 +220,53 @@
       }
     },
     {
+      "id": "projekt-1798130535788",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Konstruktywne Dysonanse (koncert dyplomowy) - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja live koncertu dyplomowego magisterskiego studentów kompozycji <i>Konstruktywne dysonanse</i>, zrealizowana w Sali Koncertowej im. Krystyny Moszumańskiej-Nazar Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie. W programie znalazły się cztery utwory orkiestrowe (w tym koncert na komputer i orkiestrę symfoniczną) w wykonaniu orkiestry CORda Cracovia pod dyrekcją Nadema Husniego z udziałem Alexa Clova jako operatora komputera. Zakres prac obejmował reżyserię dźwięku, realizację nagrania, obsługę sceniczną oraz postprodukcję (miks i mastering).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku (Olga Król), Realizacja nagrania, Obsługa sceniczna (Olga Król), Mix, Mastering",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Olga Król"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": ""
+        },
+        {
+          "rola": "Obsługa sceniczna",
+          "inni": "Olga Król"
+        },
+        {
+          "rola": "Mix",
+          "inni": ""
+        },
+        {
+          "rola": "Mastering",
+          "inni": ""
+        }
+      ],
+      "tworcy": [],
+      "data": "lipiec 2026",
+      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
+      "link": "https://www.youtube.com/watch?v=YVw5vnxMOxk",
+      "linki": [
+        "https://www.youtube.com/watch?v=YVw5vnxMOxk"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130535788/Konstruktyne-dysonanse.png"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130535788/Konstruktyne-dysonanse.png": {
+          "opis": "Orkiestra CORda Cracovia w trakcie wykonania utworu \"Drzewo życia\"",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "kadr z nagrania wideo"
+        }
+      }
+    },
+    {
       "id": "projekt-1798126451746",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Muzyka z ekranu. Między światami (koncert symfoniczny) - nagranie live",
@@ -266,7 +307,8 @@
           "opis": "Kadr z nagrania wideo",
           "autor": "Studenci Reżyserii dźwięku AMKP"
         }
-      }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798126242354",
