@@ -195,7 +195,7 @@
       "id": "projekt-1798131057626",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Zespół Duende - sesja analogowa",
-      "opis": "<i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i>",
+      "opis": "<p style=\"text-align: justify;\">Studyjna sesja nagraniowa zespołu Duende (<i>Szklane domy</i> oraz <i>Window People</i>), zrealizowana metodą overdubbingu w składzie: perkusja, gitara elektryczna, gitara basowa i wokal. Zestaw perkusyjny omikrofonowano z myślą o czytelnej separacji i spójności przestrzennej — stopa, werbel (top i bottom), hi-hat, tomy oraz para overheadów. Gitary rejestrowano równolegle mikrofonowo z wzmacniaczy oraz sygnałem liniowym (DI). Projekt realizowano w roli asystenta realizatora nagrania; za reżyserię dźwięku, realizację, miks i mastering odpowiadali Miron Gomułka oraz Olga Król.</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Asystent realizatora nagrania",
       "role": [
         {
@@ -276,6 +276,100 @@
         "x": 50,
         "y": 61.9
       }
+    },
+    {
+      "id": "projekt-1798130990117",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Zespół Jawa - sesja analogowa",
+      "opis": "<i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i>",
+      "udzial": "Asystent realizatora nagrania",
+      "role": [
+        {
+          "rola": "Asystent realizatora nagrania",
+          "inni": ""
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mix",
+          "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mastering",
+          "osoba": "Jakub Kacysz"
+        }
+      ],
+      "data": "Styczeń 2025",
+      "miejsce": "Kraków, Studio A12, AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798130990117/IMG_5310.jpg",
+        "projekty/projekt-1798130990117/IMG_5312.jpg",
+        "projekty/projekt-1798130990117/IMG_5313.jpg",
+        "projekty/projekt-1798130990117/IMG_5318.jpg",
+        "projekty/projekt-1798130990117/IMG_5319-2.jpg",
+        "projekty/projekt-1798130990117/IMG_5321.jpg",
+        "projekty/projekt-1798130990117/IMG_5322.jpg",
+        "projekty/projekt-1798130990117/IMG_5326.jpg"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130990117/IMG_5310.jpg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5312.jpg": {
+          "opis": "Omikrofonowanie perkusji",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5313.jpg": {
+          "opis": "Technika stereofoniczna XY jako room mic",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5318.jpg": {
+          "opis": "Stanowisko nagraniowe basistki",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5319-2.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5321.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5322.jpg": {
+          "opis": "Omikrofonowanie fortepianu",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798130990117/IMG_5326.jpg": {
+          "opis": "Stanowisko nagraniowe wokalistki",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        }
+      },
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798130990117/IMG_5310.jpg",
+        "x": 50,
+        "y": 58.9
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798130921769",
