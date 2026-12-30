@@ -174,8 +174,8 @@
     {
       "id": "projekt-1798126451746",
       "zakladka": "zakladka-1798071447777",
-      "tytul": "Koncert Symfoniczny Koła Muzyki Filmowej 2025 - nagranie live",
-      "opis": "<p style=\"text-align: justify;\">Rejestracja koncertu symfonicznego Koła Muzyki Filmowej w Sali koncertowej Filharmonii Krakowskiej, obejmującego aranżacje znanych tematów kinowych przygotowane przez kompozytorów zrzeszonych w kole. Nagranie zrealizowano z wykorzystaniem technik stereofonicznych AB, XY, MS oraz Blumlein. Prace obejmowały realizację nagrania, obsługę sceniczną oraz postprodukcję materiału. Dodatkowo wykonano indywidualny miks i mastering dwóch utworów Wojciecha Szarego.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano w ramach zajęć dydaktycznych z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "tytul": "Muzyka z ekranu. Między światami (koncert symfoniczny) - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja koncertu symfonicznego Koła Muzyki Filmowej pt. \"Muzyka z ekranu. Między światami\" w Sali koncertowej Filharmonii Krakowskiej, obejmującego aranżacje znanych tematów kinowych przygotowane przez kompozytorów zrzeszonych w kole. Nagranie zrealizowano z wykorzystaniem technik stereofonicznych AB, XY, MS oraz Blumlein. Prace obejmowały realizację nagrania, obsługę sceniczną oraz postprodukcję materiału. Dodatkowo wykonano indywidualny miks i mastering dwóch utworów Wojciecha Szarego.</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano w ramach zajęć dydaktycznych z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Obsługa sceniczna (Studenci Reżyserii dźwięku AMKP)",
       "role": [
         {
@@ -212,8 +212,7 @@
           "opis": "Kadr z nagrania wideo",
           "autor": "Studenci Reżyserii dźwięku AMKP"
         }
-      },
-      "ukonczony": true
+      }
     },
     {
       "id": "projekt-1798126242354",
