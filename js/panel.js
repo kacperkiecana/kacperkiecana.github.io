@@ -659,35 +659,64 @@
     }
     tab.nazwa = name;
     renderTabs();
+    const open = currentProject();
+    if (open) fillTabChecks(projectTabIds(open));
     await saveAll();
   }
 
   async function deleteTab() {
     const tab = data.zakladki.find((item) => item.id === currentTab);
     if (!tab) return;
-    const used = data.projekty.some((project) => project.zakladka === tab.id);
-    if (used) {
-      setStatus("Najpierw przenieś albo usuń projekty z tej zakładki.");
+    const wouldOrphan = data.projekty.some((project) => {
+      const tabs = projectTabIds(project);
+      return tabs.includes(tab.id) && tabs.every((id) => id === tab.id);
+    });
+    if (wouldOrphan) {
+      setStatus("Nie można usunąć zakładki: któryś projekt zostałby bez zakładki.");
       return;
     }
     if (!confirm("Usunąć tę zakładkę?")) return;
+    data.projekty.forEach((project) => {
+      const tabs = projectTabIds(project).filter((id) => id !== tab.id);
+      if (!tabs.length) return;
+      const primary = tabs.includes(project.zakladka) ? project.zakladka : tabs[0];
+      project.zakladka = primary;
+      if (tabs.length > 1) project.zakladki = [primary, ...tabs.filter((id) => id !== primary)];
+      else delete project.zakladki;
+    });
     data.zakladki = data.zakladki.filter((item) => item.id !== tab.id);
     currentTab = data.zakladki[0] ? data.zakladki[0].id : null;
     renderTabs();
+    const open = currentProject();
+    if (open) fillTabChecks(projectTabIds(open));
     renderProjects();
     await saveAll();
   }
 
-  function fillTabSelect(selected) {
-    const select = document.getElementById("zakladka");
-    select.replaceChildren();
+  function fillTabChecks(selectedIds) {
+    const root = document.getElementById("zakladka");
+    const selected = new Set(selectedIds || []);
+    root.replaceChildren();
     data.zakladki.forEach((tab) => {
-      const option = document.createElement("option");
-      option.value = tab.id;
-      option.textContent = tab.nazwa || "Bez nazwy";
-      option.selected = tab.id === selected;
-      select.append(option);
+      const label = document.createElement("label");
+      label.className = "check";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = tab.id;
+      input.checked = selected.has(tab.id);
+      input.addEventListener("change", () => {
+        if (![...root.querySelectorAll("input:checked")].length) {
+          input.checked = true;
+          setStatus("Projekt musi zostać w co najmniej jednej zakładce.");
+        }
+      });
+      label.append(input, " " + (tab.nazwa || "Bez nazwy"));
+      root.append(label);
     });
+  }
+
+  function readTabChecks() {
+    return [...document.querySelectorAll("#zakladka input:checked")].map((input) => input.value);
   }
 
   function renderProjects() {
@@ -698,7 +727,7 @@
     const filters = projectFilters();
     const searching = Boolean(filters.role.length || filters.person.length || filters.keyword.length);
     const matching = data.projekty.filter((project) => {
-      if (!searching && !allTabs && currentTab && project.zakladka !== currentTab) return false;
+      if (!searching && !allTabs && currentTab && !projectInTab(project, currentTab)) return false;
       return projectMatchesFilters(project, filters);
     });
     const visible = matching.filter((project) => projectMatchesState(project, projectState));
@@ -744,10 +773,9 @@
       }
       button.append(" ", meta);
       if (allTabs) {
-        const tab = data.zakladki.find((item) => item.id === project.zakladka);
         const category = document.createElement("span");
         category.className = "project-meta project-category";
-        category.textContent = tab ? tab.nazwa || "Bez nazwy" : "Bez zakładki";
+        category.textContent = projectTabNames(project);
         button.append(" ", category);
       }
       button.classList.toggle("is-on", project.id === currentId);
@@ -837,6 +865,52 @@
   /* prywatny = true tylko w prywatnych projektach. Serwer trzyma je poza publicznym dane/tresc.json. */
   function isPrivate(project) {
     return Boolean(project.prywatny);
+  }
+
+  /* Stare projekty mają tylko zakladka. Nowe mogą mieć też listę zakladki. */
+  function projectTabIds(project) {
+    const ids = [];
+    const add = (value) => {
+      const id = String(value || "").trim();
+      if (id && !ids.includes(id)) ids.push(id);
+    };
+    if (project && Array.isArray(project.zakladki)) project.zakladki.forEach(add);
+    if (project) add(project.zakladka);
+    const primary = String((project && project.zakladka) || "").trim();
+    if (primary && ids.includes(primary) && ids[0] !== primary) {
+      return [primary, ...ids.filter((id) => id !== primary)];
+    }
+    return ids;
+  }
+
+  function projectInTab(project, tabId) {
+    return Boolean(tabId) && projectTabIds(project).includes(tabId);
+  }
+
+  function projectTabNames(project) {
+    const names = projectTabIds(project).map((id) => {
+      const tab = data.zakladki.find((item) => item.id === id);
+      return tab ? tab.nazwa || "Bez nazwy" : "";
+    }).filter(Boolean);
+    return names.length ? names.join(", ") : "Bez zakładki";
+  }
+
+  function writeProjectTabs(project, ids) {
+    const known = data.zakladki.map((tab) => tab.id);
+    const unique = [];
+    (ids || []).forEach((value) => {
+      const id = String(value || "").trim();
+      if (known.includes(id) && !unique.includes(id)) unique.push(id);
+    });
+    if (!unique.length && currentTab && known.includes(currentTab)) unique.push(currentTab);
+    if (!unique.length) {
+      project.zakladka = currentTab || "";
+      delete project.zakladki;
+      return;
+    }
+    const primary = unique.includes(project.zakladka) ? project.zakladka : unique[0];
+    project.zakladka = primary;
+    project.zakladki = [primary, ...unique.filter((id) => id !== primary)];
   }
 
   async function checkPrivateSupport() {
@@ -1141,6 +1215,7 @@
     const project = {
       id,
       zakladka: currentTab,
+      zakladki: currentTab ? [currentTab] : [],
       tytul: "",
       opis: "",
       udzial: "",
@@ -1164,9 +1239,11 @@
     readProjectForm(source);
     const id = "projekt-" + Date.now();
     /* kopia nie przejmuje pola ukonczony, więc zaczyna jako projekt w toku */
+    const copiedTabs = projectTabIds(source);
     const copy = {
       id,
-      zakladka: source.zakladka || currentTab,
+      zakladka: copiedTabs[0] || source.zakladka || currentTab,
+      zakladki: copiedTabs.length ? copiedTabs.slice() : [source.zakladka || currentTab].filter(Boolean),
       tytul: source.tytul ? source.tytul + " (kopia)" : "",
       opis: source.opis || "",
       udzial: source.udzial || "",
@@ -1186,7 +1263,7 @@
     if (!copy.linki.length) copy.linki = [""];
     if (!copy.linkiUkryte.length) delete copy.linkiUkryte;
     data.projekty.unshift(copy);
-    currentTab = copy.zakladka || currentTab;
+    if (!allTabs && copy.zakladka && !projectInTab(copy, currentTab)) currentTab = copy.zakladka;
     openProject(id);
     let photosOk = true;
     for (const src of source.zdjecia || []) {
@@ -1233,8 +1310,9 @@
     showSaveResult("");
     rememberLocation();
     if (!project) return;
-    if (project.zakladka && project.zakladka !== currentTab) {
-      currentTab = project.zakladka;
+    const openTabs = projectTabIds(project);
+    if (openTabs.length && !projectInTab(project, currentTab)) {
+      currentTab = project.zakladka && openTabs.includes(project.zakladka) ? project.zakladka : openTabs[0];
       renderTabs();
     }
     document.getElementById("tytul").value = project.tytul || "";
@@ -1250,7 +1328,7 @@
     syncPinAvailability();
     replacePinnedId = null;
     hidePinSwap();
-    fillTabSelect(project.zakladka || currentTab);
+    fillTabChecks(openTabs.length ? openTabs : [project.zakladka || currentTab].filter(Boolean));
     renderPhotos(project);
     renderProjects();
   }
@@ -2312,7 +2390,7 @@
     project.data = document.getElementById("data").value.trim();
     project.miejsce = document.getElementById("miejsce").value.trim();
     writeLinkRows(project, readLinkRows().filter((row) => row.url));
-    project.zakladka = document.getElementById("zakladka").value || currentTab;
+    writeProjectTabs(project, readTabChecks());
     project.przypiety = document.getElementById("przypiety").checked;
     if (document.getElementById("ukonczony").checked) project.ukonczony = true;
     else delete project.ukonczony;
@@ -2333,6 +2411,10 @@
       setStatus("Projekt potrzebuje tytułu.");
       return;
     }
+    if (!projectTabIds(project).length) {
+      setStatus("Projekt musi zostać w co najmniej jednej zakładce.");
+      return;
+    }
     if (project.przypiety) {
       const pinned = otherPinned(project.id);
       if (pinned.length >= 3) {
@@ -2351,7 +2433,7 @@
     await saveAll();
     replacePinnedId = null;
     hidePinSwap();
-    currentTab = project.zakladka;
+    if (!allTabs && !projectInTab(project, currentTab)) currentTab = project.zakladka;
     renderTabs();
     renderProjectSearchOptions();
     renderProjects();
@@ -2464,6 +2546,8 @@
     if (!project.role.length) project.role = [{ rola: "", inni: "" }];
     if (!Array.isArray(project.tworcy)) project.tworcy = [];
     if (isPrivate(project)) project.przypiety = false;
+    const tabs = projectTabIds(project);
+    if (tabs.length && !project.zakladka) project.zakladka = tabs[0];
     if (!Array.isArray(project.linki) || !project.linki.length) {
       project.linki = project.link ? [project.link] : [""];
     }

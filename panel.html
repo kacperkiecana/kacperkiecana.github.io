@@ -196,9 +196,11 @@
               <button type="submit" class="save">Zapisz projekt</button>
               <span class="status save-result" data-save-result aria-hidden="true"></span>
             </div>
-            <label>Zakładka
-              <select id="zakladka"></select>
-            </label>
+            <div class="project-tabs-field">
+              <p class="field-label" id="zakladka-label">Zakładki</p>
+              <p class="hint">Zaznacz jedną albo kilka. Projekt pojawi się w każdej wybranej zakładce. Co najmniej jedna musi zostać zaznaczona.</p>
+              <div id="zakladka" class="project-tabs" role="group" aria-labelledby="zakladka-label"></div>
+            </div>
             <label class="check"><input id="przypiety" type="checkbox" /> Pokaż na stronie głównej (najwyżej 3)</label>
             <div id="pin-swap" class="pin-swap" hidden>
               <p>Na stronie głównej są już przypięte 3 projekty. Wybierz, który z nich zamienić na ten projekt.</p>

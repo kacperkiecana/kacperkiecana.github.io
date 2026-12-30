@@ -11,6 +11,34 @@
   let sortowanie = "najnowsze";
   let widok = "kafelki";
   let renderId = 0;
+
+  function projectTabIds(project) {
+    const ids = [];
+    const add = (value) => {
+      const id = String(value || "").trim();
+      if (id && !ids.includes(id)) ids.push(id);
+    };
+    if (project && Array.isArray(project.zakladki)) project.zakladki.forEach(add);
+    if (project) add(project.zakladka);
+    const primary = String((project && project.zakladka) || "").trim();
+    if (primary && ids.includes(primary) && ids[0] !== primary) {
+      return [primary, ...ids.filter((id) => id !== primary)];
+    }
+    return ids;
+  }
+
+  function projectInTab(project, tabId) {
+    return Boolean(tabId) && projectTabIds(project).includes(tabId);
+  }
+
+  function projectBackTab(project) {
+    const requested = new URLSearchParams(location.search).get("zakladka");
+    const tabs = projectTabIds(project);
+    if (requested && tabs.includes(requested)) return requested;
+    if (project.zakladka && tabs.includes(project.zakladka)) return project.zakladka;
+    return tabs[0] || "";
+  }
+
   let heroTimer = null;
   const soundcloudResolved = new Map();
   const soundcloudPending = new Map();
@@ -371,13 +399,13 @@
   }
 
   function rolesForTab(tabId) {
-    const source = tabId === "wszystko" ? projekty : projekty.filter((project) => project.zakladka === tabId);
+    const source = tabId === "wszystko" ? projekty : projekty.filter((project) => projectInTab(project, tabId));
     return [...new Set(source.flatMap(projectRoles))].sort((a, b) => a.localeCompare(b, "pl"));
   }
 
   function visibleProjects() {
     const filtered = projekty.filter((project) => {
-      const tabOk = aktywnaZakladka === "wszystko" || !zakladki.length || project.zakladka === aktywnaZakladka;
+      const tabOk = aktywnaZakladka === "wszystko" || !zakladki.length || projectInTab(project, aktywnaZakladka);
       const roleOk = !aktywnaRola || projectRoles(project).includes(aktywnaRola);
       return tabOk && roleOk;
     });
@@ -609,6 +637,9 @@
     const link = document.createElement("a");
     link.className = "project-preview reveal";
     link.href = "prace/" + encodeURIComponent(project.id) + ".html";
+    if (aktywnaZakladka && aktywnaZakladka !== "wszystko") {
+      link.href += "?zakladka=" + encodeURIComponent(aktywnaZakladka);
+    }
     const media = document.createElement("span");
     media.className = "project-media";
     if (cover) {
@@ -674,8 +705,9 @@
 
     const back = document.createElement("a");
     back.className = "back-link";
-    back.href = project.zakladka
-      ? "portfolio.html?zakladka=" + encodeURIComponent(project.zakladka)
+    const backTab = projectBackTab(project);
+    back.href = backTab
+      ? "portfolio.html?zakladka=" + encodeURIComponent(backTab)
       : "portfolio.html";
     back.textContent = i18n.ui("project.back");
 

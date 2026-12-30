@@ -124,6 +124,44 @@ def clean_text(value) -> str:
     return str(value or "").strip()
 
 
+def clean_project_tabs(project: dict, tab_ids: set) -> None:
+    """Zostawia zakladka jako główną zakładkę i zakladki jako pełną listę."""
+    raw = project.get("zakladki")
+    tabs: list[str] = []
+    if raw is None:
+        pass
+    elif not isinstance(raw, list):
+        raise ValueError("Zakładki projektu muszą być listą.")
+    else:
+        for item in raw:
+            tab_id = clean_text(item)
+            if not tab_id:
+                continue
+            if tab_id not in tab_ids:
+                raise ValueError("Projekt wskazuje nieistniejącą zakładkę.")
+            if tab_id not in tabs:
+                tabs.append(tab_id)
+    primary = clean_text(project.get("zakladka"))
+    if primary:
+        if primary not in tab_ids:
+            raise ValueError("Projekt wskazuje nieistniejącą zakładkę.")
+        if primary not in tabs:
+            tabs.insert(0, primary)
+        elif tabs[0] != primary:
+            tabs = [primary, *[tab_id for tab_id in tabs if tab_id != primary]]
+    if not tabs:
+        project["zakladka"] = ""
+        project.pop("zakladki", None)
+        return
+    project["zakladka"] = primary if primary in tabs else tabs[0]
+    if project["zakladka"] != tabs[0]:
+        tabs = [project["zakladka"], *[tab_id for tab_id in tabs if tab_id != project["zakladka"]]]
+    if len(tabs) > 1 or isinstance(raw, list):
+        project["zakladki"] = tabs
+    else:
+        project.pop("zakladki", None)
+
+
 def clean_role_rows(value) -> list:
     if not isinstance(value, list):
         return []
@@ -831,9 +869,7 @@ class Handler(SimpleHTTPRequestHandler):
             if project_id in seen:
                 raise ValueError("Dwa projekty mają ten sam identyfikator.")
             seen.add(project_id)
-            tab_id = str(project.get("zakladka", ""))
-            if tab_id and tab_id not in tab_ids:
-                raise ValueError("Projekt wskazuje nieistniejącą zakładkę.")
+            clean_project_tabs(project, tab_ids)
             project["opis"] = sanitize_html(project.get("opis", ""))
             project["role"] = clean_role_rows(project.get("role"))
             project["tworcy"] = clean_creator_rows(project.get("tworcy"))

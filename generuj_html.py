@@ -41,6 +41,27 @@ def is_private(project) -> bool:
     return isinstance(project, dict) and bool(project.get("prywatny"))
 
 
+def project_tab_ids(project) -> list[str]:
+    """Zwraca zakładki projektu. Stare wpisy mają tylko pole zakladka."""
+    ids: list[str] = []
+
+    def add(value) -> None:
+        tab_id = str(value or "").strip()
+        if tab_id and tab_id not in ids:
+            ids.append(tab_id)
+
+    if isinstance(project, dict):
+        raw = project.get("zakladki")
+        if isinstance(raw, list):
+            for item in raw:
+                add(item)
+        add(project.get("zakladka"))
+        primary = str(project.get("zakladka") or "").strip()
+        if primary and primary in ids and ids[0] != primary:
+            return [primary, *[tab_id for tab_id in ids if tab_id != primary]]
+    return ids
+
+
 def read_private() -> list:
     """Zwraca listę {"pozycja": indeks na pełnej liście, "projekt": {...}}."""
     if not PRIVATE_DATA.exists():
@@ -721,7 +742,8 @@ def project_page(project: dict, name: str) -> str:
         )
     opis = str(project.get("opis") or "").strip()
     copy = f'<div class="project-copy rich-text">{opis}</div>' if opis else ""
-    tab = str(project.get("zakladka") or "")
+    tabs = project_tab_ids(project)
+    tab = tabs[0] if tabs else ""
     back = "portfolio.html?zakladka=" + esc(tab) if tab else "portfolio.html"
     return f"""<!DOCTYPE html>
 <html lang="pl">

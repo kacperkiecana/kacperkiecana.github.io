@@ -189,7 +189,11 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "zakladki": [
+        "zakladka-1798071447777",
+        "zakladka-projekty"
+      ]
     },
     {
       "id": "projekt-1798131057626",
@@ -281,7 +285,7 @@
       "id": "projekt-1798130990117",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Zespół Jawa - sesja analogowa",
-      "opis": "<i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i>",
+      "opis": "<p style=\"text-align: justify;\">Studyjna rejestracja utworu <i>If anybody</i> w składzie: fortepian, perkusja, gitara basowa oraz wokal. Fortepian uchwycono dwoma parami stereofonicznymi AB , zestaw perkusyjny omikrofonowano parą overheadów oraz mikrofonami kierunkowymi (werbel, hi-hat, tomy), uzupełnionymi o stereofoniczną parę mikrofonów XY zbierających dźwięk pomieszczenia. Gitara basowa trafiła na ślad przez tor liniowy, a wokal zarejestrowano pojedynczym mikrofonem. Projekt realizowano w roli asystenta realizatora nagrania; za reżyserię dźwięku, realizację, miks oraz mastering odpowiadał Jakub Kacysz</p><p style=\"text-align: justify;\"><i>(Projekt zaliczeniowy zrealizowany w Studiu A12 z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Asystent realizatora nagrania",
       "role": [
         {
@@ -305,6 +309,22 @@
         {
           "rola": "Mastering",
           "osoba": "Jakub Kacysz"
+        },
+        {
+          "rola": "Wokal",
+          "osoba": "Julia Świerkosz"
+        },
+        {
+          "rola": "Fortepian",
+          "osoba": "Antoni Piętak"
+        },
+        {
+          "rola": "Perkusja",
+          "osoba": "Piotr Masłowski"
+        },
+        {
+          "rola": "Gitara basowa",
+          "osoba": "Filip Śmiech"
         }
       ],
       "data": "Styczeń 2025",
@@ -369,7 +389,10 @@
         "x": 50,
         "y": 58.9
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ]
     },
     {
       "id": "projekt-1798130921769",
@@ -963,7 +986,13 @@
           "rodzaj": "Zdjęcie"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "linkiUkryte": [
+        "https://on.soundcloud.com/wMuz8VKv8a1k0tA0UV"
+      ],
+      "zakladki": [
+        "zakladka-1798071447777"
+      ]
     },
     {
       "id": "projekt-1798127328576",
@@ -1058,7 +1087,91 @@
         "x": 50,
         "y": 42.3
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "linkiUkryte": [
+        "https://on.soundcloud.com/sg36vVsHXij6NWkAmb"
+      ]
+    },
+    {
+      "id": "projekt-1798126618541",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Koncert Kompozytorów Koła Muzyki Filmowej - nagranie live",
+      "opis": "<p style=\"text-align: justify;\">Rejestracja live koncertu Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP, prezentującego autorskie kompozycje dziesięciu członków koła (w tym liczne prawykonania) w wykonaniu orkiestry kameralnej. Nagranie oparto na 16-kanałowej realizacji (Yamaha Tio / DM3) łączącej główne ujęcie ambisoniczne (TetraMic), system OCCO oraz mikrofony podpórkowe na sekcję smyczkową i fortepian. Całość uzupełniono o rejestrację ambientu w formacie FOA. Zakres prac obejmował reżyserię dźwięku, realizację nagrania, obsługę sceniczną oraz postprodukcję (mix i mastering).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "udzial": "Reżyseria dźwięku (Jakub Kacysz), Realizacja nagrania (Jakub Kacysz), Mix (Jakub Kacysz), Mastering (Jakub Kacysz), Obsługa sceniczna (Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec), Dyrygent (Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Piotr Karola), Wykonawcy (Orkiestra Kameralna Koła Muzyki Filmowej)",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Jakub Kacysz"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mix",
+          "inni": "Jakub Kacysz"
+        },
+        {
+          "rola": "Mastering",
+          "inni": "Jakub Kacysz"
+        },
+        {
+          "rola": "Obsługa sceniczna",
+          "inni": "Jakub Kacysz, Piotr Wietrzyk, Miron Gomułka, Magdalena Signus, Kamila Stec"
+        },
+        {
+          "rola": "Dyrygent",
+          "inni": "Dominik Radoń, Stanisław Widłak, Gabriela Nalepa, Piotr Karola"
+        },
+        {
+          "rola": "Wykonawcy",
+          "inni": "Orkiestra Kameralna Koła Muzyki Filmowej"
+        }
+      ],
+      "tworcy": [],
+      "data": "listopad 2026",
+      "miejsce": "Kraków, Sala Koncertowa im. Krystyny Moszumańskiej-Nazar AMKP",
+      "link": "",
+      "linki": [],
+      "zdjecia": [
+        "projekty/projekt-1798126618541/Zrzut-ekranu-2026-12-30-o-21.47.41.png",
+        "projekty/projekt-1798126618541/c1e60c4e-aafc-4f9f-a2ee-6986f2479564.jpeg",
+        "projekty/projekt-1798126618541/ad70ee04-1f3c-4277-82b4-aa43a9b8b9b5-2.jpeg",
+        "projekty/projekt-1798126618541/koncer-kompoztyorow-2-3011.jpg"
+      ],
+      "przypiety": false,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ],
+      "podpisyZdjec": {
+        "projekty/projekt-1798126618541/Zrzut-ekranu-2026-12-30-o-21.47.41.png": {
+          "opis": "Kadr z nagrania wideo koncertu",
+          "autor": "Antoni Gajda",
+          "rodzaj": "Nagranie wideo"
+        },
+        "projekty/projekt-1798126618541/c1e60c4e-aafc-4f9f-a2ee-6986f2479564.jpeg": {
+          "opis": "Orkiestra Koła Muzyki Filmowej w trakcie próby",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126618541/ad70ee04-1f3c-4277-82b4-aa43a9b8b9b5-2.jpeg": {
+          "opis": "Technika mikrofonowania OCCO",
+          "autor": "Miron Gomułka",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126618541/koncer-kompoztyorow-2-3011.jpg": {
+          "opis": "Plakat koncertu",
+          "autor": "AMKP",
+          "rodzaj": "Plakat"
+        }
+      },
+      "zdjecieGlowne": "projekty/projekt-1798126618541/koncer-kompoztyorow-2-3011.jpg",
+      "ukonczony": true,
+      "kadrPodgladu": {
+        "zdjecie": "projekty/projekt-1798126618541/koncer-kompoztyorow-2-3011.jpg",
+        "x": 50,
+        "y": 29
+      }
     },
     {
       "id": "projekt-1798126451746",
@@ -1648,7 +1761,11 @@
         "zdjecie": "projekty/projekt-1798078289892/Romeo-Cracks.png",
         "x": 50,
         "y": 100
-      }
+      },
+      "zakladki": [
+        "zakladka-1798071447777",
+        "zakladka-projekty"
+      ]
     },
     {
       "id": "projekt-1798075401562",
@@ -1825,7 +1942,11 @@
         "zdjecie": "projekty/projekt-1798071486082/stupor.png",
         "x": 50,
         "y": 40.5
-      }
+      },
+      "zakladki": [
+        "zakladka-1798071447777",
+        "zakladka-projekty"
+      ]
     },
     {
       "id": "projekt-1798070879163",
