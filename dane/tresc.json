@@ -121,6 +121,58 @@
   ],
   "projekty": [
     {
+      "id": "projekt-1798130615068",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Pieśni wiary (koncert dyplomowy) - nagranie live",
+      "opis": "",
+      "udzial": "Reżyseria dźwięku (Józeg Bobula, Olga Król), Realizacja nagrania (Józef Bobula), Mix (Olga Król), Mastering (Olga Król)",
+      "role": [
+        {
+          "rola": "Reżyseria dźwięku",
+          "inni": "Józeg Bobula, Olga Król"
+        },
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Józef Bobula"
+        },
+        {
+          "rola": "Mix",
+          "inni": "Olga Król"
+        },
+        {
+          "rola": "Mastering",
+          "inni": "Olga Król"
+        }
+      ],
+      "tworcy": [
+        {
+          "rola": "Dyrygent",
+          "osoba": "Michał Bernaś, Joanna Kosiba"
+        },
+        {
+          "rola": "Chór",
+          "osoba": "Chór projektowy"
+        }
+      ],
+      "data": "czerwiec 2025",
+      "miejsce": "Kraków",
+      "link": "https://www.youtube.com/watch?v=Wmo2u2bcf8Y",
+      "linki": [
+        "https://www.youtube.com/watch?v=Wmo2u2bcf8Y"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798130615068/Pies-CC-81ni-20wiary.png"
+      ],
+      "przypiety": false,
+      "ukonczony": true,
+      "podpisyZdjec": {
+        "projekty/projekt-1798130615068/Pies-CC-81ni-20wiary.png": {
+          "opis": "Fragment nagrania wideo koncertu",
+          "autor": "Maciej Bernaś"
+        }
+      }
+    },
+    {
       "id": "projekt-1798126242354",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Glassworks: Opening - nagranie studyjne",
@@ -557,7 +609,8 @@
           "autor": "Michał Mertens",
           "rodzaj": "Zrzut ekranu"
         }
-      }
+      },
+      "ukonczony": true
     },
     {
       "id": "projekt-1798071486082",

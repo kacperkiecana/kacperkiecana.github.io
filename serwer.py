@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from generuj_html import PRIVATE_DATA, generate, is_private, merge_private, public_data, read_private
 
@@ -704,7 +704,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             query = parse_qs(parsed.query)
             is_start = query.get("miejsce", [""])[0] == "start"
-            filename = safe_image_name(self.headers.get("X-Filename", "zdjecie.jpg"), allow_video=not is_start)
+            filename = safe_image_name(unquote(self.headers.get("X-Filename", "zdjecie.jpg")), allow_video=not is_start)
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_UPLOAD:
                 raise ValueError("Plik jest pusty albo większy niż 80 MB.")

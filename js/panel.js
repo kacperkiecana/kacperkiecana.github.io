@@ -391,7 +391,7 @@
         method: "POST",
         headers: {
           "Content-Type": file.type || "application/octet-stream",
-          "X-Filename": file.name,
+          "X-Filename": encodeURIComponent(file.name),
         },
         body: file,
       });
@@ -1156,7 +1156,7 @@
           method: "POST",
           headers: {
             "Content-Type": blob.type || "application/octet-stream",
-            "X-Filename": filename,
+            "X-Filename": encodeURIComponent(filename),
           },
           body: blob,
         });
@@ -1603,14 +1603,21 @@
     if (!project || !files.length) return;
     readProjectForm(project);
     for (const file of files) {
-      const response = await api("/api/zdjecie?projekt=" + encodeURIComponent(project.id), {
-        method: "POST",
-        headers: {
-          "Content-Type": file.type || "application/octet-stream",
-          "X-Filename": file.name,
-        },
-        body: file,
-      });
+      let response;
+      try {
+        response = await api("/api/zdjecie?projekt=" + encodeURIComponent(project.id), {
+          method: "POST",
+          headers: {
+            "Content-Type": file.type || "application/octet-stream",
+            // Nazwa z polskimi znakami nie mieści się w nagłówku HTTP, więc jest zakodowana.
+            "X-Filename": encodeURIComponent(file.name),
+          },
+          body: file,
+        });
+      } catch (error) {
+        setStatus("Nie udało się dodać pliku „" + file.name + "”.");
+        return;
+      }
       const result = await response.json();
       if (!response.ok) {
         setStatus(result.blad || "Nie udało się dodać pliku.");
