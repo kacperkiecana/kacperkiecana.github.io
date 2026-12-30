@@ -671,7 +671,7 @@
       "zdjecia": [
         "projekty/projekt-1798130535788/Konstruktyne-dysonanse.png"
       ],
-      "przypiety": false,
+      "przypiety": true,
       "podpisyZdjec": {
         "projekty/projekt-1798130535788/Konstruktyne-dysonanse.png": {
           "opis": "Orkiestra CORda Cracovia w trakcie wykonania utworu \"Drzewo życia\"",
@@ -679,7 +679,10 @@
           "rodzaj": "kadr z nagrania wideo"
         }
       },
-      "ukonczony": true
+      "ukonczony": true,
+      "zakladki": [
+        "zakladka-1798071447777"
+      ]
     },
     {
       "id": "projekt-1798130476542",
@@ -1273,7 +1276,7 @@
         "projekty/projekt-1798126242354/IMG_6386.jpg",
         "projekty/projekt-1798126242354/IMG_6387.jpg"
       ],
-      "przypiety": true,
+      "przypiety": false,
       "podpisyZdjec": {
         "projekty/projekt-1798126242354/IMG_6371.jpg": {
           "opis": "Ustawienie technik nagraniowych LCR oraz Decca",
