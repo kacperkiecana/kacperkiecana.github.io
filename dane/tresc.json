@@ -172,6 +172,50 @@
       }
     },
     {
+      "id": "projekt-1798126451746",
+      "zakladka": "zakladka-1798071447777",
+      "tytul": "Koncert symfoniczny Koła Muzyki Filmowej 2025",
+      "opis": "",
+      "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Sceniczny (Studenci Reżyserii dźwięku AMKP)",
+      "role": [
+        {
+          "rola": "Realizacja nagrania",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Mix",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Mastering",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        },
+        {
+          "rola": "Sceniczny",
+          "inni": "Studenci Reżyserii dźwięku AMKP"
+        }
+      ],
+      "tworcy": [],
+      "data": "marzec 2025",
+      "miejsce": "Kraków, Sala koncertowa Filharmonii Krakowskiej",
+      "link": "https://www.youtube.com/watch?v=0pyMUIjoN0A&list=RD0pyMUIjoN0A&start_radio=1",
+      "linki": [
+        "https://www.youtube.com/watch?v=0pyMUIjoN0A&list=RD0pyMUIjoN0A&start_radio=1",
+        "https://www.youtube.com/watch?v=DZ0q6LzwcWw&list=RDDZ0q6LzwcWw&start_radio=1"
+      ],
+      "zdjecia": [
+        "projekty/projekt-1798126451746/Koncert-20KMF-202025.png"
+      ],
+      "przypiety": false,
+      "podpisyZdjec": {
+        "projekty/projekt-1798126451746/Koncert-20KMF-202025.png": {
+          "opis": "Kadr z nagrania wideo",
+          "autor": "Studenci Reżyserii dźwięku AMKP"
+        }
+      },
+      "ukonczony": true
+    },
+    {
       "id": "projekt-1798126242354",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Glassworks: Opening - nagranie studyjne",
