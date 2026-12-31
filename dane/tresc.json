@@ -649,7 +649,7 @@
       ],
       "data": "Styczeń 2025",
       "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b",
+      "link": "",
       "linki": [
         "https://on.soundcloud.com/XKhwM1xrhb3GQbTc6b"
       ],
@@ -808,7 +808,7 @@
       ],
       "data": "czerwiec 2025",
       "miejsce": "Kraków, Bazylika Franciszkanów św. Franciszka z Asyżu",
-      "link": "https://www.youtube.com/watch?v=Wmo2u2bcf8Y",
+      "link": "",
       "linki": [
         "https://www.youtube.com/watch?v=Wmo2u2bcf8Y"
       ],
@@ -1119,7 +1119,7 @@
       ],
       "data": "lipiec 2026",
       "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "https://on.soundcloud.com/wMuz8VKv8a1k0tA0UV",
+      "link": "",
       "linki": [
         "https://on.soundcloud.com/wMuz8VKv8a1k0tA0UV"
       ],
@@ -1232,7 +1232,7 @@
       ],
       "data": "czerwiec 2026",
       "miejsce": "Kraków, Studio A12, AMKP",
-      "link": "https://on.soundcloud.com/sg36vVsHXij6NWkAmb",
+      "link": "",
       "linki": [
         "https://on.soundcloud.com/sg36vVsHXij6NWkAmb"
       ],
@@ -1380,7 +1380,7 @@
       "id": "projekt-1798126549462",
       "zakladka": "zakladka-1798071447777",
       "tytul": "Muzyka z ekranu: między światami (koncert symfoniczny) - nagranie live",
-      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania koncertowego V edycji <i>„Muzyki z ekranu: między światami”</i> w technikach surround (Decca Tree Surround, Double ORTF) oraz stereo AB, z użyciem mikrofonów podpórkowych dla pojedynczych instrumentów. Rejestracja objęła skład symfoniczny Orkiestry Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP, Akademicki Chór Politechniki Krakowskiej „Cantata” oraz solistów w programie obejmującym aranżacje muzyki filmowej, serialowej i z gier wideo (m.in. <i>Dracula</i>, <i>Spider-Man</i>, <i>Jak wytresować smoka</i>, <i>Incepcja</i>, <i>Opowieści z Narnii</i>, <i>West Side Story</i>).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano w ramach zajęć dydaktycznych z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
+      "opis": "<p style=\"text-align: justify;\">Realizacja nagrania koncertowego V edycji „Muzyki z ekranu. Między światami” z wykorzystaniem technik surround (Decca Tree Surround z mikrofonem LFE, Double ORTF, IRT Cross), stereo AB (omni), podwójnego XY dla chóru (głosy wysokie oraz niskie), a także mikrofonów podpórkowych dla kontrabasów. Rejestracja objęła skład symfoniczny Orkiestry Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP, Akademicki Chór Politechniki Krakowskiej „Cantata” oraz solistów w programie złożonym z aranżacji muzyki filmowej, serialowej i z gier wideo (m.in. <i>Dracula</i>, <i>Spider-Man</i>, <i>Jak wytresować smoka</i>, <i>Incepcja</i>, <i>Opowieści z Narnii</i>, <i>West Side Story</i>).</p><p style=\"text-align: justify;\"><i>(Nagranie zrealizowano w ramach zajęć dydaktycznych z wykorzystaniem sprzętu Akademii Muzycznej im. Krzysztofa Pendereckiego w Krakowie.)</i></p>",
       "udzial": "Realizacja nagrania (Studenci Reżyserii dźwięku AMKP), Mix (Studenci Reżyserii dźwięku AMKP), Mastering (Studenci Reżyserii dźwięku AMKP), Obsługa sceniczna (Studenci Reżyserii dźwięku AMKP)",
       "role": [
         {
@@ -1427,7 +1427,11 @@
       "link": "",
       "linki": [],
       "zdjecia": [
-        "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg"
+        "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg",
+        "projekty/projekt-1798126549462/IMG_5635.jpg",
+        "projekty/projekt-1798126549462/IMG_5637-2.jpg",
+        "projekty/projekt-1798126549462/IMG_5638-2.jpg",
+        "projekty/projekt-1798126549462/IMG_5640-2.jpg"
       ],
       "przypiety": false,
       "zakladki": [
@@ -1438,6 +1442,26 @@
         "projekty/projekt-1798126549462/MG_1977_2048px_fot.MalgorzataOkarmus.jpg": {
           "opis": "Orkiestra Symfoniczna Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP w trakcie występu",
           "autor": "Małgorzata Okarmus",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126549462/IMG_5635.jpg": {
+          "opis": "Orkiestra Symfoniczna Międzywydziałowego Koła Naukowego Muzyki Filmowej AMKP w trakcie próby",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126549462/IMG_5637-2.jpg": {
+          "opis": "Techniki nagraniowe Decca Tree Surround oraz IRT Cross",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126549462/IMG_5638-2.jpg": {
+          "opis": "Technika Double ORTF",
+          "autor": "Kacper Kiecana",
+          "rodzaj": "Zdjęcie"
+        },
+        "projekty/projekt-1798126549462/IMG_5640-2.jpg": {
+          "opis": "Techniki stereofoniczne XY na chórze",
+          "autor": "Kacper Kiecana",
           "rodzaj": "Zdjęcie"
         }
       },
